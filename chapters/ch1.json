@@ -343,6 +343,61 @@
    "right": 1
   },
   {
+   "type": "grammar",
+   "title": "Masculino e feminino",
+   "intro": "Em francês, todo substantivo tem gênero. O artigo mostra qual é: un (masculino) e une (feminino). Adjetivos também mudam: no feminino, em geral, ganham um -e.",
+   "head": [
+    "",
+    "Masculino",
+    "Feminino"
+   ],
+   "rows": [
+    [
+     "um / uma",
+     "un croissant",
+     "une baguette"
+    ],
+    [
+     "o / a",
+     "le pain",
+     "la boulangerie"
+    ],
+    [
+     "contente",
+     "content",
+     "contente"
+    ],
+    [
+     "pequeno(a)",
+     "petit",
+     "petite"
+    ]
+   ],
+   "examples": [
+    [
+     "Un croissant et une baguette.",
+     "Um croissant e uma baguete."
+    ],
+    [
+     "Je suis content. / Je suis contente.",
+     "Estou contente (homem / mulher)."
+    ]
+   ],
+   "note": "No masculino, o t final de content e petit é mudo. No feminino, com o -e, ele passa a ser pronunciado."
+  },
+  {
+   "type": "quiz",
+   "q": "Complete: “Je voudrais ___ baguette.”",
+   "opts": [
+    "des",
+    "une",
+    "un",
+    "le"
+   ],
+   "right": 1,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Peça uma baguete, por favor",
    "target": [

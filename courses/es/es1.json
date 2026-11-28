@@ -392,6 +392,70 @@
    "right": 0
   },
   {
+   "type": "grammar",
+   "title": "Ser e estar",
+   "intro": "O espanhol, como o português, tem ser e estar. Estar indica estado ou como você se sente; ser indica identidade, hora e preço.",
+   "head": [
+    "Pessoa",
+    "ser",
+    "estar"
+   ],
+   "rows": [
+    [
+     "yo",
+     "soy",
+     "estoy"
+    ],
+    [
+     "tú",
+     "eres",
+     "estás"
+    ],
+    [
+     "él / ella / usted",
+     "es",
+     "está"
+    ],
+    [
+     "nosotros",
+     "somos",
+     "estamos"
+    ],
+    [
+     "ellos / ustedes",
+     "son",
+     "están"
+    ]
+   ],
+   "examples": [
+    [
+     "Estoy encantado.",
+     "Estou encantado (estado)."
+    ],
+    [
+     "Son seis euros.",
+     "São seis euros (preço)."
+    ],
+    [
+     "Son las nueve.",
+     "São nove horas (hora)."
+    ]
+   ],
+   "note": "A lógica é quase igual à do português; a diferença maior está nas formas: soy, estoy."
+  },
+  {
+   "type": "quiz",
+   "q": "Complete: “Yo ___ muy contento.”",
+   "opts": [
+    "está",
+    "estoy",
+    "soy",
+    "es"
+   ],
+   "right": 1,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Peça um chope e batatas bravas",
    "target": [

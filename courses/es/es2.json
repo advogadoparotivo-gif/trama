@@ -324,6 +324,61 @@
    "right": 0
   },
   {
+   "type": "grammar",
+   "title": "Tú e usted",
+   "intro": "Tú é o “você” informal; usted é o formal (senhor/senhora), e usa o verbo na 3ª pessoa. Na Espanha, entre desconhecidos jovens, tú é comum; com mais velhos ou em serviços formais, prefira usted.",
+   "head": [
+    "",
+    "Tú (informal)",
+    "Usted (formal)"
+   ],
+   "rows": [
+    [
+     "desculpe",
+     "perdona",
+     "perdone"
+    ],
+    [
+     "você tem…?",
+     "¿tienes…?",
+     "¿tiene…?"
+    ],
+    [
+     "desça",
+     "bájate",
+     "bájese"
+    ],
+    [
+     "você pode…?",
+     "¿puedes…?",
+     "¿puede…?"
+    ]
+   ],
+   "examples": [
+    [
+     "Perdone, ¿dónde está la estación?",
+     "Com licença (formal), onde fica a estação?"
+    ],
+    [
+     "Bájate en Atocha.",
+     "Desça em Atocha (informal)."
+    ]
+   ],
+   "note": "Ustedes é o plural de você na Espanha só em situação formal; entre amigos, usa-se vosotros."
+  },
+  {
+   "type": "quiz",
+   "q": "Forma educada de “Desculpe” para uma senhora:",
+   "opts": [
+    "Perdóname",
+    "Perdón tú",
+    "Perdone",
+    "Perdona"
+   ],
+   "right": 2,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Pergunte onde se compra o bilhete",
    "target": [

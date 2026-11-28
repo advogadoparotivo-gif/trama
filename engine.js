@@ -55,6 +55,10 @@ function showWord(k,btn){
 /* ---------- Tipos de etapa ---------- */
 const R = {
   scene:(st,i)=>sceneHTML(st,i),
+  grammar:(st)=>`<span class="kicker">Gramática</span><h1>${esc(st.title)}</h1><p>${esc(st.intro)}</p>
+    <div class="gtab"><table><thead><tr>${st.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${st.rows.map(r=>`<tr>${r.map((c,j)=>j===0&&st.head[0]===""?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <span class="kicker">Exemplos</span><div class="gex">${st.examples.map(([x,t])=>`<div class="line"><div class="fr">${esc(x)} <button type="button" class="say" data-say="${esc(x)}">▶ ouvir</button></div>${SHOWTR?`<div class="tr">${esc(t)}</div>`:""}</div>`).join("")}</div>
+    ${st.note?`<p class="tip">${esc(st.note)}</p>`:""}`,
   quiz:(st,i)=>{const a=S.answered[i];return `<span class="kicker">Exercício</span><h1>${esc(st.q)}</h1>
     <div class="opts">${st.opts.map((o,j)=>`<button type="button" class="opt ${a&&j===st.right?"right":""}" data-q="${i}" data-i="${j}">${esc(o)}</button>`).join("")}</div>
     <div id="fb">${a?'<div class="fb ok">Isso! Pode continuar.</div>':""}</div>`},

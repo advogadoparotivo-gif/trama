@@ -384,6 +384,60 @@
    "right": 0
   },
   {
+   "type": "grammar",
+   "title": "Quantidades + de",
+   "intro": "Depois de uma quantidade, o francês usa só de (ou d' antes de vogal), sem artigo. É como dizer “um quilo de maçãs”.",
+   "head": [
+    "Quantidade",
+    "Francês"
+   ],
+   "rows": [
+    [
+     "meio quilo de morangos",
+     "un demi-kilo de fraises"
+    ],
+    [
+     "um quilo de maçãs",
+     "un kilo de pommes"
+    ],
+    [
+     "um pouco de pão",
+     "un peu de pain"
+    ],
+    [
+     "muito de / muitos",
+     "beaucoup de"
+    ],
+    [
+     "uma garrafa de água",
+     "une bouteille d'eau"
+    ]
+   ],
+   "examples": [
+    [
+     "Un demi-kilo de fraises, s'il vous plaît.",
+     "Meio quilo de morangos, por favor."
+    ],
+    [
+     "Beaucoup de couleurs.",
+     "Muitas cores."
+    ]
+   ],
+   "note": "Com números, não precisa de: trois pommes, quatre euros."
+  },
+  {
+   "type": "quiz",
+   "q": "Como se diz “um quilo de maçãs”?",
+   "opts": [
+    "un kilo les pommes",
+    "un kilo pommes",
+    "un kilo de pommes",
+    "un kilo des pommes"
+   ],
+   "right": 2,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Peça meio quilo de morangos",
    "target": [

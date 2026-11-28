@@ -391,6 +391,70 @@
    "right": 0
   },
   {
+   "type": "grammar",
+   "title": "Verbo to be (ser / estar)",
+   "intro": "To be é ser e estar ao mesmo tempo. Na fala, quase sempre aparece contraído.",
+   "head": [
+    "Pessoa",
+    "Forma",
+    "Contração"
+   ],
+   "rows": [
+    [
+     "I",
+     "am",
+     "I'm"
+    ],
+    [
+     "you",
+     "are",
+     "you're"
+    ],
+    [
+     "he / she / it",
+     "is",
+     "he's / she's / it's"
+    ],
+    [
+     "we",
+     "are",
+     "we're"
+    ],
+    [
+     "they",
+     "are",
+     "they're"
+    ]
+   ],
+   "examples": [
+    [
+     "It's on your key card.",
+     "Está no seu cartão-chave."
+    ],
+    [
+     "I'm tired after the flight.",
+     "Estou cansado(a) depois do voo."
+    ],
+    [
+     "Are you ready?",
+     "Você está pronto(a)?"
+    ]
+   ],
+   "note": "Na pergunta, o verbo vai para a frente: You are → Are you?"
+  },
+  {
+   "type": "quiz",
+   "q": "Complete: “Breakfast ___ from seven to ten.”",
+   "opts": [
+    "am",
+    "be",
+    "is",
+    "are"
+   ],
+   "right": 2,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Pergunte o horário do café da manhã",
    "target": [

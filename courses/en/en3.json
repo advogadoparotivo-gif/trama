@@ -267,6 +267,66 @@
    "right": 0
   },
   {
+   "type": "grammar",
+   "title": "Imperativo: dar direções",
+   "intro": "Para orientar alguém, use o verbo puro no início da frase, sem sujeito. Para pedir que não faça, use Don't.",
+   "head": [
+    "Verbo",
+    "Exemplo",
+    "Tradução"
+   ],
+   "rows": [
+    [
+     "go",
+     "Go straight.",
+     "Siga em frente."
+    ],
+    [
+     "turn",
+     "Turn left / right.",
+     "Vire à esquerda / direita."
+    ],
+    [
+     "take",
+     "Take the first street.",
+     "Pegue a primeira rua."
+    ],
+    [
+     "cross",
+     "Cross the road.",
+     "Atravesse a rua."
+    ],
+    [
+     "don't",
+     "Don't turn here.",
+     "Não vire aqui."
+    ]
+   ],
+   "examples": [
+    [
+     "Go straight and turn left at the corner.",
+     "Siga em frente e vire à esquerda na esquina."
+    ],
+    [
+     "Take the Tube to Victoria.",
+     "Pegue o metrô até Victoria."
+    ]
+   ],
+   "note": "Preposições úteis: at the corner (na esquina), on the left (à esquerda), next to (ao lado de)."
+  },
+  {
+   "type": "quiz",
+   "q": "Como se diz “Vire à direita”?",
+   "opts": [
+    "You turn right.",
+    "Turning right.",
+    "To turn right.",
+    "Turn right."
+   ],
+   "right": 3,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Pergunte onde fica o metrô mais próximo",
    "target": [

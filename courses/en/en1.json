@@ -425,6 +425,61 @@
    "right": 0
   },
   {
+   "type": "grammar",
+   "title": "Can (poder)",
+   "intro": "Can serve para pedir, oferecer e dizer o que se consegue fazer. É igual para todas as pessoas e vem sempre seguido do verbo sem “to”.",
+   "head": [
+    "Uso",
+    "Exemplo",
+    "Tradução"
+   ],
+   "rows": [
+    [
+     "Pergunta",
+     "Can I pay by card?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Afirmação",
+     "I can pay now.",
+     "Posso pagar agora."
+    ],
+    [
+     "Negação",
+     "I can't (cannot) pay.",
+     "Não posso pagar."
+    ],
+    [
+     "Oferta",
+     "What can I get you?",
+     "O que posso te servir?"
+    ]
+   ],
+   "examples": [
+    [
+     "Can I have a latte, please?",
+     "Pode me dar um latte, por favor?"
+    ],
+    [
+     "She can speak English.",
+     "Ela sabe falar inglês."
+    ]
+   ],
+   "note": "Nunca diga “I can to pay” nem “she cans”: depois de can, verbo puro."
+  },
+  {
+   "type": "quiz",
+   "q": "Qual frase está correta?",
+   "opts": [
+    "Can I paying by card?",
+    "Can I pay by card?",
+    "Can I to pay by card?",
+    "Do I can pay by card?"
+   ],
+   "right": 1,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Peça um latte médio",
    "target": [

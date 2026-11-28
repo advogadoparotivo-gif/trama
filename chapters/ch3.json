@@ -447,6 +447,71 @@
    "right": 0
   },
   {
+   "type": "grammar",
+   "title": "Verbo pouvoir (poder)",
+   "intro": "Para pedir permissão, use pouvoir + verbo no infinitivo: Je peux payer? (Posso pagar?).",
+   "head": [
+    "Pessoa",
+    "pouvoir",
+    "Tradução"
+   ],
+   "rows": [
+    [
+     "je",
+     "peux",
+     "eu posso"
+    ],
+    [
+     "tu",
+     "peux",
+     "você pode (informal)"
+    ],
+    [
+     "il / elle",
+     "peut",
+     "ele / ela pode"
+    ],
+    [
+     "nous",
+     "pouvons",
+     "nós podemos"
+    ],
+    [
+     "vous",
+     "pouvez",
+     "vocês podem / o senhor pode"
+    ],
+    [
+     "ils / elles",
+     "peuvent",
+     "eles / elas podem"
+    ]
+   ],
+   "examples": [
+    [
+     "Je peux payer par carte ?",
+     "Posso pagar com cartão?"
+    ],
+    [
+     "Vous pouvez répéter, s'il vous plaît ?",
+     "O senhor pode repetir, por favor?"
+    ]
+   ],
+   "note": "Peux, peut e peuvent soam quase iguais; o s e o t finais são mudos."
+  },
+  {
+   "type": "quiz",
+   "q": "Complete: “Vous ___ m'aider ?” (O senhor pode me ajudar?)",
+   "opts": [
+    "peux",
+    "peut",
+    "pouvons",
+    "pouvez"
+   ],
+   "right": 3,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Peça um café e um croissant",
    "target": [

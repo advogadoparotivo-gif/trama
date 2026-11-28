@@ -402,6 +402,61 @@
    "right": 0
   },
   {
+   "type": "grammar",
+   "title": "Pronomes lo / la",
+   "intro": "Lo (masculino) e la (feminino) substituem uma coisa já mencionada, como o português “o / a”. Antes do verbo conjugado, ou grudados no infinitivo.",
+   "head": [
+    "Objeto",
+    "Antes do verbo",
+    "Grudado no infinitivo"
+   ],
+   "rows": [
+    [
+     "la camiseta",
+     "La pruebo.",
+     "Quiero probarla."
+    ],
+    [
+     "el pantalón",
+     "Lo pruebo.",
+     "Quiero probarlo."
+    ],
+    [
+     "las botas",
+     "Las compro.",
+     "Voy a comprarlas."
+    ],
+    [
+     "los zapatos",
+     "Los compro.",
+     "Voy a comprarlos."
+    ]
+   ],
+   "examples": [
+    [
+     "¿Puedo probármela?",
+     "Posso prová-la (em mim)?"
+    ],
+    [
+     "Me la llevo.",
+     "Vou levá-la."
+    ]
+   ],
+   "note": "Quando a palavra cresce com o pronome, pode ganhar acento: probar + me + la = probármela."
+  },
+  {
+   "type": "quiz",
+   "q": "“Quiero comprar la camiseta.” Substitua por pronome:",
+   "opts": [
+    "Quiero comprarlo.",
+    "Quiero la comprar.",
+    "Quiero comprar ella.",
+    "Quiero comprarla."
+   ],
+   "right": 3,
+   "gq": 1
+  },
+  {
    "type": "build",
    "title": "Pergunte se tem a camiseta no tamanho L",
    "target": [
