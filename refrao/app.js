@@ -444,7 +444,7 @@ function bindMine(){ const on=(id,f)=>{ const e=$(id); if(e) e.onclick=f; };
 }
 
 /* ---------- Início ---------- */
-Promise.all([fetch("songs.json").then(r=>r.json()), fetch("expr.json").then(r=>r.json()).catch(()=>({}))]).then(([s,e])=>{
+Promise.all([fetch("songs.json",{cache:"no-cache"}).then(r=>r.json()), fetch("expr.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([s,e])=>{
   S.base=s; S.expr=e; refreshSongs(); checkAch(); render();
   const g=GOALS[P.goal]; if(new Date().getHours()>=P.hour && today().songs<g.n && "Notification" in window && Notification.permission==="granted"){
     try{ new Notification("Refrão",{body:"Bora cantar? Sua meta de hoje ainda está aberta.", icon:"icons/icon-192.png"}); }catch(x){} }
