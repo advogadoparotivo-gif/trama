@@ -1,5 +1,5 @@
 /* Trama: funciona sem internet depois da primeira abertura */
-const V = "trama-v1";
+const V = "trama-v2";
 const FILES = [
   "./",
   "chapters/ch1.json",

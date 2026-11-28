@@ -179,7 +179,8 @@
        "New York.",
        "new york"
       ]
-     ]
+     ],
+     "tr": "São oito da manhã. Você entra numa cafeteria movimentada em Nova York."
     }
    ],
    "tip": "Dica: toque em “busy” e em “coffee shop”."
@@ -237,7 +238,8 @@
       ],
       "lit": "o que eu posso pegar para você?",
       "note": "Equivale a “o que vai querer?”."
-     }
+     },
+     "tr": "Oi! O que vai querer?"
     },
     {
      "who": "Você",
@@ -259,7 +261,8 @@
        "please"
       ]
      ],
-     "pt": "Peça um latte médio."
+     "pt": "Peça um latte médio.",
+     "tr": "Um latte médio, por favor."
     },
     {
      "who": "Barista",
@@ -280,7 +283,8 @@
        "for the order?",
        "for the order"
       ]
-     ]
+     ],
+     "tr": "Pode me dar um nome para o pedido?"
     },
     {
      "who": "Você",
@@ -289,7 +293,8 @@
        "{name}.",
        null
       ]
-     ]
+     ],
+     "tr": "{name}."
     },
     {
      "who": "Barista",
@@ -310,7 +315,8 @@
        "to go?",
        "to go"
       ]
-     ]
+     ],
+     "tr": "É para comer aqui ou para levar?"
     },
     {
      "who": "Você",
@@ -324,7 +330,8 @@
        "thanks"
       ]
      ],
-     "pt": "Diga que é para viagem e agradeça."
+     "pt": "Diga que é para viagem e agradeça.",
+     "tr": "Para levar, obrigado(a)."
     }
    ],
    "tip": "Nos EUA, o atendente costuma perguntar seu nome para escrever no copo."
@@ -359,7 +366,8 @@
        "fifty.",
        "fifty"
       ]
-     ]
+     ],
+     "tr": "São cinco e cinquenta."
     },
     {
      "who": "Você",
@@ -381,7 +389,8 @@
        "by card"
       ]
      ],
-     "pt": "Pergunte se pode pagar com cartão."
+     "pt": "Pergunte se pode pagar com cartão.",
+     "tr": "Posso pagar com cartão?"
     },
     {
      "who": "Barista",
@@ -398,7 +407,8 @@
        "{name}!",
        null
       ]
-     ]
+     ],
+     "tr": "Claro! Tenha um bom dia, {name}!"
     }
    ],
    "tip": "Em inglês, preços costumam ser ditos sem “dollars” e sem “and”: five fifty."

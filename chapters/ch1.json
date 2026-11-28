@@ -188,7 +188,8 @@
        "chaud.",
        "chaud"
       ]
-     ]
+     ],
+     "tr": "São oito horas. Você entra numa pequena padaria. Cheira a pão quentinho."
     }
    ]
   },
@@ -230,7 +231,8 @@
        "désirez ?",
        "désirez"
       ]
-     ]
+     ],
+     "tr": "Bom dia, {name}! O que deseja?"
     },
     {
      "who": "Você",
@@ -270,7 +272,8 @@
       ],
       "lit": "se isso lhe agrada",
       "note": "É o “por favor” formal. Com amigos: s'il te plaît."
-     }
+     },
+     "tr": "Uma baguete, por favor."
     },
     {
      "who": "Padeira",
@@ -291,7 +294,8 @@
        "dix.",
        "dix"
       ]
-     ]
+     ],
+     "tr": "Aqui está! Um euro e dez."
     },
     {
      "who": "Você",
@@ -319,7 +323,11 @@
        ]
       }
      ],
-     "pt": "Agradeça e diga que está contente."
+     "pt": "Agradeça e diga que está contente.",
+     "tr": {
+      "m": "Obrigado! Estou contente.",
+      "f": "Obrigada! Estou contente."
+     }
     }
    ]
   },

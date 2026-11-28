@@ -164,7 +164,8 @@
        "couleurs.",
        "couleurs"
       ]
-     ]
+     ],
+     "tr": "É sábado. A feira está cheia de cores."
     }
    ]
   },
@@ -192,7 +193,8 @@
        "voulez ?",
        "voulez"
       ]
-     ]
+     ],
+     "tr": "Bom dia! O que o(a) senhor(a) quer?"
     },
     {
      "who": "Você",
@@ -218,7 +220,8 @@
        "s'il vous plaît"
       ]
      ],
-     "pt": "Peça meio quilo de morangos."
+     "pt": "Peça meio quilo de morangos.",
+     "tr": "Meio quilo de morangos, por favor."
     },
     {
      "who": "Feirante",
@@ -245,7 +248,8 @@
       ],
       "lit": "e com isso?",
       "note": "Na feira, significa “mais alguma coisa?”."
-     }
+     },
+     "tr": "Mais alguma coisa?"
     },
     {
      "who": "Você",
@@ -263,7 +267,8 @@
        "merci"
       ]
      ],
-     "pt": "Peça três maçãs e agradeça."
+     "pt": "Peça três maçãs e agradeça.",
+     "tr": "Três maçãs, obrigado(a)."
     }
    ]
   },
@@ -305,7 +310,8 @@
        "cinquante.",
        "cinquante"
       ]
-     ]
+     ],
+     "tr": "Dá quatro euros e cinquenta."
     },
     {
      "who": "Você",
@@ -319,7 +325,8 @@
        "bonne journée"
       ]
      ],
-     "pt": "Entregue o dinheiro e deseje um bom dia."
+     "pt": "Entregue o dinheiro e deseje um bom dia.",
+     "tr": "Aqui está. Bom dia!"
     },
     {
      "who": "Feirante",
@@ -332,7 +339,8 @@
        "{name} !",
        null
       ]
-     ]
+     ],
+     "tr": "Obrigado, {name}!"
     },
     {
      "who": "Você",
@@ -356,7 +364,11 @@
        ]
       }
      ],
-     "pt": "Diga que está encantado(a)."
+     "pt": "Diga que está encantado(a).",
+     "tr": {
+      "m": "Estou encantado!",
+      "f": "Estou encantada!"
+     }
     }
    ]
   },

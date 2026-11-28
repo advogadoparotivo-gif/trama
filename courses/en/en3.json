@@ -111,7 +111,8 @@
        "London.",
        "london"
       ]
-     ]
+     ],
+     "tr": "Você está perdido(a) em Londres."
     }
    ],
    "tip": "“Lost” serve para homem e mulher: o inglês não flexiona adjetivos."
@@ -144,7 +145,8 @@
        "tube station"
       ]
      ],
-     "pt": "Peça licença e pergunte onde fica o metrô mais próximo."
+     "pt": "Peça licença e pergunte onde fica o metrô mais próximo.",
+     "tr": "Com licença, onde fica a estação de metrô mais próxima?"
     },
     {
      "who": "Morador",
@@ -165,7 +167,8 @@
        "at the corner.",
        "at the corner"
       ]
-     ]
+     ],
+     "tr": "Siga em frente e vire à esquerda na esquina."
     }
    ]
   },
@@ -196,7 +199,8 @@
        "far"
       ]
      ],
-     "pt": "Pergunte se é longe."
+     "pt": "Pergunte se é longe.",
+     "tr": "É longe?"
     },
     {
      "who": "Morador",
@@ -235,7 +239,8 @@
       ],
       "lit": "é uma caminhada de cinco minutos",
       "note": "Quando vira adjetivo, minute fica no singular e ganha hífen."
-     }
+     },
+     "tr": "Não, são cinco minutos a pé."
     },
     {
      "who": "Você",
@@ -245,7 +250,8 @@
        "thank you so much"
       ]
      ],
-     "pt": "Agradeça muito."
+     "pt": "Agradeça muito.",
+     "tr": "Muito obrigado(a)!"
     }
    ]
   },

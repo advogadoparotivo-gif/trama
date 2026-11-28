@@ -171,7 +171,8 @@
        "Madrid.",
        "madrid"
       ]
-     ]
+     ],
+     "tr": "São nove da noite. Você entra num bar de tapas em Madri."
     }
    ],
    "tip": "Na Espanha se janta tarde: 21h é horário normal."
@@ -213,7 +214,8 @@
       ],
       "lit": "o que te ponho?",
       "note": "Na Espanha, é o jeito comum do garçom perguntar o pedido."
-     }
+     },
+     "tr": "Boa noite! O que vai querer?"
     },
     {
      "who": "Você",
@@ -243,7 +245,8 @@
        "por favor"
       ]
      ],
-     "pt": "Peça um chope e batatas bravas."
+     "pt": "Peça um chope e batatas bravas.",
+     "tr": "Um chope e umas batatas bravas, por favor."
     },
     {
      "who": "Garçom",
@@ -252,7 +255,8 @@
        "¿Algo más?",
        "algo más"
       ]
-     ]
+     ],
+     "tr": "Mais alguma coisa?"
     },
     {
      "who": "Você",
@@ -266,7 +270,8 @@
        "gracias"
       ]
      ],
-     "pt": "Diga que é só isso e agradeça."
+     "pt": "Diga que é só isso e agradeça.",
+     "tr": "Só isso, obrigado(a)."
     }
    ],
    "tip": "Em espanhol, a pergunta abre com ¿ e a exclamação com ¡."
@@ -298,7 +303,8 @@
        "por favor"
       ]
      ],
-     "pt": "Peça a conta."
+     "pt": "Peça a conta.",
+     "tr": "A conta, por favor."
     },
     {
      "who": "Garçom",
@@ -323,7 +329,8 @@
        "cincuenta.",
        "cincuenta"
       ]
-     ]
+     ],
+     "tr": "São seis euros e cinquenta."
     },
     {
      "who": "Garçom",
@@ -336,7 +343,8 @@
        "{name}?",
        null
       ]
-     ]
+     ],
+     "tr": "Tudo bem, {name}?"
     },
     {
      "who": "Você",
@@ -360,7 +368,11 @@
        ]
       }
      ],
-     "pt": "Diga que sim, que está encantado(a)."
+     "pt": "Diga que sim, que está encantado(a).",
+     "tr": {
+      "m": "Sim, estou encantado.",
+      "f": "Sim, estou encantada."
+     }
     }
    ],
    "tip": {

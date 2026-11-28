@@ -171,7 +171,8 @@
        "flight.",
        "flight"
       ]
-     ]
+     ],
+     "tr": "Você chega ao hotel depois de um voo longo."
     }
    ]
   },
@@ -220,7 +221,8 @@
       ],
       "lit": "você tem uma reserva?",
       "note": "Em inglês, perguntas no presente começam com do/does."
-     }
+     },
+     "tr": "Boa noite! Você tem reserva?"
     },
     {
      "who": "Você",
@@ -238,7 +240,8 @@
        null
       ]
      ],
-     "pt": "Diga que sim, a reserva está no seu nome."
+     "pt": "Diga que sim, a reserva está no seu nome.",
+     "tr": "Sim, no nome de {name}."
     },
     {
      "who": "Recepcionista",
@@ -259,7 +262,8 @@
        "on the fourth floor.",
        "on the fourth floor"
       ]
-     ]
+     ],
+     "tr": "Perfeito. Quarto 412, no quarto andar."
     }
    ],
    "tip": "Números de quarto são lidos em partes: 412 = “four twelve”."
@@ -303,7 +307,8 @@
        "wi-fi password"
       ]
      ],
-     "pt": "Peça a senha do Wi-Fi."
+     "pt": "Peça a senha do Wi-Fi.",
+     "tr": "Pode me passar a senha do Wi-Fi?"
     },
     {
      "who": "Recepcionista",
@@ -328,7 +333,8 @@
        "key card.",
        "key card"
       ]
-     ]
+     ],
+     "tr": "Claro, está no seu cartão-chave."
     },
     {
      "who": "Você",
@@ -346,7 +352,8 @@
        "breakfast"
       ]
      ],
-     "pt": "Pergunte o horário do café da manhã."
+     "pt": "Pergunte o horário do café da manhã.",
+     "tr": "Que horas é o café da manhã?"
     },
     {
      "who": "Recepcionista",
@@ -367,7 +374,8 @@
        "ten.",
        "ten"
       ]
-     ]
+     ],
+     "tr": "Das sete às dez."
     }
    ]
   },

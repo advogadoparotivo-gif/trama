@@ -184,7 +184,8 @@
        "café.",
        "café"
       ]
-     ]
+     ],
+     "tr": "É meio-dia. Você se senta na varanda de um café."
     }
    ]
   },
@@ -238,7 +239,8 @@
       ],
       "lit": "o que é que eu lhe sirvo?",
       "note": "Pergunta típica de garçom. Resposta direta: o que você quer."
-     }
+     },
+     "tr": "Bom dia! O que vai querer?"
     },
     {
      "who": "Você",
@@ -268,7 +270,8 @@
        "s'il vous plaît"
       ]
      ],
-     "pt": "Peça um café e um croissant."
+     "pt": "Peça um café e um croissant.",
+     "tr": "Um café e um croissant, por favor."
     },
     {
      "who": "Garçom",
@@ -285,7 +288,8 @@
        "à emporter ?",
        "à emporter"
       ]
-     ]
+     ],
+     "tr": "Para comer aqui ou para levar?"
     },
     {
      "who": "Você",
@@ -299,7 +303,8 @@
        "merci"
       ]
      ],
-     "pt": "Diga que é para comer aqui."
+     "pt": "Diga que é para comer aqui.",
+     "tr": "Aqui mesmo, obrigado(a)."
     }
    ]
   },
@@ -334,7 +339,8 @@
        "s'il vous plaît"
       ]
      ],
-     "pt": "Peça a conta."
+     "pt": "Peça a conta.",
+     "tr": "A conta, por favor."
     },
     {
      "who": "Garçom",
@@ -351,7 +357,8 @@
        "euros.",
        "euros"
       ]
-     ]
+     ],
+     "tr": "Dá seis euros."
     },
     {
      "who": "Você",
@@ -373,7 +380,8 @@
        "par carte"
       ]
      ],
-     "pt": "Pergunte se pode pagar com cartão."
+     "pt": "Pergunte se pode pagar com cartão.",
+     "tr": "Posso pagar com cartão?"
     },
     {
      "who": "Garçom",
@@ -386,7 +394,8 @@
        "{name} !",
        null
       ]
-     ]
+     ],
+     "tr": "Claro, {name}!"
     },
     {
      "who": "Você",
@@ -418,7 +427,11 @@
        ]
       }
      ],
-     "pt": "Agradeça e diga que está muito satisfeito(a)."
+     "pt": "Agradeça e diga que está muito satisfeito(a).",
+     "tr": {
+      "m": "Obrigado, estou muito satisfeito!",
+      "f": "Obrigada, estou muito satisfeita!"
+     }
     }
    ]
   },

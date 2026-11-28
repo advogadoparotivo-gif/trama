@@ -163,7 +163,8 @@
        "vas de compras.",
        "vas de compras"
       ]
-     ]
+     ],
+     "tr": "É sábado e você vai às compras."
     }
    ]
   },
@@ -182,7 +183,8 @@
        "¿Te puedo ayudar?",
        "te puedo ayudar"
       ]
-     ]
+     ],
+     "tr": "Olá! Posso te ajudar?"
     },
     {
      "who": "Você",
@@ -204,7 +206,8 @@
        "camiseta"
       ]
      ],
-     "pt": "Diga que sim, que procura uma camiseta."
+     "pt": "Diga que sim, que procura uma camiseta.",
+     "tr": "Sim, procuro uma camiseta."
     },
     {
      "who": "Vendedora",
@@ -217,7 +220,8 @@
        "usas?",
        "usas"
       ]
-     ]
+     ],
+     "tr": "Que tamanho você usa?"
     },
     {
      "who": "Você",
@@ -257,7 +261,8 @@
       ],
       "lit": "posso prová-la em mim?",
       "note": "Os pronomes se juntam ao infinitivo, e a palavra ganha acento."
-     }
+     },
+     "tr": "M. Posso provar?"
     },
     {
      "who": "Vendedora",
@@ -278,7 +283,8 @@
        "al fondo.",
        "al fondo"
       ]
-     ]
+     ],
+     "tr": "Claro, os provadores ficam no fundo."
     }
    ]
   },
@@ -317,7 +323,8 @@
        "una l"
       ]
      ],
-     "pt": "Diga que ficou pequena e peça uma L (G)."
+     "pt": "Diga que ficou pequena e peça uma L (G).",
+     "tr": "Ficou pequena. Tem uma G?"
     },
     {
      "who": "Vendedora",
@@ -338,7 +345,8 @@
        "{name}?",
        null
       ]
-     ]
+     ],
+     "tr": "Sim, aqui está. Mais alguma coisa, {name}?"
     },
     {
      "who": "Você",
@@ -370,7 +378,11 @@
        ]
       }
      ],
-     "pt": "Recuse, agradeça e diga que está muito contente."
+     "pt": "Recuse, agradeça e diga que está muito contente.",
+     "tr": {
+      "m": "Não, obrigado. Estou muito contente!",
+      "f": "Não, obrigada. Estou muito contente!"
+     }
     }
    ],
    "tip": {

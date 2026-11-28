@@ -119,7 +119,8 @@
        "Museo del Prado.",
        "museo del prado"
       ]
-     ]
+     ],
+     "tr": "Você quer ir ao Museu do Prado."
     }
    ]
   },
@@ -153,7 +154,11 @@
        ]
       }
      ],
-     "pt": "Peça licença e diga que está um pouco perdido(a)."
+     "pt": "Peça licença e diga que está um pouco perdido(a).",
+     "tr": {
+      "m": "Com licença, estou um pouco perdido.",
+      "f": "Com licença, estou um pouco perdida."
+     }
     },
     {
      "who": "Você",
@@ -171,7 +176,8 @@
        "el billete"
       ]
      ],
-     "pt": "Pergunte onde se compra o bilhete."
+     "pt": "Pergunte onde se compra o bilhete.",
+     "tr": "Onde se compra o bilhete?"
     },
     {
      "who": "Funcionária",
@@ -184,7 +190,8 @@
        "a la derecha.",
        "a la derecha"
       ]
-     ]
+     ],
+     "tr": "Na máquina, à direita."
     }
    ],
    "tip": {
@@ -227,7 +234,8 @@
        "museo del prado"
       ]
      ],
-     "pt": "Pergunte qual linha vai ao Prado."
+     "pt": "Pergunte qual linha vai ao Prado.",
+     "tr": "Qual linha vai ao Prado?"
     },
     {
      "who": "Funcionária",
@@ -270,7 +278,8 @@
       ],
       "lit": "desça-se em Atocha",
       "note": "No imperativo, o pronome vem grudado no verbo: bájate, siéntate."
-     }
+     },
+     "tr": "A linha um. Desça em Atocha."
     },
     {
      "who": "Você",
@@ -280,7 +289,8 @@
        "muchas gracias"
       ]
      ],
-     "pt": "Agradeça muito."
+     "pt": "Agradeça muito.",
+     "tr": "Muito obrigado(a)!"
     },
     {
      "who": "Funcionária",
@@ -297,7 +307,8 @@
        "¡Buen viaje!",
        "buen viaje"
       ]
-     ]
+     ],
+     "tr": "De nada, {name}! Boa viagem!"
     }
    ]
   },

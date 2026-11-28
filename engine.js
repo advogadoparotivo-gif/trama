@@ -41,7 +41,7 @@ function tokens(line){
 const sayText = line => tokens(line).map(t=>t[0]).join(" ");
 function lineHTML(line){
   const ws=tokens(line).map(([t,k])=>k?`<button type="button" class="w" data-k="${esc(k)}">${esc(t)}</button>`:`<span class="p">${esc(t)}</span>`).join(" ");
-  return `<div class="line"><div class="who">${esc(line.who)} <button type="button" class="say" data-say="${esc(sayText(line))}" aria-label="Ouvir a frase">▶ ouvir</button>${/^(você|vous|you)$/i.test(line.who)&&tokens(line).some(t=>t[1])?` <button type="button" class="say" data-practice="${esc(sayText(line))}" aria-label="Falar esta frase">🎤 falar</button>`:""}${line.inside?` <button type="button" class="say" data-inside="${INS.push(line.inside)-1}">🔍 dentro da frase</button>`:""}</div><div class="fr">${ws}</div></div>`;
+  return `<div class="line"><div class="who">${esc(line.who)} <button type="button" class="say" data-say="${esc(sayText(line))}" aria-label="Ouvir a frase">▶ ouvir</button>${/^(você|vous|you)$/i.test(line.who)&&tokens(line).some(t=>t[1])?` <button type="button" class="say" data-practice="${esc(sayText(line))}" aria-label="Falar esta frase">🎤 falar</button>`:""}${line.inside?` <button type="button" class="say" data-inside="${INS.push(line.inside)-1}">🔍 dentro da frase</button>`:""}</div><div class="fr">${ws}</div>${line.tr&&SHOWTR?`<div class="tr">${esc(pick(line.tr).replace("{name}",S.name))}</div>`:""}</div>`;
 }
 const dictHTML=`<div class="dict" id="dict"><span class="muted">Toque em qualquer palavra sublinhada para ver o significado.</span></div>`;
 function showWord(k,btn){
@@ -308,6 +308,7 @@ async function micTestOn(){
 }
 
 /* ---------- Cena fala a fala + Sua vez + Dentro da frase ---------- */
+let SHOWTR = true; try{ SHOWTR = localStorage.getItem("trama-tr") !== "0"; }catch(e){}
 let AUTO = true; try{ AUTO = localStorage.getItem("trama-auto") !== "0"; }catch(e){}
 let INS = [];
 const GENERIC = {
@@ -337,7 +338,7 @@ function replyHTML(st,i,j){
 }
 function sceneHTML(st,i){
   const last=st.lines.length-1, b=Math.min(S.beat,last);
-  let h=`<div class="row"><span class="kicker">${esc(st.kicker)}</span><button type="button" class="say autob" id="autob">${AUTO?"🔊 voz automática":"🔇 voz desligada"}</button></div><div class="scene">`;
+  let h=`<div class="row"><span class="kicker">${esc(st.kicker)}</span><span class="tools"><button type="button" class="say" id="trb">${SHOWTR?"🇧🇷 tradução: sim":"🇧🇷 tradução: não"}</button><button type="button" class="say" id="autob">${AUTO?"🔊 voz automática":"🔇 voz desligada"}</button></span></div><div class="scene">`;
   for(let j=0;j<=b;j++){ const l=st.lines[j]; h += (isReply(l) && !S.replied[rkey(i,j)]) ? replyHTML(st,i,j) : lineHTML(l); }
   h+=`</div>`;
   if(b<last) h+=`<p class="muted small">Fala ${b+1} de ${last+1}. Toque em <b>Próxima fala</b> para continuar a cena.</p>`;
@@ -369,6 +370,7 @@ function welcomeHTML(){
 function listHTML(){
   return `<span class="kicker">Seus capítulos · ${esc(S.course.name)}</span><h1>${esc(S.course.hello.replace("{name}",S.name))}</h1>
    <div class="chlist">${S.catalog.map((c,i)=>`<button type="button" class="ch" data-ch="${i}"><span class="st ${DONE[S.courseId+":"+c.id]?"done":""}">Capítulo ${i+1} · ${esc(c.level)} · ${DONE[S.courseId+":"+c.id]?"concluído ✓":"novo"}</span><h2>${esc(c.title)}</h2><span class="muted">${esc(c.subtitle)}</span></button>`).join("")}
+   <button type="button" class="ch" id="goLang"><span class="st">Idioma</span><h2>🌐 Trocar idioma</h2><span class="muted">Francês, inglês ou espanhol: seu progresso em cada um fica salvo</span></button>
    <button type="button" class="ch" id="goMic"><span class="st">Ferramenta</span><h2>🎤 Testar microfone</h2><span class="muted">Confira permissão, volume e reconhecimento de voz</span></button>
    <div class="lock"><span class="kicker">Em breve</span><b>${esc(S.course.soon[0])}</b><span class="muted">${esc(S.course.soon[1])}</span></div></div>`;
 }
@@ -386,7 +388,7 @@ function render(){
   const body=$("body"), next=$("next"), back=$("back"), prog=$("prog");
   if(S.view==="welcome"){
     prog.innerHTML=""; $("tag").textContent="Trama";
-    body.innerHTML=welcomeHTML(); back.style.visibility="hidden";
+    body.innerHTML=welcomeHTML(); back.style.visibility="hidden"; next.style.display="";
     const ok=()=>{const c=S.courses.find(x=>x.id===S.courseId); next.disabled=!(c&&S.name.trim()&&(!c.gender||S.gender)); $("gbox").style.display=c&&!c.gender?"none":"grid";};
     document.querySelectorAll('input[name="c"]').forEach(r=>r.addEventListener("change",ev=>{S.courseId=ev.target.value;ok()}));
     $("name").addEventListener("input",e=>{S.name=e.target.value.replace(/[<>]/g,"");ok()});
@@ -422,6 +424,7 @@ function render(){
     next.textContent = pendingReply() ? "Responda acima ↑" : more ? "Próxima fala ›" : "Continuar";
     next.disabled = pendingReply();
     const rp=$("reply"); if(rp) try{ rp.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
+    const tb=$("trb"); if(tb) tb.addEventListener("click",()=>{ SHOWTR=!SHOWTR; try{localStorage.setItem("trama-tr",SHOWTR?"1":"0")}catch(e){} render(); });
     const ab=$("autob"); if(ab) ab.addEventListener("click",()=>{ AUTO=!AUTO; try{localStorage.setItem("trama-auto",AUTO?"1":"0")}catch(e){} ab.textContent=AUTO?"🔊 voz automática":"🔇 voz desligada"; });
     if(S.autoSpeak && AUTO && !pendingReply()) speak(sayText(st.lines[S.beat]));
     const cur=document.querySelector(".scene > :last-child"); if(cur && S.beat>0) try{ cur.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
@@ -456,6 +459,7 @@ $("body").addEventListener("click",e=>{
     MIC.onScore = pct => { if(pct>=60){ S.replied[k]=true; S.flash=`<div class="fb ok">Resposta aceita pela sua fala: ${pct}% de acerto.</div>`; render(); } };
     practice(target); return;
   }
+  if(e.target.closest("#goLang")){ S.view="welcome"; render(); return; }
   if(e.target.closest("#goMic")){S.view="mic";render();return;}
   if(S.view!=="lesson") return;
   const st=S.ch.steps[S.step];
