@@ -1,0 +1,83 @@
+{
+ "fr": [
+  {
+   "term": "C'est pas la mer à boire",
+   "pt": "Não é nenhum bicho de sete cabeças",
+   "ex": "Allez, ce devoir, c'est pas la mer à boire!"
+  },
+  {
+   "term": "Avoir le cafard",
+   "pt": "Estar pra baixo, deprimido",
+   "ex": "Le dimanche soir, j'ai souvent le cafard."
+  },
+  {
+   "term": "Poser un lapin",
+   "pt": "Dar um bolo em alguém",
+   "ex": "Il m'a posé un lapin hier soir."
+  },
+  {
+   "term": "Coûter les yeux de la tête",
+   "pt": "Custar os olhos da cara",
+   "ex": "Ce téléphone coûte les yeux de la tête."
+  },
+  {
+   "term": "Avoir la flemme",
+   "pt": "Estar com preguiça",
+   "ex": "J'ai la flemme de cuisiner ce soir."
+  }
+ ],
+ "en": [
+  {
+   "term": "Break the ice",
+   "pt": "Quebrar o gelo",
+   "ex": "A good joke can break the ice."
+  },
+  {
+   "term": "Piece of cake",
+   "pt": "Moleza, fácil demais",
+   "ex": "The test was a piece of cake."
+  },
+  {
+   "term": "Under the weather",
+   "pt": "Meio indisposto",
+   "ex": "I'm feeling a bit under the weather."
+  },
+  {
+   "term": "Hit the road",
+   "pt": "Pegar a estrada, ir embora",
+   "ex": "It's late, let's hit the road."
+  },
+  {
+   "term": "Call it a day",
+   "pt": "Encerrar por hoje",
+   "ex": "We did a lot. Let's call it a day."
+  }
+ ],
+ "es": [
+  {
+   "term": "Estar en las nubes",
+   "pt": "Estar no mundo da lua",
+   "ex": "Hoy estás en las nubes, ¿qué pasa?"
+  },
+  {
+   "term": "Ponerse las pilas",
+   "pt": "Se esforçar, acordar pra vida",
+   "ex": "Tengo examen, me pongo las pilas."
+  },
+  {
+   "term": "Costar un ojo de la cara",
+   "pt": "Custar os olhos da cara",
+   "ex": "El viaje costó un ojo de la cara."
+  },
+  {
+   "term": "Tomar el pelo",
+   "pt": "Zoar, enganar de brincadeira",
+   "ex": "¡No me tomes el pelo!"
+  },
+  {
+   "term": "Ser pan comido",
+   "pt": "Ser moleza",
+   "ex": "Este ejercicio es pan comido."
+  }
+ ]
+}

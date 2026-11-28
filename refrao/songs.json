@@ -48,7 +48,19 @@
    "ciel": "céu",
    "bleu": "azul",
    "pense": "penso"
-  }
+  },
+  "artist": "Lumière Café",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 1,
+    "text": "«Je prends mon café»: o verbo prendre (pegar) é usado para comer e beber: prendre un café = tomar um café."
+   },
+   {
+    "line": 4,
+    "text": "«la vie est belle»: adjetivo feminino. Beau vira belle diante de palavra feminina."
+   }
+  ]
  },
  {
   "id": "fr-train",
@@ -101,7 +113,19 @@
    "heureux": "feliz",
    "amis": "amigos",
    "bleu": "azul"
-  }
+  },
+  "artist": "Lumière Café",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 0,
+    "text": "«part à minuit»: partir no presente, 3ª pessoa. À + hora indica horário exato."
+   },
+   {
+    "line": 1,
+    "text": "«mon cœur aussi»: aussi = também, sempre depois da palavra."
+   }
+  ]
  },
  {
   "id": "fr-route",
@@ -156,7 +180,15 @@
    "retrouver": "reencontrar",
    "goût": "gosto",
    "matin": "manhã"
-  }
+  },
+  "artist": "Lumière Café",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 0,
+    "text": "«Si tu veux»: si + presente para condição real. Vouloir → je veux, tu veux."
+   }
+  ]
  },
  {
   "id": "en-coffee",
@@ -208,7 +240,19 @@
    "sky": "céu",
    "clear": "limpo",
    "blue": "azul"
-  }
+  },
+  "artist": "The Paper Boats",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 0,
+    "text": "«every day» separado = todo dia. «everyday» junto é adjetivo (cotidiano)."
+   },
+   {
+    "line": 1,
+    "text": "«I'm on my way» = estou a caminho. Expressão fixa muito usada."
+   }
+  ]
  },
  {
   "id": "en-city",
@@ -261,7 +305,15 @@
    "know": "sei",
    "road": "estrada",
    "ready": "pronto"
-  }
+  },
+  "artist": "The Paper Boats",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 0,
+    "text": "Present continuous (is shining) descreve o que acontece agora."
+   }
+  ]
  },
  {
   "id": "en-rain",
@@ -316,7 +368,15 @@
    "place": "lugar",
    "free": "libertar",
    "mind": "mente"
-  }
+  },
+  "artist": "The Paper Boats",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 0,
+    "text": "«on the window»: on para superfície. In the window seria dentro da vitrine."
+   }
+  ]
  },
  {
   "id": "es-dias",
@@ -369,7 +429,19 @@
    "tengo": "tenho",
    "ganas": "vontade",
    "cantar": "cantar"
-  }
+  },
+  "artist": "Sol de Tarde",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 0,
+    "text": "«ya sale el sol»: ya = já. Salir (sair) também significa nascer, para o sol."
+   },
+   {
+    "line": 3,
+    "text": "«va a empezar»: ir a + infinitivo = futuro próximo, igual ao vou começar."
+   }
+  ]
  },
  {
   "id": "es-playa",
@@ -417,7 +489,15 @@
    "luna": "lua",
    "junto": "junto",
    "mar": "mar"
-  }
+  },
+  "artist": "Sol de Tarde",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 0,
+    "text": "Em espanhol, el/la seguem o gênero da palavra: la playa, el mar."
+   }
+  ]
  },
  {
   "id": "es-estacion",
@@ -467,6 +547,224 @@
    "volver": "voltar",
    "contigo": "com você",
    "primero": "primeiro"
-  }
+  },
+  "artist": "Sol de Tarde",
+  "type": "musica",
+  "notes": [
+   {
+    "line": 0,
+    "text": "«Si me esperas»: pronome antes do verbo conjugado. Me esperas = você me espera."
+   }
+  ]
+ },
+ {
+  "id": "fr-pod",
+  "lang": "fr",
+  "title": "À la boulangerie",
+  "artist": "Petits Dialogues",
+  "type": "podcast",
+  "level": "fácil",
+  "bpm": 0,
+  "lines": [
+   {
+    "t": "Bonjour, madame!",
+    "pt": "Bom dia, senhora!",
+    "who": "A"
+   },
+   {
+    "t": "Bonjour! Vous désirez?",
+    "pt": "Bom dia! O que deseja?",
+    "who": "B"
+   },
+   {
+    "t": "Une baguette, s'il vous plaît.",
+    "pt": "Uma baguete, por favor.",
+    "who": "A"
+   },
+   {
+    "t": "Et avec ceci?",
+    "pt": "E mais alguma coisa?",
+    "who": "B"
+   },
+   {
+    "t": "Deux croissants aussi.",
+    "pt": "Dois croissants também.",
+    "who": "A"
+   },
+   {
+    "t": "Ça fait trois euros.",
+    "pt": "Dá três euros.",
+    "who": "B"
+   },
+   {
+    "t": "Voilà. Merci beaucoup!",
+    "pt": "Aqui está. Muito obrigado!",
+    "who": "A"
+   },
+   {
+    "t": "Bonne journée!",
+    "pt": "Bom dia para você!",
+    "who": "B"
+   }
+  ],
+  "gloss": {
+   "bonjour": "bom dia",
+   "madame": "senhora",
+   "désirez": "deseja",
+   "baguette": "baguete",
+   "plaît": "agrada (por favor)",
+   "ceci": "isto",
+   "deux": "dois",
+   "aussi": "também",
+   "fait": "faz",
+   "trois": "três",
+   "euros": "euros",
+   "voilà": "aqui está",
+   "merci": "obrigado",
+   "beaucoup": "muito",
+   "journée": "dia"
+  },
+  "notes": []
+ },
+ {
+  "id": "en-pod",
+  "lang": "en",
+  "title": "At the Airport",
+  "artist": "Small Talks",
+  "type": "podcast",
+  "level": "médio",
+  "bpm": 0,
+  "lines": [
+   {
+    "t": "Good morning. Can I see your passport?",
+    "pt": "Bom dia. Posso ver seu passaporte?",
+    "who": "A"
+   },
+   {
+    "t": "Sure, here you are.",
+    "pt": "Claro, aqui está.",
+    "who": "B"
+   },
+   {
+    "t": "Where are you flying today?",
+    "pt": "Para onde você voa hoje?",
+    "who": "A"
+   },
+   {
+    "t": "I'm going to London for work.",
+    "pt": "Vou para Londres a trabalho.",
+    "who": "B"
+   },
+   {
+    "t": "Any bags to check?",
+    "pt": "Alguma mala para despachar?",
+    "who": "A"
+   },
+   {
+    "t": "Just one small suitcase.",
+    "pt": "Só uma mala pequena.",
+    "who": "B"
+   },
+   {
+    "t": "Your gate is number twelve.",
+    "pt": "Seu portão é o número doze.",
+    "who": "A"
+   },
+   {
+    "t": "Thank you. Have a nice day!",
+    "pt": "Obrigado. Tenha um bom dia!",
+    "who": "B"
+   }
+  ],
+  "gloss": {
+   "morning": "manhã",
+   "passport": "passaporte",
+   "sure": "claro",
+   "flying": "voando",
+   "today": "hoje",
+   "going": "indo",
+   "work": "trabalho",
+   "bags": "malas",
+   "check": "despachar",
+   "just": "só",
+   "small": "pequena",
+   "suitcase": "mala",
+   "gate": "portão",
+   "number": "número",
+   "twelve": "doze",
+   "thank": "agradecer",
+   "nice": "bom"
+  },
+  "notes": []
+ },
+ {
+  "id": "es-pod",
+  "lang": "es",
+  "title": "En el restaurante",
+  "artist": "Charlas Cortas",
+  "type": "podcast",
+  "level": "médio",
+  "bpm": 0,
+  "lines": [
+   {
+    "t": "Buenas noches, ¿mesa para dos?",
+    "pt": "Boa noite, mesa para dois?",
+    "who": "A"
+   },
+   {
+    "t": "Sí, cerca de la ventana, por favor.",
+    "pt": "Sim, perto da janela, por favor.",
+    "who": "B"
+   },
+   {
+    "t": "Aquí tienen la carta.",
+    "pt": "Aqui está o cardápio.",
+    "who": "A"
+   },
+   {
+    "t": "¿Qué nos recomienda?",
+    "pt": "O que nos recomenda?",
+    "who": "B"
+   },
+   {
+    "t": "La paella está muy rica hoy.",
+    "pt": "A paella está muito gostosa hoje.",
+    "who": "A"
+   },
+   {
+    "t": "Perfecto, una paella y agua.",
+    "pt": "Perfeito, uma paella e água.",
+    "who": "B"
+   },
+   {
+    "t": "¿Algo más para beber?",
+    "pt": "Algo mais para beber?",
+    "who": "A"
+   },
+   {
+    "t": "No, gracias. La cuenta después.",
+    "pt": "Não, obrigado. A conta depois.",
+    "who": "B"
+   }
+  ],
+  "gloss": {
+   "noches": "noites",
+   "mesa": "mesa",
+   "dos": "dois",
+   "cerca": "perto",
+   "ventana": "janela",
+   "carta": "cardápio",
+   "recomienda": "recomenda",
+   "rica": "gostosa",
+   "hoy": "hoje",
+   "perfecto": "perfeito",
+   "agua": "água",
+   "algo": "algo",
+   "beber": "beber",
+   "gracias": "obrigado",
+   "cuenta": "conta",
+   "después": "depois"
+  },
+  "notes": []
  }
 ]
