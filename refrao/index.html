@@ -208,7 +208,11 @@ body[data-view="play"] .deck,body[data-view="sync"] .deck{position:static}
 .lyrics.sy .ln .t{font-size:1.05rem}
 .tc{font:700 .8rem ui-monospace,monospace;color:var(--muted);min-width:54px}
 .ln.sel{outline:2px solid var(--accent2)}
+.lyrics.sy .ln.live{background:var(--soft);border-left-color:var(--accent)}
+.lyrics.sy .ln.live .t::after{content:"  ♪";color:var(--accent)}
 .adj{width:100%;text-align:left}
+.lrbox{gap:6px}.lrres{display:grid;gap:6px}.lrres .rv{text-align:left;cursor:pointer;width:100%}
+.banner.bad{border-color:var(--bad);color:var(--bad)}
 </style>
 </head>
 <body>
@@ -216,7 +220,7 @@ body[data-view="play"] .deck,body[data-view="sync"] .deck{position:static}
 <main id="main"><p class="muted">Carregando…</p></main>
 <nav id="nav"></nav>
 <div id="ytwrap"><div id="ytp"></div></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>

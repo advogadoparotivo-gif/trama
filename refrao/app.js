@@ -129,7 +129,7 @@ function ytEnsure(vid){ return ytLoad().then(()=>new Promise(res=>{
   Y.waiters.push(res); if(Y.p) return; Y.vid=vid;
   Y.p=new YT.Player("ytp",{videoId:vid, width:"100%", height:"100%", playerVars:{playsinline:1, rel:0, modestbranding:1},
     events:{onReady:()=>{ Y.ready=true; Y.waiters.splice(0).forEach(f=>f()); },
-      onError:e=>{ Y.err=e.data; toast(e.data===101||e.data===150?"Este vídeo não pode tocar fora do YouTube. Tente outro link (ex.: lyric video).":"Não consegui tocar este vídeo."); }}});
+      onError:e=>{ Y.err=e.data; if(S.view==="sync") render(); toast(e.data===101||e.data===150?"Este vídeo não pode tocar fora do YouTube. Tente outro link (ex.: lyric video).":"Não consegui tocar este vídeo."); }}});
 })).catch(()=>toast("Sem conexão com o YouTube. Usando voz sintética.")); }
 const synced = (s,li) => isMine(s) && s.yt && typeof s.lines[li].s==="number";
 function segEnd(s,li){ const st=s.lines[li].s; for(let j=li+1;j<s.lines.length;j++) if(typeof s.lines[j].s==="number"&&s.lines[j].s>st) return s.lines[j].s; return st+6; }
@@ -298,7 +298,7 @@ V.profile=()=>{ const tabs=[["perfil","Perfil"],["conq","Conquistas"],["liga","L
 /* ---------- Render e eventos ---------- */
 function render(){ weekGel(); $("top").innerHTML=topHTML(); $("nav").innerHTML=navHTML(); $("main").innerHTML=V[S.view]();
   document.body.dataset.view=S.view; bind(); requestAnimationFrame(placeYT); }
-function go(v){ if(S.view==="play") stopPlay(); if(S.view==="sync") ytStop(); const [a,b]=v.split(":"); S.view=a; if(b) S.tab=b; if(a!=="notebook") S.rev=null; render(); $("main").scrollTop=0; window.scrollTo(0,0); }
+function go(v){ if(S.view==="play") stopPlay(); if(S.view==="sync") ytStop(); S.lr=null; if(v!=="add"&&v!=="sync") S.lrc=null; const [a,b]=v.split(":"); S.view=a; if(b) S.tab=b; if(a!=="notebook") S.rev=null; render(); $("main").scrollTop=0; window.scrollTo(0,0); }
 function toast(t){ let e=document.querySelector(".tipw"); if(!e){ e=document.createElement("div"); e.className="tipw"; document.body.appendChild(e); } e.textContent=t; clearTimeout(e._t); e._t=setTimeout(()=>e.remove(),2600); }
 function bind(){
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ if(b.dataset.go==="add"&&S.view!=="song") S.edit=null; go(b.dataset.go); });
@@ -397,6 +397,7 @@ V.add=()=>{ const e=S.edit?song(S.edit):null;
    <label>Link do YouTube <input id="fYt" placeholder="https://www.youtube.com/watch?v=..." value="${e&&e.yt?"https://youtu.be/"+e.yt:""}"></label>
    <div class="row2"><label>Título <input id="fT" value="${esc(e?e.title:"")}"></label><label>Artista <input id="fA" value="${esc(e?e.artist||"":"")}"></label></div>
    <label>Idioma da música <select id="fL">${Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${(e?e.lang:"en")===k?"selected":""}>${l.flag} ${l.name}</option>`).join("")}</select></label>
+   <div class="panel lrbox"><b>⚡ Letra já sincronizada (automático)</b><small class="muted">Busca a letra com os tempos de cada linha pelo título e artista. Depois é só conferir com o vídeo.</small><button class="ghost" id="lrFind">🔎 Buscar letra sincronizada</button>${lrHTML()}</div>
    <label>Letra <small class="muted">uma linha por verso; linhas como [Refrão] são ignoradas</small><textarea id="fLy" rows="12" placeholder="Cole aqui a letra">${esc(e?e.lines.map(l=>l.t).join("\n"):"")}</textarea></label>
    <label>Tradução (opcional) <small class="muted">uma linha para cada verso, na mesma ordem. Libera o nível Avançado e a tradução embaixo da letra.</small><textarea id="fPt" rows="8" placeholder="Cole aqui a tradução">${esc(e?e.lines.map(l=>l.pt||"").join("\n"):"")}</textarea></label>
    <div class="msg bad" id="fMsg"></div>
@@ -408,23 +409,59 @@ function saveSong(){ const yt=ytId($("fYt").value), title=$("fT").value.trim(), 
   if(!title){ m.textContent="Dê um título à música."; return; } if(ly.length<3){ m.textContent="Cole pelo menos 3 linhas de letra."; return; }
   const old=S.edit?song(S.edit):null;
   const lines=ly.map((t,i)=>{ const o=old&&old.lines[i]&&old.lines[i].t===t?old.lines[i]:null; const l={t}; if(pt[i]) l.pt=pt[i]; if(o&&typeof o.s==="number"&&old.yt===yt) l.s=o.s; return l; });
+  if(S.lrc&&S.lrc.lines) applyLrc(lines, S.lrc.lines); const auto=S.lrc&&S.lrc.lines; S.lrc=null;
   const obj={id:old?old.id:"u"+Date.now().toString(36), type:"minha", lang, title, artist:$("fA").value.trim(), yt, lines, notes:[], gloss:{}, bpm:0, level:"—"};
   if(old) P.mine[P.mine.indexOf(old)]=obj; else { P.mine.unshift(obj); if(P.mine.length===1) P.showEx=false; }
   save(); refreshSongs(); S.song=obj; S.edit=null;
-  if(yt && obj.lines.some(l=>typeof l.s!=="number")){ S.sy={i:Math.max(0,obj.lines.findIndex(l=>typeof l.s!=="number")), sel:-1}; go("sync"); ytEnsure(yt); } else go("song"); }
+  if(yt && auto){ S.sy={i:obj.lines.length, sel:0, auto:1}; go("sync"); ytEnsure(yt); }
+  else if(yt && obj.lines.some(l=>typeof l.s!=="number")){ S.sy={i:Math.max(0,obj.lines.findIndex(l=>typeof l.s!=="number")), sel:-1}; go("sync"); ytEnsure(yt); } else go("song"); }
 const fmt = t => typeof t==="number" ? Math.floor(t/60)+":"+(t%60).toFixed(1).padStart(4,"0") : "—";
 V.sync=()=>{ const s=S.song, i=S.sy.i, sel=S.sy.sel;
   return `<button class="back" id="syBack">← ${esc(s.title)}</button><h1>Sincronizar com o vídeo</h1>
-  <p class="muted">Dê play e toque em <b>Marcar</b> (ou aperte espaço) no instante em que cada linha começa a ser cantada. Dá para ajustar depois.</p>
+  ${S.sy.auto?`<div class="banner">⚡ Tempos preenchidos automaticamente. Dê play: se a letra vier <b>adiantada ou atrasada</b> (o clipe tem introdução diferente), toque na <b>linha 1</b> no instante em que ela começa a ser cantada e depois em <b>📍 Alinhar tudo aqui</b>.</div>`
+   :`<p class="muted">Dê play e toque em <b>⏱ Marcar</b> no instante em que cada linha começa a ser cantada. Ou use a busca automática abaixo.</p>`}
+  ${Y.err?`<div class="banner bad">Este vídeo não toca fora do YouTube (erro ${Y.err}). Use ✏️ Editar e troque o link por outro da mesma música.</div>`:""}
   <div class="stage"><div class="deck"><div id="ytslot" class="ytslot"></div>
     <button class="big" id="mark" ${i>=s.lines.length?"disabled":""}>${i<s.lines.length?`⏱ Marcar linha ${i+1}`:"✓ Todas marcadas"}</button>
     <div class="row ctl"><button class="ghost" id="syPlay">▶ / ⏸</button><button class="ghost" id="syBackS">⏪ 5s</button><button class="ghost" id="undo" ${i?"":"disabled"}>↩ Desfazer</button></div>
-    ${sel>=0?`<div class="panel adj"><b>Linha ${sel+1}: ${fmt(s.lines[sel].s)}</b><div class="row"><button class="ghost sm" data-nudge="-0.5">−0,5s</button><button class="ghost sm" data-nudge="-0.1">−0,1s</button><button class="ghost sm" data-nudge="0.1">+0,1s</button><button class="ghost sm" data-nudge="0.5">+0,5s</button><button class="ghost sm" id="selPlay">▶ ouvir</button><button class="ghost sm" id="selHere">marcar aqui</button></div></div>`:""}
+    ${sel>=0?`<div class="panel adj"><b>Linha ${sel+1}: ${fmt(s.lines[sel].s)}</b><div class="row"><button class="ghost sm" data-nudge="-0.5">−0,5s</button><button class="ghost sm" data-nudge="-0.1">−0,1s</button><button class="ghost sm" data-nudge="0.1">+0,1s</button><button class="ghost sm" data-nudge="0.5">+0,5s</button><button class="ghost sm" id="selPlay">▶ ouvir</button><button class="ghost sm" id="selHere">marcar aqui</button><button class="ghost sm" id="alignHere">📍 Alinhar tudo aqui</button></div><small class="muted">“Alinhar” move todas as linhas para que esta comece no ponto atual do vídeo.</small></div>`:""}
+    <div class="row ctl"><span class="muted">Mover tudo:</span><button class="ghost sm" data-shift="-1">−1s</button><button class="ghost sm" data-shift="-0.3">−0,3s</button><button class="ghost sm" data-shift="0.3">+0,3s</button><button class="ghost sm" data-shift="1">+1s</button></div>
+    <div class="panel lrbox"><button class="ghost" id="lrFind">⚡ Buscar tempos automáticos</button>${lrHTML()}</div>
     <button class="big sm" id="sySave">Salvar</button></div>
    <div class="lyrics sy">${s.lines.map((l,j)=>`<div class="ln ${j===i?"cur":""} ${j===sel?"sel":""}" data-sel="${j}"><span class="tc">${fmt(l.s)}</span><div class="t">${esc(l.t)}</div></div>`).join("")}</div></div>`; };
-function syMark(){ const s=S.song; if(!Y.ready||S.sy.i>=s.lines.length) return; const t=Math.round(Y.p.getCurrentTime()*10)/10; s.lines[S.sy.i].s=t; S.sy.i++; save(); render(); }
+function syMark(){ const s=S.song; if(Y.err){ toast("Este vídeo não toca aqui. Troque o link em ✏️ Editar."); return; } if(!Y.ready){ toast("O vídeo ainda está carregando…"); return; } if(S.sy.i>=s.lines.length) return; const t=Math.round(Y.p.getCurrentTime()*10)/10; s.lines[S.sy.i].s=t; S.sy.i++; save(); render(); }
+setInterval(()=>{ if(S.view!=="sync"||!Y.ready||!Y.p.getCurrentTime) return; const t=Y.p.getCurrentTime(); let k=-1;
+  S.song.lines.forEach((l,i)=>{ if(typeof l.s==="number"&&l.s<=t) k=i; }); document.querySelectorAll(".lyrics.sy .ln").forEach((el,i)=>el.classList.toggle("live",i===k)); },200);
 document.addEventListener("keydown",ev=>{ if(S.view==="sync"&&ev.code==="Space"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ ev.preventDefault(); syMark(); } });
+/* ---------- Letra sincronizada (LRCLIB, base aberta e gratuita) ---------- */
+function shiftAll(d){ S.song.lines.forEach(l=>{ if(typeof l.s==="number") l.s=Math.max(0,Math.round((l.s+d)*10)/10); }); save(); render(); }
+function parseLrc(txt){ const out=[]; (txt||"").split(/\r?\n/).forEach(row=>{ const tags=[...row.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)]; const t=row.replace(/\[[^\]]*\]/g,"").trim();
+  if(!tags.length||!t) return; tags.forEach(m=>out.push({s:Math.round((+m[1]*60+ +m[2])*10)/10, t})); }); return out.sort((a,b)=>a.s-b.s); }
+const sim=(a,b)=>{ const A=new Set(loose(a).split(/\s+/)), B=loose(b).split(/\s+/); if(!B.length) return 0; return B.filter(w=>A.has(w)).length/Math.max(A.size,B.length); };
+function applyLrc(lines, lrc){ let j=0; lines.forEach(l=>{ for(let k=j;k<Math.min(lrc.length,j+6);k++){ if(sim(l.t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,""), lrc[k].t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,""))>=0.6){ l.s=lrc[k].s; j=k+1; return; } } }); }
+function lrHTML(){ const L=S.lr; if(!L) return ""; if(L.busy) return `<p class="muted">Buscando…</p>`; if(L.msg) return `<p class="bad">${esc(L.msg)}</p>`;
+  return `<div class="lrres">${L.res.map((r,i)=>`<button class="rv" data-lr="${i}"><div><b>${esc(r.trackName)}</b><small>${esc(r.artistName)}${r.albumName?" · "+esc(r.albumName):""} · ${Math.floor(r.duration/60)}:${String(Math.round(r.duration%60)).padStart(2,"0")}</small></div><span class="${r.syncedLyrics?"ok":"muted"}">${r.syncedLyrics?"⚡ sincronizada":"só texto"}</span></button>`).join("")}</div>`; }
+function lrFind(){ const inForm=!!$("fT"), title=inForm?$("fT").value.trim():S.song.title, artist=inForm?$("fA").value.trim():(S.song.artist||"");
+  if(!title){ toast("Preencha o título primeiro."); return; }
+  const keep=inForm?{yt:$("fYt").value,t:$("fT").value,a:$("fA").value,l:$("fL").value,ly:$("fLy").value,pt:$("fPt").value}:null;
+  S.lr={busy:1, res:[]}; render(); if(keep) restoreForm(keep);
+  const q=new URLSearchParams({track_name:title}); if(artist) q.set("artist_name",artist);
+  fetch("https://lrclib.net/api/search?"+q).then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+    list=(list||[]).filter(r=>!r.instrumental&&(r.syncedLyrics||r.plainLyrics)).sort((a,b)=>(b.syncedLyrics?1:0)-(a.syncedLyrics?1:0)).slice(0,6);
+    S.lr={res:list, msg:list.length?"":"Não achei essa música. Confira o título e o artista (sem “clipe oficial”, “lyric video” etc.) ou marque à mão."};
+  }).catch(()=>{ S.lr={res:[], msg:"Sem conexão com a base de letras agora. Tente de novo ou marque à mão."}; })
+  .finally(()=>{ const k=inForm&&$("fT")?{yt:$("fYt").value,t:$("fT").value,a:$("fA").value,l:$("fL").value,ly:$("fLy").value,pt:$("fPt").value}:null; render(); if(k) restoreForm(k); }); }
+function restoreForm(k){ $("fYt").value=k.yt; $("fT").value=k.t; $("fA").value=k.a; $("fL").value=k.l; $("fLy").value=k.ly; $("fPt").value=k.pt; }
+function lrPick(i){ const r=S.lr.res[i]; const lrc=parseLrc(r.syncedLyrics);
+  if($("fLy")){ const k={yt:$("fYt").value,t:$("fT").value||r.trackName,a:$("fA").value||r.artistName,l:$("fL").value,ly:"",pt:$("fPt").value};
+    if(lrc.length){ const seen=[]; lrc.forEach(x=>seen.push(x.t)); k.ly=seen.join("\n"); S.lrc={lines:lrc}; } else { k.ly=cleanLines(r.plainLyrics||"").join("\n"); S.lrc=null; }
+    S.lr=null; render(); restoreForm(k); toast(lrc.length?"⚡ Letra com tempos carregada. Confira e salve.":"Letra carregada (sem tempos).");
+  } else { if(!lrc.length){ toast("Essa versão não tem tempos. Escolha uma ⚡ sincronizada."); return; }
+    S.song.lines.forEach(l=>delete l.s); applyLrc(S.song.lines, lrc); const n=S.song.lines.filter(l=>typeof l.s==="number").length;
+    S.sy={i:S.song.lines.findIndex(l=>typeof l.s!=="number"), sel:0, auto:1}; if(S.sy.i<0) S.sy.i=S.song.lines.length; S.lr=null; save(); render();
+    toast(`⚡ ${n}/${S.song.lines.length} linhas com tempo. Confira com o vídeo.`); } }
 function bindMine(){ const on=(id,f)=>{ const e=$(id); if(e) e.onclick=f; };
+  on("lrFind",lrFind); document.querySelectorAll("[data-lr]").forEach(b=>b.onclick=()=>lrPick(+b.dataset.lr));
   on("fSave",saveSong); on("editB",()=>{ S.edit=S.song.id; go("add"); });
   const sync=()=>{ const s=S.song; S.sy={i:Math.max(0,s.lines.findIndex(l=>typeof l.s!=="number")), sel:-1}; if(S.sy.i<0) S.sy.i=s.lines.length; go("sync"); ytEnsure(s.yt); };
   on("syncB",sync); on("syncB2",sync);
@@ -433,6 +470,8 @@ function bindMine(){ const on=(id,f)=>{ const e=$(id); if(e) e.onclick=f; };
   const ex=$("exT"); if(ex) ex.onchange=()=>{ P.showEx=ex.checked; save(); refreshSongs(); render(); };
   if(S.view!=="sync") return;
   on("mark",syMark); on("syBack",()=>go("song"));
+  document.querySelectorAll("[data-shift]").forEach(b=>b.onclick=()=>{ shiftAll(+b.dataset.shift); });
+  on("alignHere",()=>{ if(!Y.ready) return toast("O vídeo ainda está carregando…"); const l=S.song.lines[S.sy.sel]; if(typeof l.s!=="number") return; shiftAll(Y.p.getCurrentTime()-l.s); toast("Tudo alinhado ✓"); });
   on("syPlay",()=>{ if(!Y.ready) return; Y.p.getPlayerState()===1?Y.p.pauseVideo():Y.p.playVideo(); });
   on("syBackS",()=>{ if(Y.ready) Y.p.seekTo(Math.max(0,Y.p.getCurrentTime()-5),true); });
   on("undo",()=>{ S.sy.i=Math.max(0,S.sy.i-1); delete S.song.lines[S.sy.i].s; save(); if(Y.ready){ const p=S.song.lines[S.sy.i-1]; if(p&&typeof p.s==="number") Y.p.seekTo(p.s,true); } render(); });
