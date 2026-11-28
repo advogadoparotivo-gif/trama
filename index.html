@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trama: idiomas em histórias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout: cartão de lição em formato celular, centralizado; progresso no topo, ações fixas embaixo */
+:root{
+  --bg:#e9eff8; --card:#ffffff; --ink:#18234d; --muted:#5a6488; --line:#d5ddec;
+  --accent:#1f3fa8; --sun:#f2b705; --sun-soft:#fff4cc; --ok:#13795b; --ok-soft:#ddf3ea; --bad:#b3261e; --bad-soft:#fbe3e1;
+  --word:#eef2fc;
+  --f-d:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --f-b:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1226; --card:#161d38; --ink:#e8ecfa; --muted:#a3abcb; --line:#2a335a;
+  --accent:#8ea8ff; --sun:#f5c842; --sun-soft:#3a3214; --ok:#4fd1a5; --ok-soft:#123528; --bad:#ff8a80; --bad-soft:#3d1a18;
+  --word:#212a4d; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d1226; --card:#161d38; --ink:#e8ecfa; --muted:#a3abcb; --line:#2a335a;
+  --accent:#8ea8ff; --sun:#f5c842; --sun-soft:#3a3214; --ok:#4fd1a5; --ok-soft:#123528; --bad:#ff8a80; --bad-soft:#3d1a18;
+  --word:#212a4d; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b);display:flex;justify-content:center;padding:20px 16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.app{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;min-height:640px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(20,30,80,.45)}
+.head{padding:16px 20px 10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px}
+.logo{font:800 1.2rem var(--f-d);letter-spacing:-.02em}
+.logo b{color:var(--sun);font-weight:800}
+.tag{margin-left:auto;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.prog{display:flex;gap:4px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line);display:block}
+.prog i.done{background:var(--accent)} .prog i.now{background:var(--sun)}
+.body{flex:1;padding:22px 20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.kicker{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+h1{font:800 1.7rem/1.15 var(--f-d);margin:0;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--muted)}
+.scene{background:linear-gradient(160deg,var(--sun-soft),var(--word));border-radius:16px;padding:18px;display:grid;gap:12px}
+.scene .emoji{display:none}
+.line{display:grid;gap:6px}
+.who{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.fr{font-size:1.3rem;line-height:1.7;display:flex;flex-wrap:wrap;gap:2px 4px;align-items:baseline}
+.w{border:0;background:transparent;color:var(--ink);padding:0 3px;border-radius:6px;border-bottom:2px dotted var(--accent);font-size:inherit;line-height:1.3}
+.w:hover,.w.sel{background:var(--word)}
+.w.sel{border-bottom-style:solid;border-bottom-color:var(--sun)}
+.p{color:var(--muted)}
+.say{border:1px solid var(--line);background:var(--card);color:var(--accent);border-radius:999px;font-size:.78rem;padding:2px 10px}
+.dict{border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:86px;display:grid;gap:4px;background:var(--card)}
+.dict .t{font:800 1.25rem var(--f-d)}
+.dict .note{font-size:.88rem;color:var(--muted)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:12px;padding:10px 14px;font-size:.95rem}
+.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.no{background:var(--bad-soft);color:var(--bad)}
+.bank,.slot{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:12px}
+.slot{border:2px dashed var(--line)}
+.chip{border:1.5px solid var(--line);background:var(--word);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:1.05rem}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--card);color:var(--ink)}
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gen label{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.gen input{accent-color:var(--accent)}
+.gen label:has(input:checked){border-color:var(--accent);background:var(--word)}
+.big{font:800 2.4rem var(--f-d);color:var(--accent)}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words span{background:var(--word);border-radius:8px;padding:4px 10px;font-size:.95rem}
+.words span b{font-weight:700}
+.lock{border:1.5px dashed var(--line);border-radius:14px;padding:14px;display:grid;gap:4px}
+.foot{padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;gap:10px}
+.btn{flex:1;border:0;border-radius:14px;padding:14px;font-weight:700;background:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn{color:#0d1226}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0d1226}}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.ghost{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 18px;font-weight:700}
+.chlist{display:grid;gap:12px}
+.ch{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.ch:hover{border-color:var(--accent)}
+.ch .st{font-size:.78rem;font-weight:700;color:var(--muted)}
+.ch .st.done{color:var(--ok)}
+.ch h2{font:800 1.15rem var(--f-d);margin:0}
+.lvl{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.lvl.big{height:16px}
+.lvl i{display:block;height:100%;width:0;background:var(--accent);transition:width .06s linear}
+.lvl i.on{background:var(--ok)}
+.listen{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 10px;border:1.5px solid var(--bad);border-radius:12px;padding:12px 14px}
+.listen .lvl{grid-column:1/-1}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.dot{animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{opacity:.3}}}
+.stop{border:1.5px solid var(--bad);background:var(--card);color:var(--bad);border-radius:10px;padding:6px 12px;font-weight:700}
+.cmp{display:flex;flex-wrap:wrap;gap:6px;font-size:1.15rem}
+.cmp span{border-radius:8px;padding:2px 8px}
+.cmp .hit{background:var(--ok-soft);color:var(--ok)}
+.cmp .miss{background:var(--bad-soft);color:var(--bad);text-decoration:underline wavy}
+select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:1;background:var(--line);color:var(--muted);cursor:not-allowed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:disabled{color:var(--muted)}}
+.reply{border:2px solid var(--sun);border-radius:14px;padding:12px 14px;display:grid;gap:10px;background:var(--card)}
+.reply .ask{font-weight:700}
+.reply .opt{font-size:1.02rem}
+.parts{display:flex;flex-wrap:wrap;gap:8px}
+.parts span{display:grid;background:var(--word);border-radius:8px;padding:6px 10px}
+.parts i{font-style:normal;font-size:.85rem;color:var(--muted)}
+.autob{margin-left:auto}
+.small{font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){.scene>:last-child{animation:rise .35s ease-out both}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
+.tip{font-size:.85rem;color:var(--muted);background:var(--sun-soft);border-radius:10px;padding:10px 12px}
+.mic{display:flex;gap:10px;flex-wrap:wrap}
+.mic button{border:1.5px solid var(--accent);background:var(--card);color:var(--accent);border-radius:12px;padding:10px 14px;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.body>*{animation:in .25s ease-out both}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
+
+@media (min-width:700px){body{font-size:19px;padding:32px}.app{max-width:680px;min-height:min(900px,calc(100vh - 64px))}}
+@media (display-mode:standalone){body{padding:0}.app{max-width:none;border-radius:0;border:0;min-height:100vh}}
+@media (display-mode:standalone) and (min-width:700px){body{padding:24px 0;font-size:20px}.app{max-width:760px;border-radius:22px;border:1px solid var(--line);min-height:calc(100vh - 48px)}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3fa8">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="app" role="application" aria-label="Lição de idiomas">
+  <div class="head">
+    <div class="row"><span class="logo">trama<b>.</b></span><span class="tag" id="tag">Trama</span></div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+  </div>
+  <div class="body" id="body" aria-live="polite"></div>
+  <div class="foot">
+    <button class="ghost" id="back" type="button" aria-label="Etapa anterior">‹</button>
+    <button class="btn" id="next" type="button">Continuar</button>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>

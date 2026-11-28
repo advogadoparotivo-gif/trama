@@ -1,0 +1,23 @@
+[
+ {
+  "id": "en1",
+  "file": "courses/en/en1.json",
+  "title": "Na cafeteria",
+  "subtitle": "Pedir, dizer o nome e pagar",
+  "level": "A1"
+ },
+ {
+  "id": "en2",
+  "file": "courses/en/en2.json",
+  "title": "No hotel",
+  "subtitle": "Check-in, Wi-Fi e café da manhã",
+  "level": "A1"
+ },
+ {
+  "id": "en3",
+  "file": "courses/en/en3.json",
+  "title": "Pedindo direções",
+  "subtitle": "Esquerda, direita e distância",
+  "level": "A1"
+ }
+]

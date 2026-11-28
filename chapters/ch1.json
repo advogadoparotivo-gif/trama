@@ -1,0 +1,380 @@
+{
+ "id": "ch1",
+ "title": "Na padaria",
+ "dict": {
+  "il": [
+   "ele / (impessoal)",
+   "Em “Il est huit heures”, funciona como o “são” das horas."
+  ],
+  "est": [
+   "é / está",
+   "Verbo être, 3ª pessoa."
+  ],
+  "huit": [
+   "oito",
+   "Pronuncia-se “uit”."
+  ],
+  "heures": [
+   "horas",
+   "O h é mudo."
+  ],
+  "tu": [
+   "você (informal)",
+   "Usado com amigos e família."
+  ],
+  "entres": [
+   "entra",
+   "Verbo entrer, 2ª pessoa (tu)."
+  ],
+  "dans": [
+   "em / dentro de",
+   ""
+  ],
+  "une": [
+   "uma",
+   "Artigo feminino."
+  ],
+  "un": [
+   "um",
+   "Artigo masculino."
+  ],
+  "petite": [
+   "pequena",
+   "Feminino de petit."
+  ],
+  "boulangerie": [
+   "padaria",
+   "Quem atende é a boulangère (padeira)."
+  ],
+  "ça": [
+   "isso",
+   "Forma curta de cela."
+  ],
+  "sent": [
+   "cheira",
+   "Verbo sentir: aqui é “ter cheiro”."
+  ],
+  "le": [
+   "o",
+   "Artigo masculino."
+  ],
+  "pain": [
+   "pão",
+   "Som nasal, parecido com “pã”."
+  ],
+  "chaud": [
+   "quente",
+   "O d final é mudo: “xô”."
+  ],
+  "bonjour": [
+   "bom dia / olá",
+   "Cumprimento padrão até o fim da tarde."
+  ],
+  "vous": [
+   "você (formal) / vocês",
+   "Use com desconhecidos, como na padaria."
+  ],
+  "désirez": [
+   "deseja",
+   "Verbo désirer. “Vous désirez ?” = O que deseja?"
+  ],
+  "baguette": [
+   "baguete",
+   "Pão comprido típico."
+  ],
+  "s'il vous plaît": [
+   "por favor",
+   "Expressão fixa, literalmente “se lhe agrada”."
+  ],
+  "voilà": [
+   "aqui está",
+   "Usado ao entregar algo."
+  ],
+  "euro": [
+   "euro",
+   "Moeda da França."
+  ],
+  "dix": [
+   "dez",
+   "Em preço: “un euro dix” = 1,10 €."
+  ],
+  "merci": [
+   "obrigado / obrigada",
+   "Igual para homem e mulher."
+  ],
+  "je": [
+   "eu",
+   ""
+  ],
+  "suis": [
+   "sou / estou",
+   "Verbo être, 1ª pessoa."
+  ],
+  "content": [
+   "contente (masc.)",
+   "O t final é mudo."
+  ],
+  "contente": [
+   "contente (fem.)",
+   "Com e final, o t é pronunciado."
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Às oito da manhã",
+   "tip": "Dica: toque em “boulangerie” e em “chaud”.",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "Il",
+       "il"
+      ],
+      [
+       "est",
+       "est"
+      ],
+      [
+       "huit",
+       "huit"
+      ],
+      [
+       "heures.",
+       "heures"
+      ],
+      [
+       "Tu",
+       "tu"
+      ],
+      [
+       "entres",
+       "entres"
+      ],
+      [
+       "dans",
+       "dans"
+      ],
+      [
+       "une",
+       "une"
+      ],
+      [
+       "petite",
+       "petite"
+      ],
+      [
+       "boulangerie.",
+       "boulangerie"
+      ],
+      [
+       "Ça",
+       "ça"
+      ],
+      [
+       "sent",
+       "sent"
+      ],
+      [
+       "le",
+       "le"
+      ],
+      [
+       "pain",
+       "pain"
+      ],
+      [
+       "chaud.",
+       "chaud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "O que significa “boulangerie”?",
+   "opts": [
+    "padaria",
+    "confeitaria",
+    "açougue",
+    "mercado"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · No balcão",
+   "tip": {
+    "m": "Você escolheu masculino, então a última fala usa “content”, com o t mudo.",
+    "f": "Você escolheu feminino, então a última fala usa “contente”, com o t pronunciado."
+   },
+   "lines": [
+    {
+     "who": "Padeira",
+     "tok": [
+      [
+       "Bonjour,",
+       "bonjour"
+      ],
+      [
+       "{name} !",
+       null
+      ],
+      [
+       "Vous",
+       "vous"
+      ],
+      [
+       "désirez ?",
+       "désirez"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Une",
+       "une"
+      ],
+      [
+       "baguette,",
+       "baguette"
+      ],
+      [
+       "s'il vous plaît.",
+       "s'il vous plaît"
+      ]
+     ],
+     "pt": "Peça uma baguete, por favor.",
+     "inside": {
+      "parts": [
+       [
+        "s'",
+        "se"
+       ],
+       [
+        "il",
+        "ele / isso"
+       ],
+       [
+        "vous",
+        "lhe (a você)"
+       ],
+       [
+        "plaît",
+        "agrada"
+       ]
+      ],
+      "lit": "se isso lhe agrada",
+      "note": "É o “por favor” formal. Com amigos: s'il te plaît."
+     }
+    },
+    {
+     "who": "Padeira",
+     "tok": [
+      [
+       "Voilà !",
+       "voilà"
+      ],
+      [
+       "Un",
+       "un"
+      ],
+      [
+       "euro",
+       "euro"
+      ],
+      [
+       "dix.",
+       "dix"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Merci !",
+       "merci"
+      ],
+      [
+       "Je",
+       "je"
+      ],
+      [
+       "suis",
+       "suis"
+      ],
+      {
+       "m": [
+        "content.",
+        "content"
+       ],
+       "f": [
+        "contente.",
+        "contente"
+       ]
+      }
+     ],
+     "pt": "Agradeça e diga que está contente."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Na padaria, como você pede “por favor”?",
+   "opts": [
+    "merci",
+    "s'il vous plaît",
+    "voilà",
+    "bonjour"
+   ],
+   "right": 1
+  },
+  {
+   "type": "build",
+   "title": "Peça uma baguete, por favor",
+   "target": [
+    "Une",
+    "baguette,",
+    "s'il",
+    "vous",
+    "plaît."
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "Merci !",
+      "merci"
+     ],
+     [
+      "Je",
+      "je"
+     ],
+     [
+      "suis",
+      "suis"
+     ],
+     {
+      "m": [
+       "content.",
+       "content"
+      ],
+      "f": [
+       "contente.",
+       "contente"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "next": "No mercado de rua: frutas, quantidades e preços."
+}

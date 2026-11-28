@@ -1,0 +1,430 @@
+{
+ "id": "es3",
+ "title": "Na loja de roupas",
+ "dict": {
+  "es": [
+   "é",
+   "Verbo ser."
+  ],
+  "sábado": [
+   "sábado",
+   ""
+  ],
+  "y": [
+   "e",
+   ""
+  ],
+  "vas de compras": [
+   "você vai às compras",
+   ""
+  ],
+  "hola": [
+   "olá",
+   "O h é mudo: “ola”."
+  ],
+  "te puedo ayudar": [
+   "posso te ajudar",
+   ""
+  ],
+  "sí": [
+   "sim",
+   ""
+  ],
+  "busco": [
+   "procuro",
+   "Verbo buscar = procurar."
+  ],
+  "una": [
+   "uma",
+   ""
+  ],
+  "camiseta": [
+   "camiseta",
+   ""
+  ],
+  "qué talla": [
+   "que tamanho",
+   "Talla = tamanho de roupa."
+  ],
+  "usas": [
+   "você usa",
+   ""
+  ],
+  "la m": [
+   "a M (tamanho)",
+   ""
+  ],
+  "puedo": [
+   "posso",
+   ""
+  ],
+  "probármela": [
+   "prová-la",
+   "Probar + me + la."
+  ],
+  "claro": [
+   "claro",
+   ""
+  ],
+  "los probadores": [
+   "os provadores",
+   ""
+  ],
+  "están": [
+   "estão",
+   ""
+  ],
+  "al fondo": [
+   "no fundo",
+   ""
+  ],
+  "me queda": [
+   "fica em mim",
+   "“Me queda pequeña” = ficou pequena em mim."
+  ],
+  "pequeña": [
+   "pequena",
+   "Concorda com “camiseta”, não com você."
+  ],
+  "tienes": [
+   "você tem",
+   ""
+  ],
+  "una l": [
+   "uma G (tamanho L)",
+   ""
+  ],
+  "aquí tienes": [
+   "aqui está",
+   "Ao entregar algo."
+  ],
+  "algo más": [
+   "mais alguma coisa",
+   ""
+  ],
+  "no": [
+   "não",
+   ""
+  ],
+  "gracias": [
+   "obrigado / obrigada",
+   ""
+  ],
+  "estoy": [
+   "estou",
+   ""
+  ],
+  "muy": [
+   "muito",
+   ""
+  ],
+  "contento": [
+   "contente (masc.)",
+   ""
+  ],
+  "contenta": [
+   "contente (fem.)",
+   ""
+  ],
+  "en": [
+   "em / no",
+   ""
+  ],
+  "talla": [
+   "tamanho",
+   ""
+  ],
+  "l?": [
+   "L",
+   ""
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Sábado",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "Es",
+       "es"
+      ],
+      [
+       "sábado",
+       "sábado"
+      ],
+      [
+       "y",
+       "y"
+      ],
+      [
+       "vas de compras.",
+       "vas de compras"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · Atendimento",
+   "lines": [
+    {
+     "who": "Vendedora",
+     "tok": [
+      [
+       "¡Hola!",
+       "hola"
+      ],
+      [
+       "¿Te puedo ayudar?",
+       "te puedo ayudar"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Sí,",
+       "sí"
+      ],
+      [
+       "busco",
+       "busco"
+      ],
+      [
+       "una",
+       "una"
+      ],
+      [
+       "camiseta.",
+       "camiseta"
+      ]
+     ],
+     "pt": "Diga que sim, que procura uma camiseta."
+    },
+    {
+     "who": "Vendedora",
+     "tok": [
+      [
+       "¿Qué talla",
+       "qué talla"
+      ],
+      [
+       "usas?",
+       "usas"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "La M.",
+       "la m"
+      ],
+      [
+       "¿Puedo",
+       "puedo"
+      ],
+      [
+       "probármela?",
+       "probármela"
+      ]
+     ],
+     "pt": "Diga seu tamanho (M) e pergunte se pode provar.",
+     "inside": {
+      "parts": [
+       [
+        "puedo",
+        "posso"
+       ],
+       [
+        "probar",
+        "provar"
+       ],
+       [
+        "me",
+        "em mim"
+       ],
+       [
+        "la",
+        "ela (a camiseta)"
+       ]
+      ],
+      "lit": "posso prová-la em mim?",
+      "note": "Os pronomes se juntam ao infinitivo, e a palavra ganha acento."
+     }
+    },
+    {
+     "who": "Vendedora",
+     "tok": [
+      [
+       "Claro,",
+       "claro"
+      ],
+      [
+       "los probadores",
+       "los probadores"
+      ],
+      [
+       "están",
+       "están"
+      ],
+      [
+       "al fondo.",
+       "al fondo"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "O que significa “talla”?",
+   "opts": [
+    "Tamanho",
+    "Cor",
+    "Preço",
+    "Modelo"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 3 · No provador",
+   "lines": [
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Me queda",
+       "me queda"
+      ],
+      [
+       "pequeña.",
+       "pequeña"
+      ],
+      [
+       "¿Tienes",
+       "tienes"
+      ],
+      [
+       "una L?",
+       "una l"
+      ]
+     ],
+     "pt": "Diga que ficou pequena e peça uma L (G)."
+    },
+    {
+     "who": "Vendedora",
+     "tok": [
+      [
+       "Sí,",
+       "sí"
+      ],
+      [
+       "aquí tienes.",
+       "aquí tienes"
+      ],
+      [
+       "¿Algo más,",
+       "algo más"
+      ],
+      [
+       "{name}?",
+       null
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "No,",
+       "no"
+      ],
+      [
+       "gracias.",
+       "gracias"
+      ],
+      [
+       "¡Estoy",
+       "estoy"
+      ],
+      [
+       "muy",
+       "muy"
+      ],
+      {
+       "m": [
+        "contento!",
+        "contento"
+       ],
+       "f": [
+        "contenta!",
+        "contenta"
+       ]
+      }
+     ],
+     "pt": "Recuse, agradeça e diga que está muito contente."
+    }
+   ],
+   "tip": {
+    "m": "“Pequeña” concorda com a camiseta. Já “contento” concorda com você.",
+    "f": "“Pequeña” concorda com a camiseta. Já “contenta” concorda com você."
+   }
+  },
+  {
+   "type": "quiz",
+   "q": "“Me queda pequeña.” O que aconteceu?",
+   "opts": [
+    "A camiseta ficou pequena",
+    "A camiseta ficou grande",
+    "A cor não agradou",
+    "O preço está alto"
+   ],
+   "right": 0
+  },
+  {
+   "type": "build",
+   "title": "Pergunte se tem a camiseta no tamanho L",
+   "target": [
+    "¿Tienes",
+    "una",
+    "camiseta",
+    "en",
+    "talla",
+    "L?"
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "Sí,",
+      "sí"
+     ],
+     [
+      "busco",
+      "busco"
+     ],
+     [
+      "una",
+      "una"
+     ],
+     [
+      "camiseta.",
+      "camiseta"
+     ]
+    ]
+   }
+  }
+ ],
+ "next": "Na farmácia: explicar o que você precisa."
+}

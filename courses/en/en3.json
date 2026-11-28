@@ -1,0 +1,293 @@
+{
+ "id": "en3",
+ "title": "Pedindo direções",
+ "dict": {
+  "you": [
+   "você",
+   ""
+  ],
+  "are": [
+   "está / é",
+   ""
+  ],
+  "lost": [
+   "perdido / perdida",
+   "Em inglês, adjetivos não mudam com o gênero."
+  ],
+  "in": [
+   "em",
+   ""
+  ],
+  "london": [
+   "Londres",
+   ""
+  ],
+  "excuse me": [
+   "com licença",
+   "Para chamar a atenção de alguém."
+  ],
+  "where is": [
+   "onde fica",
+   ""
+  ],
+  "the": [
+   "o / a",
+   ""
+  ],
+  "nearest": [
+   "mais próxima / próximo",
+   ""
+  ],
+  "tube station": [
+   "estação de metrô",
+   "Em Londres, o metrô é o “Tube”."
+  ],
+  "go straight": [
+   "siga reto",
+   ""
+  ],
+  "and": [
+   "e",
+   ""
+  ],
+  "turn left": [
+   "vire à esquerda",
+   "Turn right = vire à direita."
+  ],
+  "at the corner": [
+   "na esquina",
+   ""
+  ],
+  "is it": [
+   "é / fica",
+   ""
+  ],
+  "far": [
+   "longe",
+   ""
+  ],
+  "no": [
+   "não",
+   ""
+  ],
+  "it's": [
+   "é / fica",
+   ""
+  ],
+  "a five-minute walk": [
+   "cinco minutos a pé",
+   "“Minute” fica no singular quando vira adjetivo."
+  ],
+  "thank you so much": [
+   "muito obrigado / obrigada",
+   ""
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Sem mapa",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "You",
+       "you"
+      ],
+      [
+       "are",
+       "are"
+      ],
+      [
+       "lost",
+       "lost"
+      ],
+      [
+       "in",
+       "in"
+      ],
+      [
+       "London.",
+       "london"
+      ]
+     ]
+    }
+   ],
+   "tip": "“Lost” serve para homem e mulher: o inglês não flexiona adjetivos."
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · Pedindo ajuda",
+   "lines": [
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Excuse me,",
+       "excuse me"
+      ],
+      [
+       "where is",
+       "where is"
+      ],
+      [
+       "the",
+       "the"
+      ],
+      [
+       "nearest",
+       "nearest"
+      ],
+      [
+       "Tube station?",
+       "tube station"
+      ]
+     ],
+     "pt": "Peça licença e pergunte onde fica o metrô mais próximo."
+    },
+    {
+     "who": "Morador",
+     "tok": [
+      [
+       "Go straight",
+       "go straight"
+      ],
+      [
+       "and",
+       "and"
+      ],
+      [
+       "turn left",
+       "turn left"
+      ],
+      [
+       "at the corner.",
+       "at the corner"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Para onde você deve virar?",
+   "opts": [
+    "À esquerda, na esquina",
+    "À direita, na esquina",
+    "Seguir reto sem virar",
+    "Voltar pelo mesmo caminho"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 3 · Mais uma pergunta",
+   "lines": [
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Is it",
+       "is it"
+      ],
+      [
+       "far?",
+       "far"
+      ]
+     ],
+     "pt": "Pergunte se é longe."
+    },
+    {
+     "who": "Morador",
+     "tok": [
+      [
+       "No,",
+       "no"
+      ],
+      [
+       "it's",
+       "it's"
+      ],
+      [
+       "a five-minute walk.",
+       "a five-minute walk"
+      ]
+     ],
+     "inside": {
+      "parts": [
+       [
+        "it's",
+        "é / fica"
+       ],
+       [
+        "a",
+        "uma"
+       ],
+       [
+        "five-minute",
+        "de cinco minutos"
+       ],
+       [
+        "walk",
+        "caminhada"
+       ]
+      ],
+      "lit": "é uma caminhada de cinco minutos",
+      "note": "Quando vira adjetivo, minute fica no singular e ganha hífen."
+     }
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Thank you so much!",
+       "thank you so much"
+      ]
+     ],
+     "pt": "Agradeça muito."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "“It's a five-minute walk.” O que significa?",
+   "opts": [
+    "Fica a cinco minutos a pé",
+    "Fica a cinco minutos de carro",
+    "Fica a cinco quarteirões",
+    "Fica a quinze minutos a pé"
+   ],
+   "right": 0
+  },
+  {
+   "type": "build",
+   "title": "Pergunte onde fica o metrô mais próximo",
+   "target": [
+    "Where",
+    "is",
+    "the",
+    "nearest",
+    "Tube",
+    "station?"
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "Is it",
+      "is it"
+     ],
+     [
+      "far?",
+      "far"
+     ]
+    ]
+   }
+  }
+ ],
+ "next": "No supermercado: achar produtos e pagar no caixa."
+}

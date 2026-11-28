@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ch1",
+    "file": "chapters/ch1.json",
+    "title": "Na padaria",
+    "subtitle": "Cumprimentar, pedir e agradecer",
+    "level": "A1"
+  },
+  {
+    "id": "ch2",
+    "file": "chapters/ch2.json",
+    "title": "No mercado de rua",
+    "subtitle": "Frutas, quantidades e preços",
+    "level": "A1"
+  },
+  {
+    "id": "ch3",
+    "file": "chapters/ch3.json",
+    "title": "No café",
+    "subtitle": "Pedir, levar ou comer aqui e pagar a conta",
+    "level": "A1"
+  }
+]

@@ -1,0 +1,476 @@
+{
+ "id": "ch3",
+ "title": "No café",
+ "dict": {
+  "il": [
+   "ele / (impessoal)",
+   ""
+  ],
+  "est": [
+   "é / está",
+   ""
+  ],
+  "midi": [
+   "meio-dia",
+   "Minuit = meia-noite."
+  ],
+  "tu": [
+   "você (informal)",
+   ""
+  ],
+  "t'assois": [
+   "se senta",
+   "Verbo s'asseoir: tu t'assois = você se senta."
+  ],
+  "à la": [
+   "na / à",
+   "À + la. Com masculino vira “au”."
+  ],
+  "terrasse": [
+   "mesas na calçada",
+   "A “terrasse” é o lugar preferido dos franceses no café."
+  ],
+  "d'un": [
+   "de um",
+   "De + un, com apóstrofo."
+  ],
+  "café": [
+   "café (bebida e lugar)",
+   "Pedir “un café” traz um expresso."
+  ],
+  "bonjour": [
+   "bom dia / olá",
+   ""
+  ],
+  "qu'est-ce que": [
+   "o que",
+   ""
+  ],
+  "je": [
+   "eu",
+   ""
+  ],
+  "vous": [
+   "lhe / o senhor / a senhora",
+   "Aqui é objeto: “je vous sers” = eu lhe sirvo."
+  ],
+  "sers": [
+   "sirvo",
+   "Verbo servir. “Qu'est-ce que je vous sers ?” = O que vai ser?"
+  ],
+  "un": [
+   "um",
+   ""
+  ],
+  "et": [
+   "e",
+   "O t é mudo: “ê”."
+  ],
+  "croissant": [
+   "croissant",
+   "Pronúncia nasal: “cruaçã”."
+  ],
+  "s'il vous plaît": [
+   "por favor",
+   ""
+  ],
+  "sur place": [
+   "para comer aqui",
+   "Literalmente “no local”."
+  ],
+  "ou": [
+   "ou",
+   "Cuidado: “où”, com acento, significa “onde”."
+  ],
+  "à emporter": [
+   "para levar",
+   "Emporter = levar embora."
+  ],
+  "merci": [
+   "obrigado / obrigada",
+   ""
+  ],
+  "l'addition": [
+   "a conta",
+   "No café se pede “l'addition”, não “le compte”."
+  ],
+  "ça fait": [
+   "dá / fica (valor)",
+   ""
+  ],
+  "six": [
+   "seis",
+   "Sozinho, o x soa como s: “sis”."
+  ],
+  "euros": [
+   "euros",
+   ""
+  ],
+  "peux": [
+   "posso",
+   "Verbo pouvoir. “Je peux… ?” é um jeito educado de pedir."
+  ],
+  "payer": [
+   "pagar",
+   ""
+  ],
+  "par carte": [
+   "com cartão",
+   "Por extenso: par carte bancaire."
+  ],
+  "bien sûr": [
+   "claro",
+   "Resposta muito comum, educada e calorosa."
+  ],
+  "suis": [
+   "sou / estou",
+   ""
+  ],
+  "très": [
+   "muito",
+   ""
+  ],
+  "satisfait": [
+   "satisfeito",
+   "O t final é mudo."
+  ],
+  "satisfaite": [
+   "satisfeita",
+   "Com e final, o t é pronunciado."
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Meio-dia",
+   "tip": "Dica: “terrasse” são as mesinhas na calçada, marca registrada dos cafés franceses.",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "Il",
+       "il"
+      ],
+      [
+       "est",
+       "est"
+      ],
+      [
+       "midi.",
+       "midi"
+      ],
+      [
+       "Tu",
+       "tu"
+      ],
+      [
+       "t'assois",
+       "t'assois"
+      ],
+      [
+       "à la",
+       "à la"
+      ],
+      [
+       "terrasse",
+       "terrasse"
+      ],
+      [
+       "d'un",
+       "d'un"
+      ],
+      [
+       "café.",
+       "café"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · O pedido",
+   "tip": "“Un café” na França é um expresso pequeno. Para café com leite, peça “un café crème”.",
+   "lines": [
+    {
+     "who": "Garçom",
+     "tok": [
+      [
+       "Bonjour !",
+       "bonjour"
+      ],
+      [
+       "Qu'est-ce que",
+       "qu'est-ce que"
+      ],
+      [
+       "je",
+       "je"
+      ],
+      [
+       "vous",
+       "vous"
+      ],
+      [
+       "sers ?",
+       "sers"
+      ]
+     ],
+     "inside": {
+      "parts": [
+       [
+        "qu'est-ce que",
+        "o que é que"
+       ],
+       [
+        "je",
+        "eu"
+       ],
+       [
+        "vous",
+        "lhe (a você)"
+       ],
+       [
+        "sers",
+        "sirvo"
+       ]
+      ],
+      "lit": "o que é que eu lhe sirvo?",
+      "note": "Pergunta típica de garçom. Resposta direta: o que você quer."
+     }
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Un",
+       "un"
+      ],
+      [
+       "café",
+       "café"
+      ],
+      [
+       "et",
+       "et"
+      ],
+      [
+       "un",
+       "un"
+      ],
+      [
+       "croissant,",
+       "croissant"
+      ],
+      [
+       "s'il vous plaît.",
+       "s'il vous plaît"
+      ]
+     ],
+     "pt": "Peça um café e um croissant."
+    },
+    {
+     "who": "Garçom",
+     "tok": [
+      [
+       "Sur place",
+       "sur place"
+      ],
+      [
+       "ou",
+       "ou"
+      ],
+      [
+       "à emporter ?",
+       "à emporter"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Sur place,",
+       "sur place"
+      ],
+      [
+       "merci.",
+       "merci"
+      ]
+     ],
+     "pt": "Diga que é para comer aqui."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "O garçom perguntou “Sur place ou à emporter ?”. O que ele quer saber?",
+   "opts": [
+    "Se é para comer aqui ou para levar",
+    "Se você quer mesa dentro ou fora",
+    "Se vai pagar agora ou depois",
+    "Se quer açúcar ou adoçante"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 3 · A conta",
+   "tip": {
+    "m": "Como você escolheu masculino, a última fala usa “satisfait”, com o t mudo.",
+    "f": "Como você escolheu feminino, a última fala usa “satisfaite”, com o t pronunciado."
+   },
+   "lines": [
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "L'addition,",
+       "l'addition"
+      ],
+      [
+       "s'il vous plaît.",
+       "s'il vous plaît"
+      ]
+     ],
+     "pt": "Peça a conta."
+    },
+    {
+     "who": "Garçom",
+     "tok": [
+      [
+       "Ça fait",
+       "ça fait"
+      ],
+      [
+       "six",
+       "six"
+      ],
+      [
+       "euros.",
+       "euros"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Je",
+       "je"
+      ],
+      [
+       "peux",
+       "peux"
+      ],
+      [
+       "payer",
+       "payer"
+      ],
+      [
+       "par carte ?",
+       "par carte"
+      ]
+     ],
+     "pt": "Pergunte se pode pagar com cartão."
+    },
+    {
+     "who": "Garçom",
+     "tok": [
+      [
+       "Bien sûr,",
+       "bien sûr"
+      ],
+      [
+       "{name} !",
+       null
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Merci,",
+       "merci"
+      ],
+      [
+       "je",
+       "je"
+      ],
+      [
+       "suis",
+       "suis"
+      ],
+      [
+       "très",
+       "très"
+      ],
+      {
+       "m": [
+        "satisfait !",
+        "satisfait"
+       ],
+       "f": [
+        "satisfaite !",
+        "satisfaite"
+       ]
+      }
+     ],
+     "pt": "Agradeça e diga que está muito satisfeito(a)."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Como você pede a conta num café francês?",
+   "opts": [
+    "L'addition, s'il vous plaît.",
+    "Le compte, s'il vous plaît.",
+    "La carte, s'il vous plaît.",
+    "Le café, s'il vous plaît."
+   ],
+   "right": 0
+  },
+  {
+   "type": "build",
+   "title": "Peça um café e um croissant",
+   "target": [
+    "Un",
+    "café",
+    "et",
+    "un",
+    "croissant,",
+    "s'il",
+    "vous",
+    "plaît."
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "Je",
+      "je"
+     ],
+     [
+      "peux",
+      "peux"
+     ],
+     [
+      "payer",
+      "payer"
+     ],
+     [
+      "par carte ?",
+      "par carte"
+     ]
+    ]
+   }
+  }
+ ],
+ "next": "Na estação de trem: comprar passagem e perguntar horários."
+}

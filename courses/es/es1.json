@@ -1,0 +1,414 @@
+{
+ "id": "es1",
+ "title": "No bar de tapas",
+ "dict": {
+  "son las": [
+   "são",
+   "Para horas a partir das 2: son las dos, son las nueve…"
+  ],
+  "nueve": [
+   "nove",
+   ""
+  ],
+  "de la noche": [
+   "da noite",
+   ""
+  ],
+  "entras": [
+   "você entra",
+   "Verbo entrar, forma tú."
+  ],
+  "en": [
+   "em",
+   ""
+  ],
+  "un": [
+   "um",
+   ""
+  ],
+  "bar de tapas": [
+   "bar de petiscos",
+   "Tapas são porções pequenas para dividir."
+  ],
+  "madrid": [
+   "Madri",
+   ""
+  ],
+  "buenas noches": [
+   "boa noite",
+   "Serve para chegar e para sair."
+  ],
+  "qué": [
+   "o que",
+   "Com acento nas perguntas."
+  ],
+  "te pongo": [
+   "te sirvo",
+   "Literalmente “te ponho”. Muito usado na Espanha."
+  ],
+  "una": [
+   "uma",
+   ""
+  ],
+  "caña": [
+   "chope pequeno",
+   "Pedido típico em Madri."
+  ],
+  "y": [
+   "e",
+   ""
+  ],
+  "unas": [
+   "umas",
+   ""
+  ],
+  "patatas bravas": [
+   "batatas com molho picante",
+   "Na Espanha, “patata”; na América Latina, “papa”."
+  ],
+  "por favor": [
+   "por favor",
+   ""
+  ],
+  "algo más": [
+   "mais alguma coisa",
+   ""
+  ],
+  "nada más": [
+   "só isso",
+   "Literalmente “nada mais”."
+  ],
+  "gracias": [
+   "obrigado / obrigada",
+   ""
+  ],
+  "la cuenta": [
+   "a conta",
+   ""
+  ],
+  "seis": [
+   "seis",
+   ""
+  ],
+  "euros": [
+   "euros",
+   ""
+  ],
+  "con": [
+   "com",
+   "“Seis con cincuenta” = 6,50 €."
+  ],
+  "cincuenta": [
+   "cinquenta",
+   ""
+  ],
+  "todo bien": [
+   "tudo bem",
+   ""
+  ],
+  "sí": [
+   "sim",
+   "Com acento; sem acento, “si” significa “se”."
+  ],
+  "estoy": [
+   "estou",
+   "Verbo estar."
+  ],
+  "encantado": [
+   "encantado",
+   "Também se usa ao conhecer alguém."
+  ],
+  "encantada": [
+   "encantada",
+   ""
+  ],
+  "son": [
+   "são",
+   "Verbo ser, 3ª pessoa do plural."
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Nove da noite",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "Son las",
+       "son las"
+      ],
+      [
+       "nueve",
+       "nueve"
+      ],
+      [
+       "de la noche.",
+       "de la noche"
+      ],
+      [
+       "Entras",
+       "entras"
+      ],
+      [
+       "en",
+       "en"
+      ],
+      [
+       "un",
+       "un"
+      ],
+      [
+       "bar de tapas",
+       "bar de tapas"
+      ],
+      [
+       "en",
+       "en"
+      ],
+      [
+       "Madrid.",
+       "madrid"
+      ]
+     ]
+    }
+   ],
+   "tip": "Na Espanha se janta tarde: 21h é horário normal."
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · No balcão",
+   "lines": [
+    {
+     "who": "Garçom",
+     "tok": [
+      [
+       "¡Buenas noches!",
+       "buenas noches"
+      ],
+      [
+       "¿Qué",
+       "qué"
+      ],
+      [
+       "te pongo?",
+       "te pongo"
+      ]
+     ],
+     "inside": {
+      "parts": [
+       [
+        "qué",
+        "o que"
+       ],
+       [
+        "te",
+        "a você"
+       ],
+       [
+        "pongo",
+        "ponho"
+       ]
+      ],
+      "lit": "o que te ponho?",
+      "note": "Na Espanha, é o jeito comum do garçom perguntar o pedido."
+     }
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Una",
+       "una"
+      ],
+      [
+       "caña",
+       "caña"
+      ],
+      [
+       "y",
+       "y"
+      ],
+      [
+       "unas",
+       "unas"
+      ],
+      [
+       "patatas bravas,",
+       "patatas bravas"
+      ],
+      [
+       "por favor.",
+       "por favor"
+      ]
+     ],
+     "pt": "Peça um chope e batatas bravas."
+    },
+    {
+     "who": "Garçom",
+     "tok": [
+      [
+       "¿Algo más?",
+       "algo más"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Nada más,",
+       "nada más"
+      ],
+      [
+       "gracias.",
+       "gracias"
+      ]
+     ],
+     "pt": "Diga que é só isso e agradeça."
+    }
+   ],
+   "tip": "Em espanhol, a pergunta abre com ¿ e a exclamação com ¡."
+  },
+  {
+   "type": "quiz",
+   "q": "O que o garçom quis dizer com “¿Qué te pongo?”",
+   "opts": [
+    "O que vai querer?",
+    "Onde você quer se sentar?",
+    "Quer pagar agora?",
+    "O que aconteceu?"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 3 · A conta",
+   "lines": [
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "La cuenta,",
+       "la cuenta"
+      ],
+      [
+       "por favor.",
+       "por favor"
+      ]
+     ],
+     "pt": "Peça a conta."
+    },
+    {
+     "who": "Garçom",
+     "tok": [
+      [
+       "Son",
+       "son"
+      ],
+      [
+       "seis",
+       "seis"
+      ],
+      [
+       "euros",
+       "euros"
+      ],
+      [
+       "con",
+       "con"
+      ],
+      [
+       "cincuenta.",
+       "cincuenta"
+      ]
+     ]
+    },
+    {
+     "who": "Garçom",
+     "tok": [
+      [
+       "¿Todo bien,",
+       "todo bien"
+      ],
+      [
+       "{name}?",
+       null
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Sí,",
+       "sí"
+      ],
+      [
+       "estoy",
+       "estoy"
+      ],
+      {
+       "m": [
+        "encantado.",
+        "encantado"
+       ],
+       "f": [
+        "encantada.",
+        "encantada"
+       ]
+      }
+     ],
+     "pt": "Diga que sim, que está encantado(a)."
+    }
+   ],
+   "tip": {
+    "m": "Como você escolheu masculino, a última fala usa “encantado”.",
+    "f": "Como você escolheu feminino, a última fala usa “encantada”."
+   }
+  },
+  {
+   "type": "quiz",
+   "q": "Quanto ficou a conta?",
+   "opts": [
+    "6,50 €",
+    "6,15 €",
+    "60,50 €",
+    "16,50 €"
+   ],
+   "right": 0
+  },
+  {
+   "type": "build",
+   "title": "Peça um chope e batatas bravas",
+   "target": [
+    "Una",
+    "caña",
+    "y",
+    "unas",
+    "patatas",
+    "bravas,",
+    "por",
+    "favor."
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "La cuenta,",
+      "la cuenta"
+     ],
+     [
+      "por favor.",
+      "por favor"
+     ]
+    ]
+   }
+  }
+ ],
+ "next": "No metrô de Madri: comprar bilhete e escolher a linha."
+}

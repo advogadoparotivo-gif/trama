@@ -1,0 +1,425 @@
+{
+ "id": "en2",
+ "title": "No hotel",
+ "dict": {
+  "you": [
+   "você",
+   ""
+  ],
+  "arrive at": [
+   "chega a",
+   ""
+  ],
+  "the": [
+   "o / a / os / as",
+   "Um só artigo para tudo."
+  ],
+  "hotel": [
+   "hotel",
+   "O h é aspirado: “rôtel”."
+  ],
+  "after": [
+   "depois de",
+   ""
+  ],
+  "a": [
+   "um / uma",
+   ""
+  ],
+  "long": [
+   "longo",
+   ""
+  ],
+  "flight": [
+   "voo",
+   ""
+  ],
+  "good evening": [
+   "boa noite",
+   "Na chegada. Na despedida se diz “good night”."
+  ],
+  "do you have": [
+   "você tem",
+   "Pergunta com o auxiliar do."
+  ],
+  "reservation": [
+   "reserva",
+   "Também se diz “booking”."
+  ],
+  "yes": [
+   "sim",
+   ""
+  ],
+  "under the name": [
+   "em nome de",
+   ""
+  ],
+  "perfect": [
+   "perfeito",
+   ""
+  ],
+  "room": [
+   "quarto",
+   ""
+  ],
+  "on the fourth floor": [
+   "no quarto andar",
+   "Nos EUA, o térreo é o “first floor”."
+  ],
+  "can": [
+   "posso",
+   ""
+  ],
+  "i": [
+   "eu",
+   ""
+  ],
+  "have": [
+   "ter / receber",
+   "“Can I have…?” = Pode me dar…?"
+  ],
+  "wi-fi password": [
+   "senha do Wi-Fi",
+   ""
+  ],
+  "of course": [
+   "claro",
+   ""
+  ],
+  "it's": [
+   "está / é",
+   ""
+  ],
+  "on": [
+   "em / no",
+   ""
+  ],
+  "your": [
+   "seu / sua",
+   ""
+  ],
+  "key card": [
+   "cartão-chave",
+   ""
+  ],
+  "what time": [
+   "que horas",
+   ""
+  ],
+  "is": [
+   "é",
+   ""
+  ],
+  "breakfast": [
+   "café da manhã",
+   "Breakfast = “quebrar o jejum”."
+  ],
+  "from": [
+   "das / de",
+   ""
+  ],
+  "seven": [
+   "sete",
+   ""
+  ],
+  "to": [
+   "às / até",
+   ""
+  ],
+  "ten": [
+   "dez",
+   ""
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Depois do voo",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "You",
+       "you"
+      ],
+      [
+       "arrive at",
+       "arrive at"
+      ],
+      [
+       "the",
+       "the"
+      ],
+      [
+       "hotel",
+       "hotel"
+      ],
+      [
+       "after",
+       "after"
+      ],
+      [
+       "a",
+       "a"
+      ],
+      [
+       "long",
+       "long"
+      ],
+      [
+       "flight.",
+       "flight"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · Na recepção",
+   "lines": [
+    {
+     "who": "Recepcionista",
+     "tok": [
+      [
+       "Good evening!",
+       "good evening"
+      ],
+      [
+       "Do you have",
+       "do you have"
+      ],
+      [
+       "a",
+       "a"
+      ],
+      [
+       "reservation?",
+       "reservation"
+      ]
+     ],
+     "inside": {
+      "parts": [
+       [
+        "do",
+        "auxiliar de pergunta (não se traduz)"
+       ],
+       [
+        "you",
+        "você"
+       ],
+       [
+        "have",
+        "tem"
+       ],
+       [
+        "a reservation",
+        "uma reserva"
+       ]
+      ],
+      "lit": "você tem uma reserva?",
+      "note": "Em inglês, perguntas no presente começam com do/does."
+     }
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Yes,",
+       "yes"
+      ],
+      [
+       "under the name",
+       "under the name"
+      ],
+      [
+       "{name}.",
+       null
+      ]
+     ],
+     "pt": "Diga que sim, a reserva está no seu nome."
+    },
+    {
+     "who": "Recepcionista",
+     "tok": [
+      [
+       "Perfect.",
+       "perfect"
+      ],
+      [
+       "Room",
+       "room"
+      ],
+      [
+       "412,",
+       null
+      ],
+      [
+       "on the fourth floor.",
+       "on the fourth floor"
+      ]
+     ]
+    }
+   ],
+   "tip": "Números de quarto são lidos em partes: 412 = “four twelve”."
+  },
+  {
+   "type": "quiz",
+   "q": "Em que andar fica o quarto?",
+   "opts": [
+    "No quarto andar",
+    "No primeiro andar",
+    "No décimo segundo andar",
+    "No térreo"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 3 · Perguntas rápidas",
+   "lines": [
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Can",
+       "can"
+      ],
+      [
+       "I",
+       "i"
+      ],
+      [
+       "have",
+       "have"
+      ],
+      [
+       "the",
+       "the"
+      ],
+      [
+       "Wi-Fi password?",
+       "wi-fi password"
+      ]
+     ],
+     "pt": "Peça a senha do Wi-Fi."
+    },
+    {
+     "who": "Recepcionista",
+     "tok": [
+      [
+       "Of course,",
+       "of course"
+      ],
+      [
+       "it's",
+       "it's"
+      ],
+      [
+       "on",
+       "on"
+      ],
+      [
+       "your",
+       "your"
+      ],
+      [
+       "key card.",
+       "key card"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "What time",
+       "what time"
+      ],
+      [
+       "is",
+       "is"
+      ],
+      [
+       "breakfast?",
+       "breakfast"
+      ]
+     ],
+     "pt": "Pergunte o horário do café da manhã."
+    },
+    {
+     "who": "Recepcionista",
+     "tok": [
+      [
+       "From",
+       "from"
+      ],
+      [
+       "seven",
+       "seven"
+      ],
+      [
+       "to",
+       "to"
+      ],
+      [
+       "ten.",
+       "ten"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Qual é o horário do café da manhã?",
+   "opts": [
+    "Das 7 às 10",
+    "Das 7 às 11",
+    "Das 10 às 7",
+    "Das 6 às 10"
+   ],
+   "right": 0
+  },
+  {
+   "type": "build",
+   "title": "Pergunte o horário do café da manhã",
+   "target": [
+    "What",
+    "time",
+    "is",
+    "breakfast?"
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "Can",
+      "can"
+     ],
+     [
+      "I",
+      "i"
+     ],
+     [
+      "have",
+      "have"
+     ],
+     [
+      "the",
+      "the"
+     ],
+     [
+      "Wi-Fi password?",
+      "wi-fi password"
+     ]
+    ]
+   }
+  }
+ ],
+ "next": "Pedindo direções: chegar ao metrô em Londres."
+}

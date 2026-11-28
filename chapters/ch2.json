@@ -1,0 +1,409 @@
+{
+ "id": "ch2",
+ "title": "No mercado de rua",
+ "dict": {
+  "c'est": [
+   "é",
+   "Contração de ce + est. Muito usado para apresentar algo."
+  ],
+  "samedi": [
+   "sábado",
+   "Dias da semana em francês não levam maiúscula."
+  ],
+  "le": [
+   "o",
+   "Artigo masculino."
+  ],
+  "marché": [
+   "mercado / feira",
+   "Feira ao ar livre, comum nos fins de semana."
+  ],
+  "est": [
+   "é / está",
+   "Verbo être, 3ª pessoa."
+  ],
+  "plein": [
+   "cheio",
+   "“Plein de” = cheio de."
+  ],
+  "de": [
+   "de",
+   ""
+  ],
+  "couleurs": [
+   "cores",
+   "Singular: couleur (feminino)."
+  ],
+  "bonjour": [
+   "bom dia / olá",
+   ""
+  ],
+  "qu'est-ce que": [
+   "o que",
+   "Forma de fazer perguntas: “Qu'est-ce que…?”"
+  ],
+  "vous": [
+   "você (formal)",
+   ""
+  ],
+  "voulez": [
+   "quer / querem",
+   "Verbo vouloir, forma vous."
+  ],
+  "un": [
+   "um",
+   "Artigo masculino."
+  ],
+  "demi-kilo": [
+   "meio quilo",
+   "Demi = meio. Também se diz “une livre” (meio quilo)."
+  ],
+  "fraises": [
+   "morangos",
+   "Singular: fraise (feminino)."
+  ],
+  "s'il vous plaît": [
+   "por favor",
+   ""
+  ],
+  "et avec ça": [
+   "mais alguma coisa?",
+   "Literalmente “e com isso?”. Frase típica de feirante."
+  ],
+  "trois": [
+   "três",
+   "Pronuncia-se “troá”."
+  ],
+  "pommes": [
+   "maçãs",
+   "Pomme de terre = batata (“maçã da terra”)."
+  ],
+  "merci": [
+   "obrigado / obrigada",
+   ""
+  ],
+  "ça fait": [
+   "dá / fica (valor)",
+   "Usado para dizer o total: “Ça fait…”."
+  ],
+  "quatre": [
+   "quatro",
+   ""
+  ],
+  "euros": [
+   "euros",
+   "O s é mudo, mas liga com a vogal anterior: “quatr-euros”."
+  ],
+  "cinquante": [
+   "cinquenta",
+   "Em preço: “quatre euros cinquante” = 4,50 €."
+  ],
+  "voilà": [
+   "aqui está",
+   ""
+  ],
+  "bonne journée": [
+   "tenha um bom dia",
+   "Despedida educada durante o dia."
+  ],
+  "je": [
+   "eu",
+   ""
+  ],
+  "suis": [
+   "sou / estou",
+   ""
+  ],
+  "ravi": [
+   "encantado (masc.)",
+   "Je suis ravi = estou encantado."
+  ],
+  "ravie": [
+   "encantada (fem.)",
+   "A pronúncia é igual à do masculino."
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Sábado de manhã",
+   "tip": "Dica: toque em “marché” e em “couleurs”.",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "C'est",
+       "c'est"
+      ],
+      [
+       "samedi.",
+       "samedi"
+      ],
+      [
+       "Le",
+       "le"
+      ],
+      [
+       "marché",
+       "marché"
+      ],
+      [
+       "est",
+       "est"
+      ],
+      [
+       "plein",
+       "plein"
+      ],
+      [
+       "de",
+       "de"
+      ],
+      [
+       "couleurs.",
+       "couleurs"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · Na banca de frutas",
+   "tip": "“Et avec ça ?” é a pergunta mais ouvida em qualquer feira francesa.",
+   "lines": [
+    {
+     "who": "Feirante",
+     "tok": [
+      [
+       "Bonjour !",
+       "bonjour"
+      ],
+      [
+       "Qu'est-ce que",
+       "qu'est-ce que"
+      ],
+      [
+       "vous",
+       "vous"
+      ],
+      [
+       "voulez ?",
+       "voulez"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Un",
+       "un"
+      ],
+      [
+       "demi-kilo",
+       "demi-kilo"
+      ],
+      [
+       "de",
+       "de"
+      ],
+      [
+       "fraises,",
+       "fraises"
+      ],
+      [
+       "s'il vous plaît.",
+       "s'il vous plaît"
+      ]
+     ],
+     "pt": "Peça meio quilo de morangos."
+    },
+    {
+     "who": "Feirante",
+     "tok": [
+      [
+       "Et avec ça ?",
+       "et avec ça"
+      ]
+     ],
+     "inside": {
+      "parts": [
+       [
+        "et",
+        "e"
+       ],
+       [
+        "avec",
+        "com"
+       ],
+       [
+        "ça",
+        "isso"
+       ]
+      ],
+      "lit": "e com isso?",
+      "note": "Na feira, significa “mais alguma coisa?”."
+     }
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Trois",
+       "trois"
+      ],
+      [
+       "pommes,",
+       "pommes"
+      ],
+      [
+       "merci.",
+       "merci"
+      ]
+     ],
+     "pt": "Peça três maçãs e agradeça."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "O que você pediu primeiro?",
+   "opts": [
+    "meio quilo de morangos",
+    "três maçãs",
+    "meio quilo de maçãs",
+    "três morangos"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 3 · Na hora de pagar",
+   "tip": {
+    "m": "Como você escolheu masculino, a última fala usa “ravi”.",
+    "f": "Como você escolheu feminino, a última fala usa “ravie”. O som é o mesmo; só a escrita muda."
+   },
+   "lines": [
+    {
+     "who": "Feirante",
+     "tok": [
+      [
+       "Ça fait",
+       "ça fait"
+      ],
+      [
+       "quatre",
+       "quatre"
+      ],
+      [
+       "euros",
+       "euros"
+      ],
+      [
+       "cinquante.",
+       "cinquante"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Voilà.",
+       "voilà"
+      ],
+      [
+       "Bonne journée !",
+       "bonne journée"
+      ]
+     ],
+     "pt": "Entregue o dinheiro e deseje um bom dia."
+    },
+    {
+     "who": "Feirante",
+     "tok": [
+      [
+       "Merci,",
+       "merci"
+      ],
+      [
+       "{name} !",
+       null
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Je",
+       "je"
+      ],
+      [
+       "suis",
+       "suis"
+      ],
+      {
+       "m": [
+        "ravi !",
+        "ravi"
+       ],
+       "f": [
+        "ravie !",
+        "ravie"
+       ]
+      }
+     ],
+     "pt": "Diga que está encantado(a)."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "“Ça fait quatre euros cinquante.” Quanto ficou?",
+   "opts": [
+    "4,50 €",
+    "14,50 €",
+    "4,15 €",
+    "40,50 €"
+   ],
+   "right": 0
+  },
+  {
+   "type": "build",
+   "title": "Peça meio quilo de morangos",
+   "target": [
+    "Un",
+    "demi-kilo",
+    "de",
+    "fraises,",
+    "s'il",
+    "vous",
+    "plaît."
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "Trois",
+      "trois"
+     ],
+     [
+      "pommes,",
+      "pommes"
+     ],
+     [
+      "merci.",
+      "merci"
+     ]
+    ]
+   }
+  }
+ ],
+ "next": "No café: pedir, perguntar o preço e pagar a conta."
+}

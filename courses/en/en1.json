@@ -1,0 +1,453 @@
+{
+ "id": "en1",
+ "title": "Na cafeteria",
+ "dict": {
+  "it's": [
+   "é / são / está",
+   "Contração de it is."
+  ],
+  "eight": [
+   "oito",
+   ""
+  ],
+  "a.m.": [
+   "da manhã",
+   "p.m. = da tarde/noite."
+  ],
+  "you": [
+   "você",
+   ""
+  ],
+  "walk into": [
+   "entra em",
+   "Literalmente “caminha para dentro”."
+  ],
+  "a": [
+   "um / uma",
+   ""
+  ],
+  "busy": [
+   "movimentada / cheia",
+   "Também significa “ocupado”."
+  ],
+  "coffee shop": [
+   "cafeteria",
+   ""
+  ],
+  "in": [
+   "em",
+   ""
+  ],
+  "new york": [
+   "Nova York",
+   ""
+  ],
+  "hi": [
+   "oi",
+   ""
+  ],
+  "what": [
+   "o que",
+   ""
+  ],
+  "can": [
+   "pode / posso",
+   ""
+  ],
+  "i": [
+   "eu",
+   "Sempre com letra maiúscula."
+  ],
+  "get you": [
+   "trazer para você",
+   "“What can I get you?” = O que vai querer?"
+  ],
+  "medium": [
+   "médio",
+   "Tamanhos: small, medium, large."
+  ],
+  "latte": [
+   "café com leite",
+   ""
+  ],
+  "please": [
+   "por favor",
+   ""
+  ],
+  "get a name": [
+   "anotar um nome",
+   "Nos EUA, o nome vai escrito no copo."
+  ],
+  "for the order": [
+   "para o pedido",
+   ""
+  ],
+  "is that": [
+   "é / isso é",
+   ""
+  ],
+  "for here": [
+   "para tomar aqui",
+   ""
+  ],
+  "or": [
+   "ou",
+   ""
+  ],
+  "to go": [
+   "para viagem",
+   "No Reino Unido se diz “takeaway”."
+  ],
+  "thanks": [
+   "obrigado / obrigada",
+   "Mais informal que thank you."
+  ],
+  "that's": [
+   "isso dá / fica",
+   "Contração de that is."
+  ],
+  "five": [
+   "cinco",
+   ""
+  ],
+  "fifty": [
+   "cinquenta",
+   "“Five fifty” = US$ 5,50: o “dollars” fica implícito."
+  ],
+  "pay": [
+   "pagar",
+   ""
+  ],
+  "by card": [
+   "com cartão",
+   ""
+  ],
+  "sure": [
+   "claro",
+   "Resposta curta e simpática."
+  ],
+  "have a nice day": [
+   "tenha um bom dia",
+   "Despedida padrão no comércio."
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Oito da manhã",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "It's",
+       "it's"
+      ],
+      [
+       "eight",
+       "eight"
+      ],
+      [
+       "a.m.",
+       "a.m."
+      ],
+      [
+       "You",
+       "you"
+      ],
+      [
+       "walk into",
+       "walk into"
+      ],
+      [
+       "a",
+       "a"
+      ],
+      [
+       "busy",
+       "busy"
+      ],
+      [
+       "coffee shop",
+       "coffee shop"
+      ],
+      [
+       "in",
+       "in"
+      ],
+      [
+       "New York.",
+       "new york"
+      ]
+     ]
+    }
+   ],
+   "tip": "Dica: toque em “busy” e em “coffee shop”."
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · O pedido",
+   "lines": [
+    {
+     "who": "Barista",
+     "tok": [
+      [
+       "Hi!",
+       "hi"
+      ],
+      [
+       "What",
+       "what"
+      ],
+      [
+       "can",
+       "can"
+      ],
+      [
+       "I",
+       "i"
+      ],
+      [
+       "get you?",
+       "get you"
+      ]
+     ],
+     "inside": {
+      "parts": [
+       [
+        "what",
+        "o que"
+       ],
+       [
+        "can",
+        "posso"
+       ],
+       [
+        "I",
+        "eu"
+       ],
+       [
+        "get",
+        "pegar / trazer"
+       ],
+       [
+        "you",
+        "para você"
+       ]
+      ],
+      "lit": "o que eu posso pegar para você?",
+      "note": "Equivale a “o que vai querer?”."
+     }
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "A",
+       "a"
+      ],
+      [
+       "medium",
+       "medium"
+      ],
+      [
+       "latte,",
+       "latte"
+      ],
+      [
+       "please.",
+       "please"
+      ]
+     ],
+     "pt": "Peça um latte médio."
+    },
+    {
+     "who": "Barista",
+     "tok": [
+      [
+       "Can",
+       "can"
+      ],
+      [
+       "I",
+       "i"
+      ],
+      [
+       "get a name",
+       "get a name"
+      ],
+      [
+       "for the order?",
+       "for the order"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "{name}.",
+       null
+      ]
+     ]
+    },
+    {
+     "who": "Barista",
+     "tok": [
+      [
+       "Is that",
+       "is that"
+      ],
+      [
+       "for here",
+       "for here"
+      ],
+      [
+       "or",
+       "or"
+      ],
+      [
+       "to go?",
+       "to go"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "To go,",
+       "to go"
+      ],
+      [
+       "thanks.",
+       "thanks"
+      ]
+     ],
+     "pt": "Diga que é para viagem e agradeça."
+    }
+   ],
+   "tip": "Nos EUA, o atendente costuma perguntar seu nome para escrever no copo."
+  },
+  {
+   "type": "quiz",
+   "q": "O que o barista quis dizer com “What can I get you?”",
+   "opts": [
+    "O que vai querer?",
+    "Posso pegar seu casaco?",
+    "Você já foi atendido?",
+    "Quer se sentar?"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 3 · Pagando",
+   "lines": [
+    {
+     "who": "Barista",
+     "tok": [
+      [
+       "That's",
+       "that's"
+      ],
+      [
+       "five",
+       "five"
+      ],
+      [
+       "fifty.",
+       "fifty"
+      ]
+     ]
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Can",
+       "can"
+      ],
+      [
+       "I",
+       "i"
+      ],
+      [
+       "pay",
+       "pay"
+      ],
+      [
+       "by card?",
+       "by card"
+      ]
+     ],
+     "pt": "Pergunte se pode pagar com cartão."
+    },
+    {
+     "who": "Barista",
+     "tok": [
+      [
+       "Sure!",
+       "sure"
+      ],
+      [
+       "Have a nice day,",
+       "have a nice day"
+      ],
+      [
+       "{name}!",
+       null
+      ]
+     ]
+    }
+   ],
+   "tip": "Em inglês, preços costumam ser ditos sem “dollars” e sem “and”: five fifty."
+  },
+  {
+   "type": "quiz",
+   "q": "“That's five fifty.” Quanto ficou?",
+   "opts": [
+    "US$ 5,50",
+    "US$ 5,15",
+    "US$ 55,00",
+    "US$ 15,50"
+   ],
+   "right": 0
+  },
+  {
+   "type": "build",
+   "title": "Peça um latte médio",
+   "target": [
+    "A",
+    "medium",
+    "latte,",
+    "please."
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "Can",
+      "can"
+     ],
+     [
+      "I",
+      "i"
+     ],
+     [
+      "pay",
+      "pay"
+     ],
+     [
+      "by card?",
+      "by card"
+     ]
+    ]
+   }
+  }
+ ],
+ "next": "No hotel: fazer check-in e perguntar sobre o café da manhã."
+}

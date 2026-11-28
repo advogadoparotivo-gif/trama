@@ -1,0 +1,23 @@
+[
+ {
+  "id": "es1",
+  "file": "courses/es/es1.json",
+  "title": "No bar de tapas",
+  "subtitle": "Pedir, pedir a conta e agradecer",
+  "level": "A1"
+ },
+ {
+  "id": "es2",
+  "file": "courses/es/es2.json",
+  "title": "No metrô de Madri",
+  "subtitle": "Bilhete, linha e estação",
+  "level": "A1"
+ },
+ {
+  "id": "es3",
+  "file": "courses/es/es3.json",
+  "title": "Na loja de roupas",
+  "subtitle": "Tamanho, provador e concordância",
+  "level": "A1"
+ }
+]

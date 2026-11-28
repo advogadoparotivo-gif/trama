@@ -1,0 +1,352 @@
+{
+ "id": "es2",
+ "title": "No metrô de Madri",
+ "dict": {
+  "quieres": [
+   "você quer",
+   "Verbo querer, forma tú."
+  ],
+  "ir": [
+   "ir",
+   ""
+  ],
+  "al": [
+   "ao",
+   "A + el."
+  ],
+  "museo del prado": [
+   "Museu do Prado",
+   "Um dos museus mais famosos do mundo."
+  ],
+  "perdone": [
+   "com licença / desculpe",
+   "Forma educada para abordar alguém."
+  ],
+  "estoy": [
+   "estou",
+   ""
+  ],
+  "un poco": [
+   "um pouco",
+   ""
+  ],
+  "perdido": [
+   "perdido",
+   ""
+  ],
+  "perdida": [
+   "perdida",
+   ""
+  ],
+  "dónde": [
+   "onde",
+   "Com acento nas perguntas."
+  ],
+  "se compra": [
+   "se compra",
+   ""
+  ],
+  "el billete": [
+   "o bilhete",
+   "Na América Latina também “boleto”."
+  ],
+  "en la máquina": [
+   "na máquina",
+   ""
+  ],
+  "a la derecha": [
+   "à direita",
+   "A la izquierda = à esquerda."
+  ],
+  "qué línea": [
+   "qual linha",
+   ""
+  ],
+  "va": [
+   "vai",
+   "Verbo ir."
+  ],
+  "la línea uno": [
+   "a linha um",
+   ""
+  ],
+  "bájate": [
+   "desça",
+   "Verbo bajarse, forma tú."
+  ],
+  "en": [
+   "em",
+   ""
+  ],
+  "atocha": [
+   "Atocha",
+   "Estação perto do museu."
+  ],
+  "muchas gracias": [
+   "muito obrigado / obrigada",
+   ""
+  ],
+  "de nada": [
+   "de nada",
+   ""
+  ],
+  "buen viaje": [
+   "boa viagem",
+   ""
+  ]
+ },
+ "steps": [
+  {
+   "type": "scene",
+   "kicker": "Cena 1 · Domingo de manhã",
+   "lines": [
+    {
+     "who": "Narrador",
+     "tok": [
+      [
+       "Quieres",
+       "quieres"
+      ],
+      [
+       "ir",
+       "ir"
+      ],
+      [
+       "al",
+       "al"
+      ],
+      [
+       "Museo del Prado.",
+       "museo del prado"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 2 · Na bilheteria",
+   "lines": [
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "Perdone,",
+       "perdone"
+      ],
+      [
+       "estoy",
+       "estoy"
+      ],
+      [
+       "un poco",
+       "un poco"
+      ],
+      {
+       "m": [
+        "perdido.",
+        "perdido"
+       ],
+       "f": [
+        "perdida.",
+        "perdida"
+       ]
+      }
+     ],
+     "pt": "Peça licença e diga que está um pouco perdido(a)."
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "¿Dónde",
+       "dónde"
+      ],
+      [
+       "se compra",
+       "se compra"
+      ],
+      [
+       "el billete?",
+       "el billete"
+      ]
+     ],
+     "pt": "Pergunte onde se compra o bilhete."
+    },
+    {
+     "who": "Funcionária",
+     "tok": [
+      [
+       "En la máquina,",
+       "en la máquina"
+      ],
+      [
+       "a la derecha.",
+       "a la derecha"
+      ]
+     ]
+    }
+   ],
+   "tip": {
+    "m": "Você escolheu masculino, então diz “perdido”.",
+    "f": "Você escolheu feminino, então diz “perdida”."
+   }
+  },
+  {
+   "type": "quiz",
+   "q": "Onde fica a máquina de bilhetes?",
+   "opts": [
+    "À direita",
+    "À esquerda",
+    "Em frente",
+    "Lá atrás"
+   ],
+   "right": 0
+  },
+  {
+   "type": "scene",
+   "kicker": "Cena 3 · Qual linha?",
+   "lines": [
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "¿Qué línea",
+       "qué línea"
+      ],
+      [
+       "va",
+       "va"
+      ],
+      [
+       "al",
+       "al"
+      ],
+      [
+       "Prado?",
+       "museo del prado"
+      ]
+     ],
+     "pt": "Pergunte qual linha vai ao Prado."
+    },
+    {
+     "who": "Funcionária",
+     "tok": [
+      [
+       "La línea uno.",
+       "la línea uno"
+      ],
+      [
+       "Bájate",
+       "bájate"
+      ],
+      [
+       "en",
+       "en"
+      ],
+      [
+       "Atocha.",
+       "atocha"
+      ]
+     ],
+     "inside": {
+      "parts": [
+       [
+        "baja",
+        "desça"
+       ],
+       [
+        "te",
+        "você mesmo"
+       ],
+       [
+        "en",
+        "em"
+       ],
+       [
+        "Atocha",
+        "estação Atocha"
+       ]
+      ],
+      "lit": "desça-se em Atocha",
+      "note": "No imperativo, o pronome vem grudado no verbo: bájate, siéntate."
+     }
+    },
+    {
+     "who": "Você",
+     "tok": [
+      [
+       "¡Muchas gracias!",
+       "muchas gracias"
+      ]
+     ],
+     "pt": "Agradeça muito."
+    },
+    {
+     "who": "Funcionária",
+     "tok": [
+      [
+       "¡De nada,",
+       "de nada"
+      ],
+      [
+       "{name}!",
+       null
+      ],
+      [
+       "¡Buen viaje!",
+       "buen viaje"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Em qual estação você deve descer?",
+   "opts": [
+    "Atocha",
+    "Prado",
+    "Sol",
+    "Gran Vía"
+   ],
+   "right": 0
+  },
+  {
+   "type": "build",
+   "title": "Pergunte onde se compra o bilhete",
+   "target": [
+    "¿Dónde",
+    "se",
+    "compra",
+    "el",
+    "billete?"
+   ]
+  },
+  {
+   "type": "voice",
+   "line": {
+    "who": "Você",
+    "tok": [
+     [
+      "¿Qué línea",
+      "qué línea"
+     ],
+     [
+      "va",
+      "va"
+     ],
+     [
+      "al",
+      "al"
+     ],
+     [
+      "Prado?",
+      "museo del prado"
+     ]
+    ]
+   }
+  }
+ ],
+ "next": "Na loja de roupas: pedir tamanho e provar."
+}

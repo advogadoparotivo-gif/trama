@@ -1,0 +1,47 @@
+[
+ {
+  "id": "fr",
+  "name": "Francês",
+  "native": "Français",
+  "lang": "fr-FR",
+  "gender": true,
+  "catalog": "chapters/index.json",
+  "hello": "Bonjour, {name} !",
+  "bravo": "Bravo, {name} !",
+  "soon": [
+   "Na estação de trem",
+   "Comprar passagem e perguntar horários."
+  ],
+  "test": "Bonjour, je m'appelle {name}."
+ },
+ {
+  "id": "en",
+  "name": "Inglês",
+  "native": "English",
+  "lang": "en-US",
+  "gender": false,
+  "catalog": "courses/en/index.json",
+  "hello": "Hello, {name}!",
+  "bravo": "Well done, {name}!",
+  "soon": [
+   "No supermercado",
+   "Achar produtos e pagar no caixa."
+  ],
+  "test": "Hello, my name is {name}."
+ },
+ {
+  "id": "es",
+  "name": "Espanhol",
+  "native": "Español",
+  "lang": "es-ES",
+  "gender": true,
+  "catalog": "courses/es/index.json",
+  "hello": "¡Hola, {name}!",
+  "bravo": "¡Muy bien, {name}!",
+  "soon": [
+   "Na farmácia",
+   "Explicar o que você precisa."
+  ],
+  "test": "Hola, me llamo {name}."
+ }
+]
