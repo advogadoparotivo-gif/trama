@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf6f1;--card:#fff;--ink:#24162f;--muted:#76687f;--line:#eadfe6;--accent:#e0563f;--accent2:#3b1f5c;--ok:#1f8a5b;--bad:#c93b4a;--late:#b77900;--soft:#fbe9e3;--gap:#f3eaff;--gold:#f2b705;
- --fr:linear-gradient(135deg,#3b5bdb,#e0563f);--en:linear-gradient(135deg,#0f766e,#3b1f5c);--es:linear-gradient(135deg,#e0563f,#f2b705);
+ --fr:linear-gradient(135deg,#3b5bdb,#e0563f);--en:linear-gradient(135deg,#0f766e,#3b1f5c);--es:linear-gradient(135deg,#e0563f,#f2b705);--it:linear-gradient(135deg,#1f8a5b,#e0563f);--de:linear-gradient(135deg,#24162f,#f2b705);
  --f-d:"Fraunces",Georgia,serif;--f-b:"Figtree",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#140e1a;--card:#1f1727;--ink:#f4ecf6;--muted:#a898ad;--line:#382b42;--accent:#ff7a5f;--accent2:#c7a6ff;--soft:#3a2224;--gap:#2e2340;--ok:#4fd19a;--bad:#ff6b7a;--late:#ffc24d}}
 *{box-sizing:border-box}
@@ -86,7 +86,7 @@ h3{font:700 1.1rem var(--f-d);margin:22px 0 10px}
 .cover::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:10px solid rgba(255,255,255,.12)}
 .cover em{position:absolute;top:8px;right:10px;font-style:normal;font-size:1rem}
 .cover.big{width:130px;flex:none}
-.c-fr{background:var(--fr)}.c-en{background:var(--en)}.c-es{background:var(--es)}
+.c-fr{background:var(--fr)}.c-en{background:var(--en)}.c-es{background:var(--es)}.c-it{background:var(--it)}.c-de{background:var(--de)}
 .card:hover .cover{transform:translateY(-2px);transition:transform .2s}
 .artists{display:flex;gap:14px;overflow-x:auto}
 .artist{border:0;background:none;display:grid;justify-items:center;gap:4px;font-size:.85rem;font-weight:600;min-width:90px}
@@ -185,12 +185,37 @@ select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--l
 .sheet>div{width:min(640px,100%);background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:8px}
 .sheet p{margin:0;color:var(--muted);font-style:italic}
 .tipw{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--accent2);color:var(--card);padding:10px 16px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);z-index:20;max-width:90vw;text-align:center}
+/* minhas músicas */
+.ytslot{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
+#ytwrap{position:fixed;z-index:4;display:none;border-radius:16px;overflow:hidden;background:#000}
+#ytwrap.on{display:block}
+#ytwrap iframe{width:100%;height:100%;border:0;display:block}
+body[data-view="play"] .deck,body[data-view="sync"] .deck{position:static}
+@media (min-width:860px){body[data-view="play"] .stage,body[data-view="sync"] .stage{grid-template-columns:minmax(380px,46%) 1fr}}
+.cover.thumb{background-size:cover;background-position:center}
+.cover.thumb span{width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;font-size:1.3rem}
+.cover.thumb::after{display:none}
+.cover.addc{background:var(--gap);color:var(--accent2);border:2px dashed var(--accent2);font-size:2.6rem}
+.cover.addc::after{display:none}
+.cta{background:var(--soft);border-color:var(--accent)}
+.form{display:grid;gap:12px;max-width:760px}
+.form label{display:grid;gap:4px;font-weight:700}
+.form input,.form textarea,.form select{font:inherit;font-weight:400;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.form textarea{resize:vertical;line-height:1.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.lyrics.sy .ln{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.lyrics.sy .ln .t{font-size:1.05rem}
+.tc{font:700 .8rem ui-monospace,monospace;color:var(--muted);min-width:54px}
+.ln.sel{outline:2px solid var(--accent2)}
+.adj{width:100%;text-align:left}
 </style>
 </head>
 <body>
 <header><button class="logo" data-go="home" onclick="go('home')">refrão<i>.</i></button><div id="top"></div></header>
 <main id="main"><p class="muted">Carregando…</p></main>
 <nav id="nav"></nav>
+<div id="ytwrap"><div id="ytp"></div></div>
 <script src="app.js"></script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>

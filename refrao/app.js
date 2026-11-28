@@ -2,7 +2,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LANGS = {fr:{name:"Francês", flag:"🇫🇷", tts:"fr-FR"}, en:{name:"Inglês", flag:"🇬🇧", tts:"en-US"}, es:{name:"Espanhol", flag:"🇪🇸", tts:"es-ES"}};
+const LANGS = {fr:{name:"Francês", flag:"🇫🇷", tts:"fr-FR"}, en:{name:"Inglês", flag:"🇬🇧", tts:"en-US"}, es:{name:"Espanhol", flag:"🇪🇸", tts:"es-ES"}, it:{name:"Italiano", flag:"🇮🇹", tts:"it-IT"}, de:{name:"Alemão", flag:"🇩🇪", tts:"de-DE"}};
 const LV = {ini:{name:"Iniciante", dot:"🟢", desc:"Escolha a palavra que falta"}, int:{name:"Intermediário", dot:"🟡", desc:"Escreva a palavra que falta"}, ava:{name:"Avançado", dot:"🔴", desc:"Sentido da frase e palavras sem dica"}};
 const LVK = ["ini","int","ava"];
 const RANKS = [[0,"Ouvinte"],[100,"Assobiador"],[250,"Afinado"],[450,"Backing vocal"],[700,"Solista"],[1000,"Vocalista"],[1400,"Voz da rua"],[1900,"Estrela do palco"],[2500,"Ídolo"],[3200,"Lenda"]];
@@ -12,7 +12,7 @@ const TIMER = {ini:15, int:25, ava:15};
 
 /* ---------- Perfil local ---------- */
 const P = (()=>{ try{ return JSON.parse(localStorage.getItem("refrao2")||"{}"); }catch(e){ return {}; } })();
-const DEF = {xp:0, fichas:0, streak:0, best:0, lastDay:"", days:[], gel:1, gelWeek:"", goal:"normal", today:{}, hist:[], fav:[], nb:[], ach:{}, combo:0, listen:0, reviews:0, expr:{}, hour:20, speed:1, music:true, tr:true, lang:"", since:"", stars:{}, savedBy:0};
+const DEF = {xp:0, fichas:0, streak:0, best:0, lastDay:"", days:[], gel:1, gelWeek:"", goal:"normal", today:{}, hist:[], fav:[], nb:[], ach:{}, combo:0, listen:0, reviews:0, expr:{}, hour:20, speed:1, music:true, tr:true, lang:"", since:"", stars:{}, savedBy:0, mine:[], showEx:true};
 for(const k in DEF) if(P[k]===undefined) P[k]=JSON.parse(JSON.stringify(DEF[k]));
 try{ const old=JSON.parse(localStorage.getItem("refrao")||"null"); if(old&&!P.migrated){ P.xp+=old.xp||0; P.fichas+=old.xp||0; P.migrated=1; } }catch(e){}
 if(!P.since) P.since=new Date().toISOString();
@@ -94,8 +94,10 @@ function sfx(ok){ try{ M.ctx = M.ctx || new (window.AudioContext||window.webkitA
   o.frequency.setValueAtTime(ok?660:220,t); if(ok) o.frequency.setValueAtTime(880,t+.08); g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.001,t+.25); o.connect(g); g.connect(M.ctx.destination); o.start(t); o.stop(t+.3); }catch(e){} }
 
 /* ---------- Estado ---------- */
-const S={songs:[], expr:{}, view:"home", tab:"perfil", q:"", fl:"", ft:"", sort:"novo", song:null, lvl:"ini", items:[], i:0, res:[], combo:0, maxc:0, pts:0, phase:"listen", timer:null, left:0, tries:0, kar:false, karIdx:-1, karT0:0, rev:null};
-const song = id => S.songs.find(s=>s.id===id);
+const S={songs:[], base:[], expr:{}, view:"home", tab:"perfil", q:"", fl:"", ft:"", sort:"novo", song:null, lvl:"ini", items:[], i:0, res:[], combo:0, maxc:0, pts:0, phase:"listen", timer:null, left:0, tries:0, kar:false, karIdx:-1, karT0:0, rev:null};
+const song = id => P.mine.find(s=>s.id===id) || S.base.find(s=>s.id===id);
+function refreshSongs(){ S.songs=[...P.mine, ...(P.showEx?S.base:[])]; }
+const isMine = s => s && s.type==="minha";
 const words = s => s.lines.flatMap(l=>l.t.split(/\s+/).map(w=>split(w).core)).filter(w=>w.length>=3);
 function glossOf(w,s=S.song){ return (s&&s.gloss||{})[norm(w)]; }
 function pool(lang){ const set=new Map(); S.songs.filter(s=>s.lang===lang).forEach(s=>words(s).forEach(w=>{ const k=loose(w); if(!set.has(k)) set.set(k,w.toLowerCase()); })); return [...set.values()]; }
@@ -104,15 +106,43 @@ function pickGap(line, s){ const toks=line.t.split(/\s+/); let best=-1, sc=-1;
 function distract(right, lang){ const r=loose(right); const cand=pool(lang).filter(w=>loose(w)!==r)
   .map(w=>[w, lev(loose(w),r)+Math.abs(w.length-right.length)*0.3+Math.random()*0.8]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]);
   return shuffle([right.toLowerCase(), ...cand]); }
+function pickLines(s,lvl){ const ok=s.lines.map((_,i)=>i).filter(i=>pickGap(s.lines[i],s)>=0), N=10;
+  if(ok.length<=N) return ok; const step=ok.length/N, off=LVK.indexOf(lvl)*step/3, out=[];
+  for(let k=0;k<N;k++){ const i=ok[Math.min(ok.length-1,Math.floor(k*step+off))]; if(!out.includes(i)) out.push(i); } return out; }
 function buildItems(s, lvl){
-  return s.lines.map((line,li)=>{
-    const gi=pickGap(line,s), right=gi>=0?split(line.t.split(/\s+/)[gi]).core:"";
-    if(lvl==="ava" && li%2===0){ const others=shuffle(s.lines.filter((_,j)=>j!==li).map(l=>l.pt)).slice(0,3);
+  const idx=isMine(s)?pickLines(s,lvl):s.lines.map((_,i)=>i), withPt=s.lines.filter(l=>l.pt), canMean=withPt.length>=4;
+  return idx.map((li,k)=>{ const line=s.lines[li], gi=pickGap(line,s), right=gi>=0?split(line.t.split(/\s+/)[gi]).core:"";
+    if(canMean && line.pt && ((lvl==="ava"&&k%2===0)||gi<0)){ const others=shuffle([...new Set(withPt.map(l=>l.pt).filter(p=>p!==line.pt))]).slice(0,3);
       return {kind:"mean", li, right:line.pt, opts:shuffle([line.pt,...others])}; }
-    if(gi<0) return {kind:"mean", li, right:line.pt, opts:shuffle([line.pt,...shuffle(s.lines.filter((_,j)=>j!==li).map(l=>l.pt)).slice(0,3)])};
+    if(gi<0) return null;
     return {kind: lvl==="ini"?"choose":"type", li, gi, right, hint: lvl==="int", opts: lvl==="ini"?distract(right,s.lang):null};
-  });
+  }).filter(Boolean);
 }
+
+/* ---------- YouTube ---------- */
+const Y={p:null, ready:false, vid:null, poll:null, waiters:[], load:null};
+function ytId(u){ u=(u||"").trim(); if(/^[\w-]{11}$/.test(u)) return u; const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m?m[1]:""; }
+function ytLoad(){ if(window.YT&&YT.Player) return Promise.resolve(); if(Y.load) return Y.load;
+  Y.load=new Promise((res,rej)=>{ window.onYouTubeIframeAPIReady=res; const sc=document.createElement("script"); sc.src="https://www.youtube.com/iframe_api"; sc.onerror=()=>{ Y.load=null; rej(); }; document.head.appendChild(sc); }); return Y.load; }
+function ytEnsure(vid){ return ytLoad().then(()=>new Promise(res=>{
+  if(Y.p&&Y.ready){ if(Y.vid!==vid){ Y.vid=vid; Y.err=0; Y.p.cueVideoById(vid); } res(); return; }
+  Y.waiters.push(res); if(Y.p) return; Y.vid=vid;
+  Y.p=new YT.Player("ytp",{videoId:vid, width:"100%", height:"100%", playerVars:{playsinline:1, rel:0, modestbranding:1},
+    events:{onReady:()=>{ Y.ready=true; Y.waiters.splice(0).forEach(f=>f()); },
+      onError:e=>{ Y.err=e.data; toast(e.data===101||e.data===150?"Este vídeo não pode tocar fora do YouTube. Tente outro link (ex.: lyric video).":"Não consegui tocar este vídeo."); }}});
+})).catch(()=>toast("Sem conexão com o YouTube. Usando voz sintética.")); }
+const synced = (s,li) => isMine(s) && s.yt && typeof s.lines[li].s==="number";
+function segEnd(s,li){ const st=s.lines[li].s; for(let j=li+1;j<s.lines.length;j++) if(typeof s.lines[j].s==="number"&&s.lines[j].s>st) return s.lines[j].s; return st+6; }
+function playSeg(from,to,done){ clearInterval(Y.poll); const p=Y.p; if(!p||!p.seekTo){ done&&done(); return; }
+  p.seekTo(Math.max(0,from-0.15),true); try{ p.setPlaybackRate(P.speed); }catch(e){} p.playVideo(); const t0=Date.now(); let warned=false;
+  Y.poll=setInterval(()=>{ const t=p.getCurrentTime?p.getCurrentTime():0, st=p.getPlayerState?p.getPlayerState():-1;
+    if(!warned&&Date.now()-t0>3000&&st!==1&&st!==3){ warned=true; toast("Toque no vídeo para começar a tocar."); }
+    if(t>=to-0.05){ clearInterval(Y.poll); p.pauseVideo(); done&&done(); } },80); }
+function ytStop(){ clearInterval(Y.poll); try{ Y.p&&Y.p.pauseVideo&&Y.p.pauseVideo(); }catch(e){} }
+function placeYT(){ const w=$("ytwrap"), sl=$("ytslot"); if(!w) return; if(!sl){ w.classList.remove("on"); return; }
+  const r=sl.getBoundingClientRect(); w.classList.add("on"); Object.assign(w.style,{top:r.top+"px",left:r.left+"px",width:r.width+"px",height:r.height+"px"}); }
+addEventListener("scroll",placeYT,{passive:true}); addEventListener("resize",placeYT);
+function lineSay(s,li,done){ if(synced(s,li)&&Y.ready&&!Y.err) playSeg(s.lines[li].s, segEnd(s,li), done); else speak(s.lines[li].t, done); }
 
 /* ---------- Conquistas ---------- */
 const ACH = [
@@ -141,7 +171,7 @@ const ACH = [
  ["expr7","💬","Dicionário de rua","Aprenda 7 expressões do dia", ()=>Object.keys(P.expr).length>=7],
  ["found","🎟️","Primeira fila","Abriu o Refrão 2.0 nas primeiras semanas", ()=>new Date(P.since)<new Date("2027-01-31")],
 ];
-const doneSongs = () => P.hist.filter(h=>(song(h.id)||{}).type==="musica").length;
+const doneSongs = () => P.hist.filter(h=>["musica","minha"].includes((song(h.id)||{}).type)).length;
 const donePods = () => P.hist.filter(h=>(song(h.id)||{}).type==="podcast").length;
 function checkAch(){ const got=[]; ACH.forEach(a=>{ if(!P.ach[a[0]] && a[4]()){ P.ach[a[0]]=dk(); got.push(a); } }); if(got.length){ save(); setTimeout(()=>toast(got.map(a=>a[1]+" Conquista: "+a[2]).join(" · ")),600); } }
 
@@ -151,8 +181,10 @@ function topHTML(){ const st=liveStreak(), wl=league(weekPts());
 function navHTML(){ const it=[["home","🏠","Início"],["explore","🔎","Explorar"],["notebook","📒","Caderninho"],["fav","♡","Favoritos"],["profile","👤","Perfil"]];
   return it.map(([v,ic,t])=>`<button data-go="${v}" class="${S.view===v||(v==="explore"&&S.view==="song")?"on":""}"><span>${ic}</span>${t}</button>`).join(""); }
 function card(s){ const st=LVK.map(l=>P.stars[s.id+":"+l]||0), tot=st.reduce((a,b)=>a+b,0);
-  return `<button class="card" data-song="${s.id}"><div class="cover c-${s.lang}"><span>${s.type==="podcast"?"🎧":"♪"}</span><em>${LANGS[s.lang].flag}</em></div>
-  <b>${esc(s.title)}</b><small>${esc(s.artist)}</small><small class="muted">${s.type==="podcast"?"Diálogo":"Música"} · 3 níveis${tot?` · ⭐${tot}`:""}</small></button>`; }
+  return `<button class="card" data-song="${s.id}">${cover(s)}
+  <b>${esc(s.title)}</b><small>${esc(s.artist||"")}</small><small class="muted">${s.type==="podcast"?"Diálogo":isMine(s)?`${s.lines.length} linhas`:"Música"} · 3 níveis${tot?` · ⭐${tot}`:""}</small></button>`; }
+function cover(s,big){ const th=isMine(s)&&s.yt?` style="background-image:url(https://i.ytimg.com/vi/${s.yt}/mqdefault.jpg),var(--${s.lang})"`:"";
+  return `<div class="cover ${big?"big":""} c-${s.lang} ${th?"thumb":""}"${th}><span>${th?"▶":s.type==="podcast"?"🎧":"♪"}</span><em>${LANGS[s.lang].flag}</em></div>`; }
 function ring(v,max,label){ const p=Math.min(1,v/max), C=2*Math.PI*26;
   return `<div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="rbg"/><circle cx="32" cy="32" r="26" class="rfg" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg><span><b>${v}/${max}</b>${label}</span></div>`; }
 function weekDots(){ const names=["D","S","T","Q","Q","S","S"]; let h="";
@@ -174,24 +206,27 @@ V.home=()=>{ const t=today(), g=GOALS[P.goal], r=rank(), st=liveStreak(), e=expr
   ${e?`<section class="expr"><p class="kicker">Expressão do dia · ${LANGS[e.lang].flag} ${LANGS[e.lang].name}</p><h2>${esc(e.term)}</h2><p>${esc(e.pt)}</p><blockquote>“${esc(e.ex)}”</blockquote>
    <div class="row"><button class="ghost" id="exprPlay">▶ Ouvir</button>${P.expr[e.term]?`<span class="ok">✓ aprendida (+10)</span>`:`<button class="ghost" id="exprGot">Aprendi! +10 pts</button>`}</div></section>`:""}
   <div class="search"><input id="q" placeholder="Buscar música, diálogo ou artista" value="${esc(S.q)}"></div>
+  <h3>Minhas músicas</h3>${P.mine.length?`<div class="rail"><button class="card" data-go="add"><div class="cover addc"><span>＋</span></div><b>Adicionar música</b><small class="muted">link do YouTube + letra</small></button>${P.mine.map(card).join("")}</div>`
+   :`<div class="panel cta"><b>Adicione sua primeira música</b><span>Cole o link do clipe no YouTube e a letra. O app monta os exercícios e o karaokê sozinho.</span><button class="big" data-go="add">＋ Adicionar música</button></div>`}
   ${hist.length?`<h3>Continuar</h3><div class="rail">${hist.map(card).join("")}</div>`:""}
-  <h3>Músicas</h3><div class="rail">${S.songs.filter(s=>s.type==="musica").map(card).join("")}</div>
-  <h3>Diálogos para ouvir</h3><div class="rail">${S.songs.filter(s=>s.type==="podcast").map(card).join("")}</div>
-  <h3>Artistas</h3><div class="artists">${[...new Set(S.songs.map(s=>s.artist))].map(a=>{ const s=S.songs.find(x=>x.artist===a); return `<button class="artist" data-artist="${esc(a)}"><span class="av c-${s.lang}">${esc(a[0])}</span>${esc(a)}</button>`; }).join("")}</div>
-  <p class="note">Todas as músicas, diálogos e artistas do Refrão são originais e fictícios. Quer mais? Peça novas músicas ao Claude.</p>`; };
+  ${P.showEx?`<h3>Exemplos do app</h3><div class="rail">${S.base.map(card).join("")}</div>`:""}
+  <h3>Artistas</h3><div class="artists">${[...new Set(S.songs.map(s=>s.artist).filter(Boolean))].map(a=>{ const s=S.songs.find(x=>x.artist===a); return `<button class="artist" data-artist="${esc(a)}"><span class="av c-${s.lang}">${esc(a[0])}</span>${esc(a)}</button>`; }).join("")}</div>
+  <p class="note">As letras que você adiciona ficam salvas só neste aparelho. O vídeo toca pelo player oficial do YouTube.</p>`; };
 V.explore=()=>{ let list=S.songs.filter(s=>(!S.fl||s.lang===S.fl)&&(!S.ft||s.type===S.ft)&&(!S.q||loose(s.title+" "+s.artist).includes(loose(S.q))));
   const plays=id=>P.hist.filter(h=>h.id===id).length, ord={"fácil":0,"médio":1,"difícil":2};
   if(S.sort==="pop") list.sort((a,b)=>plays(b.id)-plays(a.id)); if(S.sort==="lvl") list.sort((a,b)=>ord[a.level]-ord[b.level]); if(S.sort==="az") list.sort((a,b)=>a.title.localeCompare(b.title));
   const pill=(k,v,t,cur)=>`<button class="pill ${cur===v?"on":""}" data-${k}="${v}">${t}</button>`;
   return `<h1>Explorar</h1><div class="search"><input id="q" placeholder="Buscar música, diálogo ou artista" value="${esc(S.q)}"></div>
   <div class="filters"><div class="row">${pill("fl","","Todos",S.fl)}${Object.entries(LANGS).map(([k,l])=>pill("fl",k,l.flag+" "+l.name,S.fl)).join("")}</div>
-  <div class="row">${pill("ft","","Tudo",S.ft)}${pill("ft","musica","Música",S.ft)}${pill("ft","podcast","Diálogo",S.ft)}<span class="sep"></span>${pill("sort","novo","Mais novos",S.sort)}${pill("sort","pop","Mais praticados",S.sort)}${pill("sort","lvl","Mais fáceis",S.sort)}${pill("sort","az","A–Z",S.sort)}</div></div>
+  <div class="row">${pill("ft","","Tudo",S.ft)}${pill("ft","minha","Minhas",S.ft)}${P.showEx?pill("ft","musica","Exemplos",S.ft)+pill("ft","podcast","Diálogo",S.ft):""}<span class="sep"></span>${pill("sort","novo","Mais novos",S.sort)}${pill("sort","pop","Mais praticados",S.sort)}${pill("sort","lvl","Mais fáceis",S.sort)}${pill("sort","az","A–Z",S.sort)}</div></div>
   <p class="muted">${list.length} exercício${list.length===1?"":"s"}</p><div class="grid">${list.map(card).join("")||`<p class="muted">Nada encontrado.</p>`}</div>`; };
 V.song=()=>{ const s=S.song, fav=P.fav.includes(s.id), top=P.hist.filter(h=>h.id===s.id).sort((a,b)=>b.pts-a.pts).slice(0,5);
-  return `<button class="back" data-go="explore">← Voltar</button>
-  <section class="songhead"><div class="cover big c-${s.lang}"><span>${s.type==="podcast"?"🎧":"♪"}</span><em>${LANGS[s.lang].flag}</em></div>
-   <div><p class="kicker">${s.type==="podcast"?"Diálogo":"Música"} · ${LANGS[s.lang].name}</p><h1>${esc(s.title)}</h1><p class="muted">${esc(s.artist)} · nível ${s.level}</p>
-   <button class="ghost" id="favB">${fav?"♥ Nos favoritos":"♡ Favoritar"}</button></div></section>
+  const ns=s.lines.filter(l=>typeof l.s==="number").length;
+  return `<button class="back" data-go="home">← Voltar</button>
+  <section class="songhead">${cover(s,true)}
+   <div><p class="kicker">${s.type==="podcast"?"Diálogo":"Música"} · ${LANGS[s.lang].name}</p><h1>${esc(s.title)}</h1><p class="muted">${esc(s.artist||"")}${isMine(s)?` · ${s.lines.length} linhas`:` · nível ${s.level}`}</p>
+   <div class="row"><button class="ghost" id="favB">${fav?"♥ Nos favoritos":"♡ Favoritar"}</button>${isMine(s)?`<button class="ghost" id="editB">✏️ Editar</button>${s.yt?`<button class="ghost" id="syncB">⏱ Sincronizar</button>`:""}<button class="ghost" id="delB">🗑 Excluir</button>`:""}</div></div></section>
+  ${isMine(s)?(s.yt?(ns<s.lines.length?`<div class="banner">⏱ ${ns}/${s.lines.length} linhas sincronizadas com o vídeo. <button class="link" id="syncB2">Sincronizar agora →</button><br><small>Sem sincronizar, as linhas que faltam são lidas por voz sintética.</small></div>`:`<p class="ok">✓ Sincronizada com o vídeo</p>`):`<p class="note">Sem link do YouTube: o app lê a letra com voz sintética. Use ✏️ Editar para colocar o link.</p>`):""}
   <h3>Escolha o nível</h3><div class="levels">${LVK.map(l=>{ const n=buildItems(s,l).length, st=P.stars[s.id+":"+l]||0;
     return `<button class="level" data-lvl="${l}"><span class="dot">${LV[l].dot}</span><div><b>${LV[l].name}</b><small>${LV[l].desc} · ${n} exercícios</small></div><span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span></button>`; }).join("")}
    <button class="level kar" data-lvl="kar"><span class="dot">🎤</span><div><b>${s.type==="podcast"?"Só ouvir":"Modo Karaokê"}</b><small>Letra sincronizada · segure uma linha para traduzir e salvar</small></div></button></div>
@@ -206,8 +241,8 @@ V.play=()=>{ const s=S.song, it=S.items[S.i], cur=S.kar?S.karIdx:(it?it.li:s.lin
   const ok=S.res.filter(r=>r.ok).length, bad=S.res.filter(r=>!r.ok).length, noteL=(s.notes||[]).find(x=>x.line===cur);
   return `<div class="playtop"><button class="back" id="quit">←</button><span class="chip">${S.kar?"🎤 "+(s.type==="podcast"?"Ouvindo":"Karaokê"):LV[S.lvl].dot+" "+LV[S.lvl].name}</span>
    ${S.kar?"":`<span class="combo ${S.combo>=2?"hot":""}">🔥×${S.combo}</span><span class="score"><b class="ok">✓${ok}</b> <b class="bad">✗${bad}</b></span>`}</div>
-  <div class="stage"><div class="deck"><div class="vinyl ${S.phase==="listen"||S.kar?"spin":""} c-${s.lang}"><span>${LANGS[s.lang].flag}</span></div>
-    <b>${esc(s.title)}</b><small class="muted">${esc(s.artist)}</small>
+  <div class="stage"><div class="deck">${isMine(s)&&s.yt?`<div id="ytslot" class="ytslot"></div>`:`<div class="vinyl ${S.phase==="listen"||S.kar?"spin":""} c-${s.lang}"><span>${LANGS[s.lang].flag}</span></div>`}
+    <b>${esc(s.title)}</b><small class="muted">${esc(s.artist||"")}</small>
     <div class="row ctl"><button class="ghost" id="spd">${P.speed<1?"🐢 0.75×":"1.00×"}</button>${s.bpm?`<button class="ghost" id="mus">${P.music?"🎶 fundo":"🔇 fundo"}</button>`:""}<button class="ghost" id="trT">${P.tr?"🇧🇷 tradução":"🇧🇷 oculta"}</button></div>
     <div class="prog"><span>${S.kar?Math.max(0,cur+1)+"/"+s.lines.length:Math.min(S.i+1,n)+"/"+n}</span><div class="bar"><i style="width:${S.kar?(cur+1)/s.lines.length*100:S.i/n*100}%"></i></div></div>
     ${noteL?`<details class="tnote" open><summary>📝 Nota da professora</summary>${esc(noteL.text)}</details>`:""}</div>
@@ -244,6 +279,7 @@ V.profile=()=>{ const tabs=[["perfil","Perfil"],["conq","Conquistas"],["liga","L
   if(S.tab==="perfil") body=`<div class="grid4"><div><b>${P.xp}</b>pontos</div><div><b>🔥${liveStreak()}</b>sequência</div><div><b>${new Set(P.hist.map(h=>h.id+h.lvl)).size}</b>completados</div><div><b>⚡${P.combo}</b>maior combo</div></div>
    <div class="panel"><b>Nível ${r.i+1} · ${r.name}</b><div class="bar"><i style="width:${r.next?Math.round((P.xp-r.cur)/(r.next[0]-r.cur)*100):100}%"></i></div><small class="muted">${r.next?`${r.next[0]-P.xp} pts para ${r.next[1]}`:"Você chegou ao topo."}</small></div>
    <div class="panel"><b>Idioma da expressão do dia</b><div class="row"><button class="pill ${!P.lang?"on":""}" data-plang="">Alternar</button>${Object.entries(LANGS).map(([k,l])=>`<button class="pill ${P.lang===k?"on":""}" data-plang="${k}">${l.flag} ${l.name}</button>`).join("")}</div></div>
+   <div class="panel"><label class="row"><input type="checkbox" id="exT" ${P.showEx?"checked":""}> Mostrar as músicas de exemplo do app</label></div>
    <div class="links"><button data-go="notebook">📒 Meu caderninho <span>›</span></button><button data-go="fav">♡ Favoritos <span>›</span></button><button id="exp">⬇ Exportar meu progresso <span>›</span></button><button id="imp">⬆ Importar progresso <span>›</span></button></div>
    <p class="note">Seu progresso fica salvo neste aparelho. Use exportar/importar para levar do PC para o tablet.</p>`;
   if(S.tab==="conq") body=`<div class="grid4"><div><b>🔥${liveStreak()}</b>dias seguidos</div><div><b>🏅${P.best}</b>maior sequência</div><div><b>🧊${P.gel}</b>gelinhos</div><div><b>🪙${P.fichas}</b>fichas</div></div>
@@ -261,11 +297,11 @@ V.profile=()=>{ const tabs=[["perfil","Perfil"],["conq","Conquistas"],["liga","L
 
 /* ---------- Render e eventos ---------- */
 function render(){ weekGel(); $("top").innerHTML=topHTML(); $("nav").innerHTML=navHTML(); $("main").innerHTML=V[S.view]();
-  document.body.dataset.view=S.view; bind(); }
-function go(v){ if(S.view==="play") stopPlay(); const [a,b]=v.split(":"); S.view=a; if(b) S.tab=b; if(a!=="notebook") S.rev=null; render(); $("main").scrollTop=0; window.scrollTo(0,0); }
+  document.body.dataset.view=S.view; bind(); requestAnimationFrame(placeYT); }
+function go(v){ if(S.view==="play") stopPlay(); if(S.view==="sync") ytStop(); const [a,b]=v.split(":"); S.view=a; if(b) S.tab=b; if(a!=="notebook") S.rev=null; render(); $("main").scrollTop=0; window.scrollTo(0,0); }
 function toast(t){ let e=document.querySelector(".tipw"); if(!e){ e=document.createElement("div"); e.className="tipw"; document.body.appendChild(e); } e.textContent=t; clearTimeout(e._t); e._t=setTimeout(()=>e.remove(),2600); }
 function bind(){
-  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ if(b.dataset.go==="add"&&S.view!=="song") S.edit=null; go(b.dataset.go); });
   document.querySelectorAll("[data-song]").forEach(b=>b.onclick=()=>{ S.song=song(b.dataset.song); go("song"); });
   document.querySelectorAll("[data-artist]").forEach(b=>b.onclick=()=>{ S.q=b.dataset.artist; S.fl=""; S.ft=""; go("explore"); });
   ["fl","ft","sort"].forEach(k=>document.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{ S[k]=b.dataset[k]; render(); }));
@@ -294,29 +330,41 @@ function bind(){
     if(!S.rev.q.length){ S.rev=null; addPts(5); touchStreak(); toast("Revisão concluída! +5 pts"); } save(); checkAch(); render(); };
   on("revOk",()=>grade(true)); on("revNo",()=>grade(false));
   // tocar
-  on("quit",()=>go("song")); on("again",()=>{ const it=S.items[S.i]; speak(S.song.lines[it.li].t); });
+  on("quit",()=>go("song")); on("again",()=>{ const it=S.items[S.i]; lineSay(S.song,it.li); });
   on("spd",()=>{ P.speed=P.speed<1?1:0.75; save(); render(); }); on("trT",()=>{ P.tr=!P.tr; save(); render(); });
   on("mus",()=>{ P.music=!P.music; save(); P.music?musicStart(S.song.bpm):musicStop(); render(); });
   document.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>answer(b.dataset.opt,b));
   on("send",()=>answer($("ans").value)); const ans=$("ans"); if(ans){ ans.focus(); ans.onkeydown=ev=>{ if(ev.key==="Enter") answer(ans.value); }; }
   on("hintB",()=>{ const it=S.items[S.i]; it.hint=true; S.pts=Math.max(0,S.pts-2); const v=$("ans").value; render(); $("ans").value=v; });
   on("dunno",()=>answer(null)); on("redo",()=>start(S.lvl)); on("nextL",()=>start(LVK[LVK.indexOf(S.lvl)+1]));
-  on("karGo",()=>{ if(S.karPlaying){ S.karPlaying=false; hush(); musicStop(); render(); } else { if(S.karIdx>=S.song.lines.length-1) S.karIdx=-1; S.karPlaying=true; musicStart(S.song.bpm); karNext(); } });
-  document.querySelectorAll(".ln").forEach(el=>{ let t; const show=()=>lineSheet(+el.dataset.li);
+  on("karGo",()=>{ const s=S.song, yt=isMine(s)&&s.yt&&Y.ready&&!Y.err&&typeof s.lines[0].s==="number";
+    if(S.karPlaying){ S.karPlaying=false; hush(); musicStop(); ytStop(); render(); return; }
+    if(S.karIdx>=s.lines.length-1) S.karIdx=-1; S.karPlaying=true;
+    if(yt){ const from=S.karIdx>=0?s.lines[S.karIdx].s:Math.max(0,s.lines[0].s-1); Y.p.seekTo(from,true); try{ Y.p.setPlaybackRate(P.speed); }catch(e){} Y.p.playVideo();
+      const last=[...s.lines].reverse().find(l=>typeof l.s==="number").s; clearInterval(Y.poll);
+      Y.poll=setInterval(()=>{ const t=Y.p.getCurrentTime(); let k=-1; s.lines.forEach((l,i)=>{ if(typeof l.s==="number"&&l.s<=t+0.1) k=i; });
+        if(k!==S.karIdx){ S.karIdx=k; render(); }
+        if(t>last+8||Y.p.getPlayerState()===0){ clearInterval(Y.poll); ytStop(); S.karPlaying=false; S.karIdx=s.lines.length-1; const secs=Math.round((Date.now()-S.t0)/1000); P.listen+=secs; today().secs+=secs; S.t0=Date.now(); touchStreak(); save(); checkAch(); render(); } },150);
+      render(); }
+    else { musicStart(s.bpm); karNext(); } });
+  document.querySelectorAll(".ln[data-li]").forEach(el=>{ let t; const show=()=>lineSheet(+el.dataset.li);
     el.oncontextmenu=ev=>{ ev.preventDefault(); show(); }; el.onpointerdown=()=>{ t=setTimeout(show,550); }; el.onpointerup=el.onpointerleave=()=>clearTimeout(t);
     el.querySelectorAll(".w").forEach(w=>w.onclick=()=>{ const g=glossOf(split(w.textContent).core); if(g) toast(split(w.textContent).core+" = "+g); }); });
-  const cur=document.querySelector(".ln.cur"); if(cur) cur.scrollIntoView({block:"center",behavior:"smooth"});
+  bindMine();
+  const cur=document.querySelector(".ln.cur"); if(cur&&!S.noScroll) cur.scrollIntoView({block:"center",behavior:"smooth"});
 }
 function lineSheet(li){ const l=S.song.lines[li]; document.querySelector(".sheet")?.remove(); const d=document.createElement("div"); d.className="sheet";
   d.innerHTML=`<div><b>${esc(l.t)}</b><p>${esc(l.pt)}</p><div class="row"><button class="ghost" id="shSay">▶ Ouvir</button><button class="big sm" id="shSave">${inNb(l.t)?"✓ No caderninho":"⭐ Salvar no caderninho"}</button><button class="ghost" id="shX">Fechar</button></div></div>`;
-  document.body.appendChild(d); $("shSay").onclick=()=>speak(l.t); $("shSave").onclick=()=>{ addNb(l,S.song.lang); $("shSave").textContent="✓ No caderninho"; }; $("shX").onclick=()=>d.remove(); d.onclick=ev=>{ if(ev.target===d) d.remove(); }; }
+  document.body.appendChild(d); $("shSay").onclick=()=>lineSay(S.song,li); $("shSave").onclick=()=>{ addNb(l,S.song.lang); $("shSave").textContent="✓ No caderninho"; }; $("shX").onclick=()=>d.remove(); d.onclick=ev=>{ if(ev.target===d) d.remove(); }; }
 function addNb(l,lang){ if(inNb(l.t)) return; P.nb.push({t:l.t, pt:l.pt, lang, box:0, due:ago(-1), at:dk()}); save(); checkAch(); toast("⭐ Salvo no caderninho"); }
 
 /* ---------- Jogo ---------- */
 function start(lvl){ hush(); clearInterval(S.timer); S.view="play"; S.kar=lvl==="kar"; S.karPlaying=false; S.karIdx=-1; S.t0=Date.now();
   if(!S.kar){ S.lvl=lvl; S.items=buildItems(S.song,lvl); S.i=0; S.res=[]; S.combo=0; S.maxc=0; S.pts=0; }
-  render(); if(!S.kar){ musicStart(S.song.bpm); listen(); } }
-function listen(){ S.phase="listen"; render(); const it=S.items[S.i]; setTimeout(()=>speak(S.song.lines[it.li].t, ()=>{ if(S.view==="play"&&S.phase==="listen"&&S.items[S.i]===it) ask(); }), 350); }
+  if(S.kar) startKar();
+  render(); const go2=()=>{ if(S.view==="play"&&!S.kar){ musicStart(S.song.bpm); listen(); } };
+  if(isMine(S.song)&&S.song.yt) ytEnsure(S.song.yt).then(go2); else go2(); }
+function listen(){ S.phase="listen"; render(); const it=S.items[S.i]; setTimeout(()=>lineSay(S.song, it.li, ()=>{ if(S.view==="play"&&S.phase==="listen"&&S.items[S.i]===it) ask(); }), 350); }
 function ask(){ S.phase="ask"; S.tries=0; S.left=TIMER[S.lvl]; render(); clearInterval(S.timer);
   S.timer=setInterval(()=>{ S.left--; const t=$("tm"); if(t){ t.textContent=S.left+"s"; t.classList.toggle("low",S.left<=5); } if(S.left<=0){ clearInterval(S.timer); answer(null); } },1000); }
 function answer(v,btn){ const it=S.items[S.i]; if(!it||S.phase!=="ask") return;
@@ -336,14 +384,68 @@ function karNext(){ if(!S.karPlaying||S.view!=="play") return; S.karIdx++; const
   if(S.karIdx>=L.length){ S.karIdx=L.length-1; S.karPlaying=false; musicStop(); const secs=Math.round((Date.now()-S.t0)/1000); P.listen+=secs; const t=today(); t.secs+=secs; S.t0=Date.now();
     if(t.secs>=GOALS[P.goal].min*60 && !t.minDone){ t.minDone=1; toast("🎯 Meta de minutos batida!"); } touchStreak(); save(); checkAch(); render(); return; }
   render(); speak(L[S.karIdx].t, ()=>setTimeout(karNext, 500)); }
-function stopPlay(){ hush(); musicStop(); clearInterval(S.timer); S.karPlaying=false;
+function startKar(){ if(isMine(S.song)&&S.song.yt) ytEnsure(S.song.yt); }
+function stopPlay(){ hush(); musicStop(); ytStop(); clearInterval(S.timer); S.karPlaying=false;
   if(S.kar){ const secs=Math.round((Date.now()-S.t0)/1000); if(secs>3){ P.listen+=secs; today().secs+=secs; save(); checkAch(); } } }
 document.addEventListener("keydown",ev=>{ if(S.view!=="play"||S.phase!=="ask") return; const it=S.items[S.i]; if(!it||it.kind==="type") return;
   const n=+ev.key; if(n>=1&&n<=4){ const b=document.querySelectorAll("[data-opt]")[n-1]; if(b&&!b.disabled) answer(b.dataset.opt,b); } });
 
+/* ---------- Minhas músicas: adicionar, editar, sincronizar ---------- */
+V.add=()=>{ const e=S.edit?song(S.edit):null;
+  return `<button class="back" data-go="${e?"song":"home"}">← Voltar</button><h1>${e?"Editar música":"Adicionar música"}</h1>
+  <div class="form">
+   <label>Link do YouTube <input id="fYt" placeholder="https://www.youtube.com/watch?v=..." value="${e&&e.yt?"https://youtu.be/"+e.yt:""}"></label>
+   <div class="row2"><label>Título <input id="fT" value="${esc(e?e.title:"")}"></label><label>Artista <input id="fA" value="${esc(e?e.artist||"":"")}"></label></div>
+   <label>Idioma da música <select id="fL">${Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${(e?e.lang:"en")===k?"selected":""}>${l.flag} ${l.name}</option>`).join("")}</select></label>
+   <label>Letra <small class="muted">uma linha por verso; linhas como [Refrão] são ignoradas</small><textarea id="fLy" rows="12" placeholder="Cole aqui a letra">${esc(e?e.lines.map(l=>l.t).join("\n"):"")}</textarea></label>
+   <label>Tradução (opcional) <small class="muted">uma linha para cada verso, na mesma ordem. Libera o nível Avançado e a tradução embaixo da letra.</small><textarea id="fPt" rows="8" placeholder="Cole aqui a tradução">${esc(e?e.lines.map(l=>l.pt||"").join("\n"):"")}</textarea></label>
+   <div class="msg bad" id="fMsg"></div>
+   <button class="big" id="fSave">${e?"Salvar alterações":"Salvar e sincronizar com o vídeo"}</button>
+   <p class="note">A letra fica salva só neste aparelho. Para levar ao tablet, use Perfil → Exportar progresso.</p></div>`; };
+const cleanLines = t => t.split(/\r?\n/).map(x=>x.replace(/\s+/g," ").trim()).filter(x=>x && !/^[\[(].*[\])]$/.test(x));
+function saveSong(){ const yt=ytId($("fYt").value), title=$("fT").value.trim(), lang=$("fL").value, ly=cleanLines($("fLy").value), pt=$("fPt").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const m=$("fMsg"); if($("fYt").value.trim()&&!yt){ m.textContent="Não reconheci o link do YouTube."; return; }
+  if(!title){ m.textContent="Dê um título à música."; return; } if(ly.length<3){ m.textContent="Cole pelo menos 3 linhas de letra."; return; }
+  const old=S.edit?song(S.edit):null;
+  const lines=ly.map((t,i)=>{ const o=old&&old.lines[i]&&old.lines[i].t===t?old.lines[i]:null; const l={t}; if(pt[i]) l.pt=pt[i]; if(o&&typeof o.s==="number"&&old.yt===yt) l.s=o.s; return l; });
+  const obj={id:old?old.id:"u"+Date.now().toString(36), type:"minha", lang, title, artist:$("fA").value.trim(), yt, lines, notes:[], gloss:{}, bpm:0, level:"—"};
+  if(old) P.mine[P.mine.indexOf(old)]=obj; else { P.mine.unshift(obj); if(P.mine.length===1) P.showEx=false; }
+  save(); refreshSongs(); S.song=obj; S.edit=null;
+  if(yt && obj.lines.some(l=>typeof l.s!=="number")){ S.sy={i:Math.max(0,obj.lines.findIndex(l=>typeof l.s!=="number")), sel:-1}; go("sync"); ytEnsure(yt); } else go("song"); }
+const fmt = t => typeof t==="number" ? Math.floor(t/60)+":"+(t%60).toFixed(1).padStart(4,"0") : "—";
+V.sync=()=>{ const s=S.song, i=S.sy.i, sel=S.sy.sel;
+  return `<button class="back" id="syBack">← ${esc(s.title)}</button><h1>Sincronizar com o vídeo</h1>
+  <p class="muted">Dê play e toque em <b>Marcar</b> (ou aperte espaço) no instante em que cada linha começa a ser cantada. Dá para ajustar depois.</p>
+  <div class="stage"><div class="deck"><div id="ytslot" class="ytslot"></div>
+    <button class="big" id="mark" ${i>=s.lines.length?"disabled":""}>${i<s.lines.length?`⏱ Marcar linha ${i+1}`:"✓ Todas marcadas"}</button>
+    <div class="row ctl"><button class="ghost" id="syPlay">▶ / ⏸</button><button class="ghost" id="syBackS">⏪ 5s</button><button class="ghost" id="undo" ${i?"":"disabled"}>↩ Desfazer</button></div>
+    ${sel>=0?`<div class="panel adj"><b>Linha ${sel+1}: ${fmt(s.lines[sel].s)}</b><div class="row"><button class="ghost sm" data-nudge="-0.5">−0,5s</button><button class="ghost sm" data-nudge="-0.1">−0,1s</button><button class="ghost sm" data-nudge="0.1">+0,1s</button><button class="ghost sm" data-nudge="0.5">+0,5s</button><button class="ghost sm" id="selPlay">▶ ouvir</button><button class="ghost sm" id="selHere">marcar aqui</button></div></div>`:""}
+    <button class="big sm" id="sySave">Salvar</button></div>
+   <div class="lyrics sy">${s.lines.map((l,j)=>`<div class="ln ${j===i?"cur":""} ${j===sel?"sel":""}" data-sel="${j}"><span class="tc">${fmt(l.s)}</span><div class="t">${esc(l.t)}</div></div>`).join("")}</div></div>`; };
+function syMark(){ const s=S.song; if(!Y.ready||S.sy.i>=s.lines.length) return; const t=Math.round(Y.p.getCurrentTime()*10)/10; s.lines[S.sy.i].s=t; S.sy.i++; save(); render(); }
+document.addEventListener("keydown",ev=>{ if(S.view==="sync"&&ev.code==="Space"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ ev.preventDefault(); syMark(); } });
+function bindMine(){ const on=(id,f)=>{ const e=$(id); if(e) e.onclick=f; };
+  on("fSave",saveSong); on("editB",()=>{ S.edit=S.song.id; go("add"); });
+  const sync=()=>{ const s=S.song; S.sy={i:Math.max(0,s.lines.findIndex(l=>typeof l.s!=="number")), sel:-1}; if(S.sy.i<0) S.sy.i=s.lines.length; go("sync"); ytEnsure(s.yt); };
+  on("syncB",sync); on("syncB2",sync);
+  on("delB",()=>{ const b=$("delB"); if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="Toque de novo para excluir"; b.classList.add("bad"); return; }
+    P.mine=P.mine.filter(x=>x.id!==S.song.id); P.fav=P.fav.filter(x=>x!==S.song.id); save(); refreshSongs(); go("home"); toast("Música excluída"); });
+  const ex=$("exT"); if(ex) ex.onchange=()=>{ P.showEx=ex.checked; save(); refreshSongs(); render(); };
+  if(S.view!=="sync") return;
+  on("mark",syMark); on("syBack",()=>go("song"));
+  on("syPlay",()=>{ if(!Y.ready) return; Y.p.getPlayerState()===1?Y.p.pauseVideo():Y.p.playVideo(); });
+  on("syBackS",()=>{ if(Y.ready) Y.p.seekTo(Math.max(0,Y.p.getCurrentTime()-5),true); });
+  on("undo",()=>{ S.sy.i=Math.max(0,S.sy.i-1); delete S.song.lines[S.sy.i].s; save(); if(Y.ready){ const p=S.song.lines[S.sy.i-1]; if(p&&typeof p.s==="number") Y.p.seekTo(p.s,true); } render(); });
+  on("sySave",()=>{ save(); go("song"); toast("Sincronização salva ✓"); });
+  document.querySelectorAll("[data-sel]").forEach(el=>el.onclick=()=>{ const j=+el.dataset.sel; S.sy.sel=S.sy.sel===j?-1:j; render(); });
+  document.querySelectorAll("[data-nudge]").forEach(b=>b.onclick=()=>{ const l=S.song.lines[S.sy.sel]; if(typeof l.s!=="number") return; l.s=Math.max(0,Math.round((l.s+ +b.dataset.nudge)*10)/10); save(); render(); });
+  on("selPlay",()=>{ const j=S.sy.sel; if(typeof S.song.lines[j].s==="number"&&Y.ready) playSeg(S.song.lines[j].s, segEnd(S.song,j)); });
+  on("selHere",()=>{ if(!Y.ready) return; S.song.lines[S.sy.sel].s=Math.round(Y.p.getCurrentTime()*10)/10; save(); render(); });
+}
+
 /* ---------- Início ---------- */
 Promise.all([fetch("songs.json").then(r=>r.json()), fetch("expr.json").then(r=>r.json()).catch(()=>({}))]).then(([s,e])=>{
-  S.songs=s; S.expr=e; checkAch(); render();
+  S.base=s; S.expr=e; refreshSongs(); checkAch(); render();
   const g=GOALS[P.goal]; if(new Date().getHours()>=P.hour && today().songs<g.n && "Notification" in window && Notification.permission==="granted"){
     try{ new Notification("Refrão",{body:"Bora cantar? Sua meta de hoje ainda está aberta.", icon:"icons/icon-192.png"}); }catch(x){} }
 }).catch(()=>{ $("main").innerHTML=`<p>Não consegui carregar as músicas. Verifique a conexão e recarregue.</p>`; });
