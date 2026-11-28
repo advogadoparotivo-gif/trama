@@ -1,0 +1,472 @@
+[
+ {
+  "id": "fr-cafe",
+  "lang": "fr",
+  "title": "Café du matin",
+  "level": "fácil",
+  "bpm": 92,
+  "lines": [
+   {
+    "t": "Le soleil se lève sur la ville",
+    "pt": "O sol nasce sobre a cidade"
+   },
+   {
+    "t": "Je prends mon café, tout est tranquille",
+    "pt": "Tomo meu café, tudo está tranquilo"
+   },
+   {
+    "t": "Un croissant chaud, un peu de pain",
+    "pt": "Um croissant quente, um pouco de pão"
+   },
+   {
+    "t": "Je chante doucement ce refrain",
+    "pt": "Canto baixinho este refrão"
+   },
+   {
+    "t": "Bonjour, bonjour, la vie est belle",
+    "pt": "Bom dia, bom dia, a vida é bela"
+   },
+   {
+    "t": "Le ciel est bleu, je pense à elle",
+    "pt": "O céu está azul, penso nela"
+   }
+  ],
+  "gloss": {
+   "soleil": "sol",
+   "ville": "cidade",
+   "café": "café",
+   "tranquille": "tranquilo",
+   "croissant": "croissant",
+   "chaud": "quente",
+   "pain": "pão",
+   "chante": "canto",
+   "doucement": "baixinho",
+   "refrain": "refrão",
+   "bonjour": "bom dia",
+   "vie": "vida",
+   "belle": "bela",
+   "ciel": "céu",
+   "bleu": "azul",
+   "pense": "penso"
+  }
+ },
+ {
+  "id": "fr-train",
+  "lang": "fr",
+  "title": "Le train de nuit",
+  "level": "médio",
+  "bpm": 84,
+  "lines": [
+   {
+    "t": "Le train de nuit part à minuit",
+    "pt": "O trem noturno parte à meia-noite"
+   },
+   {
+    "t": "Ma valise est prête, mon cœur aussi",
+    "pt": "Minha mala está pronta, meu coração também"
+   },
+   {
+    "t": "Par la fenêtre je vois la mer",
+    "pt": "Pela janela vejo o mar"
+   },
+   {
+    "t": "Les étoiles dansent dans le ciel clair",
+    "pt": "As estrelas dançam no céu claro"
+   },
+   {
+    "t": "Demain matin je serai heureux",
+    "pt": "Amanhã de manhã estarei feliz"
+   },
+   {
+    "t": "Avec mes amis, sous le ciel bleu",
+    "pt": "Com meus amigos, sob o céu azul"
+   }
+  ],
+  "gloss": {
+   "train": "trem",
+   "nuit": "noite",
+   "minuit": "meia-noite",
+   "valise": "mala",
+   "prête": "pronta",
+   "cœur": "coração",
+   "aussi": "também",
+   "fenêtre": "janela",
+   "vois": "vejo",
+   "mer": "mar",
+   "étoiles": "estrelas",
+   "dansent": "dançam",
+   "clair": "claro",
+   "demain": "amanhã",
+   "matin": "manhã",
+   "heureux": "feliz",
+   "amis": "amigos",
+   "bleu": "azul"
+  }
+ },
+ {
+  "id": "fr-route",
+  "lang": "fr",
+  "title": "Si tu veux",
+  "level": "difícil",
+  "bpm": 78,
+  "lines": [
+   {
+    "t": "Si tu veux, on peut partir ce soir",
+    "pt": "Se você quiser, podemos partir esta noite"
+   },
+   {
+    "t": "Laisser derrière nous le brouillard",
+    "pt": "Deixar para trás a neblina"
+   },
+   {
+    "t": "On prendra la route vers le sud",
+    "pt": "Pegaremos a estrada rumo ao sul"
+   },
+   {
+    "t": "Loin du bruit et de la solitude",
+    "pt": "Longe do barulho e da solidão"
+   },
+   {
+    "t": "Il faut parfois changer de chemin",
+    "pt": "Às vezes é preciso mudar de caminho"
+   },
+   {
+    "t": "Pour retrouver le goût du matin",
+    "pt": "Para reencontrar o gosto da manhã"
+   }
+  ],
+  "gloss": {
+   "veux": "quer",
+   "peut": "pode",
+   "partir": "partir",
+   "soir": "noite",
+   "laisser": "deixar",
+   "derrière": "atrás",
+   "brouillard": "neblina",
+   "prendra": "pegará",
+   "route": "estrada",
+   "sud": "sul",
+   "loin": "longe",
+   "bruit": "barulho",
+   "solitude": "solidão",
+   "faut": "é preciso",
+   "parfois": "às vezes",
+   "changer": "mudar",
+   "chemin": "caminho",
+   "retrouver": "reencontrar",
+   "goût": "gosto",
+   "matin": "manhã"
+  }
+ },
+ {
+  "id": "en-coffee",
+  "lang": "en",
+  "title": "Morning Coffee",
+  "level": "fácil",
+  "bpm": 96,
+  "lines": [
+   {
+    "t": "I wake up early every day",
+    "pt": "Acordo cedo todo dia"
+   },
+   {
+    "t": "The sun is out, I'm on my way",
+    "pt": "O sol saiu, estou a caminho"
+   },
+   {
+    "t": "A cup of coffee, nice and hot",
+    "pt": "Uma xícara de café, gostoso e quente"
+   },
+   {
+    "t": "I love this little coffee spot",
+    "pt": "Adoro este cafezinho"
+   },
+   {
+    "t": "Hello, hello, how are you?",
+    "pt": "Olá, olá, como vai?"
+   },
+   {
+    "t": "The sky is clear, the sky is blue",
+    "pt": "O céu está limpo, o céu está azul"
+   }
+  ],
+  "gloss": {
+   "wake": "acordo",
+   "early": "cedo",
+   "every": "todo",
+   "day": "dia",
+   "sun": "sol",
+   "way": "caminho",
+   "cup": "xícara",
+   "coffee": "café",
+   "nice": "gostoso",
+   "hot": "quente",
+   "love": "adoro",
+   "little": "pequeno",
+   "spot": "lugar",
+   "hello": "olá",
+   "sky": "céu",
+   "clear": "limpo",
+   "blue": "azul"
+  }
+ },
+ {
+  "id": "en-city",
+  "lang": "en",
+  "title": "City Lights",
+  "level": "médio",
+  "bpm": 88,
+  "lines": [
+   {
+    "t": "I walk along the busy street",
+    "pt": "Caminho pela rua movimentada"
+   },
+   {
+    "t": "The city moves beneath my feet",
+    "pt": "A cidade se move sob meus pés"
+   },
+   {
+    "t": "A thousand lights are shining bright",
+    "pt": "Mil luzes brilham forte"
+   },
+   {
+    "t": "I feel so free, I feel alive tonight",
+    "pt": "Me sinto tão livre, me sinto vivo esta noite"
+   },
+   {
+    "t": "I don't know where the road will go",
+    "pt": "Não sei aonde a estrada vai"
+   },
+   {
+    "t": "But I am ready, now I know",
+    "pt": "Mas estou pronto, agora eu sei"
+   }
+  ],
+  "gloss": {
+   "walk": "caminho",
+   "busy": "movimentada",
+   "street": "rua",
+   "city": "cidade",
+   "moves": "se move",
+   "beneath": "sob",
+   "feet": "pés",
+   "thousand": "mil",
+   "lights": "luzes",
+   "shining": "brilhando",
+   "bright": "forte / brilhante",
+   "feel": "sinto",
+   "free": "livre",
+   "alive": "vivo",
+   "tonight": "esta noite",
+   "know": "sei",
+   "road": "estrada",
+   "ready": "pronto"
+  }
+ },
+ {
+  "id": "en-rain",
+  "lang": "en",
+  "title": "Rain on the Window",
+  "level": "difícil",
+  "bpm": 76,
+  "lines": [
+   {
+    "t": "I've been waiting for the rain to stop",
+    "pt": "Estou esperando a chuva parar"
+   },
+   {
+    "t": "Counting every minute on the clock",
+    "pt": "Contando cada minuto no relógio"
+   },
+   {
+    "t": "If you call me, I'll be there",
+    "pt": "Se você me ligar, estarei lá"
+   },
+   {
+    "t": "It doesn't matter when or where",
+    "pt": "Não importa quando nem onde"
+   },
+   {
+    "t": "We could leave this quiet town behind",
+    "pt": "Poderíamos deixar esta cidade quieta para trás"
+   },
+   {
+    "t": "And find a place to free our mind",
+    "pt": "E achar um lugar para libertar a mente"
+   }
+  ],
+  "gloss": {
+   "waiting": "esperando",
+   "rain": "chuva",
+   "stop": "parar",
+   "counting": "contando",
+   "minute": "minuto",
+   "clock": "relógio",
+   "call": "ligar",
+   "there": "lá",
+   "matter": "importa",
+   "when": "quando",
+   "where": "onde",
+   "could": "poderíamos",
+   "leave": "deixar",
+   "quiet": "quieta",
+   "town": "cidade",
+   "behind": "para trás",
+   "find": "achar",
+   "place": "lugar",
+   "free": "libertar",
+   "mind": "mente"
+  }
+ },
+ {
+  "id": "es-dias",
+  "lang": "es",
+  "title": "Buenos días",
+  "level": "fácil",
+  "bpm": 94,
+  "lines": [
+   {
+    "t": "Buenos días, ya sale el sol",
+    "pt": "Bom dia, o sol já está nascendo"
+   },
+   {
+    "t": "Canto alegre esta canción",
+    "pt": "Canto alegre esta canção"
+   },
+   {
+    "t": "Un café con leche y pan",
+    "pt": "Um café com leite e pão"
+   },
+   {
+    "t": "Hoy el día va a empezar",
+    "pt": "Hoje o dia vai começar"
+   },
+   {
+    "t": "Abro la ventana al mar",
+    "pt": "Abro a janela para o mar"
+   },
+   {
+    "t": "Y tengo ganas de cantar",
+    "pt": "E tenho vontade de cantar"
+   }
+  ],
+  "gloss": {
+   "días": "dias",
+   "sale": "nasce",
+   "sol": "sol",
+   "canto": "canto",
+   "alegre": "alegre",
+   "canción": "canção",
+   "café": "café",
+   "leche": "leite",
+   "pan": "pão",
+   "hoy": "hoje",
+   "día": "dia",
+   "empezar": "começar",
+   "abro": "abro",
+   "ventana": "janela",
+   "mar": "mar",
+   "tengo": "tenho",
+   "ganas": "vontade",
+   "cantar": "cantar"
+  }
+ },
+ {
+  "id": "es-playa",
+  "lang": "es",
+  "title": "La playa",
+  "level": "médio",
+  "bpm": 90,
+  "lines": [
+   {
+    "t": "El verano por fin llegó",
+    "pt": "O verão finalmente chegou"
+   },
+   {
+    "t": "Y la playa nos llamó",
+    "pt": "E a praia nos chamou"
+   },
+   {
+    "t": "Con mis amigos voy a nadar",
+    "pt": "Com meus amigos vou nadar"
+   },
+   {
+    "t": "Y en la arena descansar",
+    "pt": "E descansar na areia"
+   },
+   {
+    "t": "Por la noche vamos a bailar",
+    "pt": "À noite vamos dançar"
+   },
+   {
+    "t": "Bajo la luna, junto al mar",
+    "pt": "Sob a lua, junto ao mar"
+   }
+  ],
+  "gloss": {
+   "verano": "verão",
+   "llegó": "chegou",
+   "playa": "praia",
+   "llamó": "chamou",
+   "amigos": "amigos",
+   "nadar": "nadar",
+   "arena": "areia",
+   "descansar": "descansar",
+   "noche": "noite",
+   "bailar": "dançar",
+   "luna": "lua",
+   "junto": "junto",
+   "mar": "mar"
+  }
+ },
+ {
+  "id": "es-estacion",
+  "lang": "es",
+  "title": "Si me esperas",
+  "level": "difícil",
+  "bpm": 80,
+  "lines": [
+   {
+    "t": "Si me esperas en la estación",
+    "pt": "Se você me esperar na estação"
+   },
+   {
+    "t": "Te contaré mi decisión",
+    "pt": "Vou te contar minha decisão"
+   },
+   {
+    "t": "He viajado por mil ciudades",
+    "pt": "Viajei por mil cidades"
+   },
+   {
+    "t": "Buscando algunas verdades",
+    "pt": "Buscando algumas verdades"
+   },
+   {
+    "t": "Ahora por fin sé lo que quiero",
+    "pt": "Agora enfim sei o que quero"
+   },
+   {
+    "t": "Volver contigo es lo primero",
+    "pt": "Voltar com você é o mais importante"
+   }
+  ],
+  "gloss": {
+   "esperas": "espera",
+   "estación": "estação",
+   "contaré": "contarei",
+   "decisión": "decisão",
+   "viajado": "viajado",
+   "mil": "mil",
+   "ciudades": "cidades",
+   "buscando": "buscando",
+   "algunas": "algumas",
+   "verdades": "verdades",
+   "ahora": "agora",
+   "quiero": "quero",
+   "volver": "voltar",
+   "contigo": "com você",
+   "primero": "primeiro"
+  }
+ }
+]

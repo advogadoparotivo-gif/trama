@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refrão: idiomas cantando</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b1f5c">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f1;--card:#ffffff;--ink:#24162f;--muted:#76687f;--line:#eadfe6;--accent:#e0563f;--accent2:#3b1f5c;--ok:#1f8a5b;--bad:#c93b4a;--soft:#fbe9e3;--gap:#f3eaff;
+ --f-d:"Fraunces",Georgia,serif;--f-b:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#160f1d;--card:#211829;--ink:#f4ecf6;--muted:#a898ad;--line:#3a2d43;--accent:#ff7a5f;--accent2:#c7a6ff;--soft:#3a2224;--gap:#2e2340;--ok:#4fd19a;--bad:#ff6b7a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-b);display:flex;justify-content:center;padding:18px 14px;min-height:100vh}
+.app{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;min-height:calc(100vh - 36px)}
+@media (min-width:700px){body{font-size:19px;padding:28px}.app{max-width:720px}}
+@media (display-mode:standalone){body{padding:0}.app{border-radius:0;border:0;max-width:none;min-height:100vh}}
+@media (display-mode:standalone) and (min-width:700px){body{padding:20px 0}.app{max-width:760px;border-radius:24px;border:1px solid var(--line);min-height:calc(100vh - 40px)}}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.logo{font:800 1.35rem var(--f-d);letter-spacing:-.02em;color:var(--accent2)}
+.logo i{font-style:normal;color:var(--accent)}
+.stats{margin-left:auto;display:flex;gap:8px;font-size:.82rem;color:var(--muted)}
+.stats b{color:var(--ink)}
+main{flex:1;padding:18px;overflow:auto}
+h1{font:800 1.6rem/1.15 var(--f-d);margin:.1em 0 .4em;letter-spacing:-.01em}
+h2{font:600 1.15rem var(--f-d);margin:0}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+.tabs{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}
+.tab,.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-weight:600}
+.tab.on,.pill.on{background:var(--accent2);border-color:var(--accent2);color:var(--card)}
+.songs{display:grid;gap:10px}
+.song{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px}
+.song:hover{border-color:var(--accent)}
+.disc{width:52px;height:52px;border-radius:50%;flex:none;background:radial-gradient(circle,var(--card) 0 18%,var(--accent) 19% 34%,var(--accent2) 35% 100%)}
+.song .meta{display:grid;gap:2px}
+.badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent);justify-self:start}
+.stars{margin-left:auto;color:#f2b705;letter-spacing:2px;white-space:nowrap}
+.panel{border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.big{width:100%;border:0;border-radius:16px;padding:14px;font-weight:700;font-size:1.05rem;background:var(--accent);color:#fff}
+.big:disabled{opacity:.45}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:12px;padding:8px 12px;font-weight:600}
+.player{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.lyrics{display:grid;gap:10px}
+.ln{padding:10px 12px;border-radius:14px;border:1px solid transparent;transition:background .2s}
+.ln .t{font-size:1.2rem;line-height:1.7}
+.ln .pt{font-size:.88rem;color:var(--muted);font-style:italic}
+.ln.cur{background:var(--soft);border-color:var(--accent)}
+.ln.done{opacity:.75}
+.ln.fut{opacity:.35}
+.gap{display:inline-block;min-width:3.2em;border-bottom:2px dashed var(--accent2);background:var(--gap);border-radius:6px;padding:0 6px;color:transparent;user-select:none}
+.gap.act{border-bottom-style:solid;animation:pulse 1.2s infinite}
+.gap.ok{color:var(--ok);border-bottom-color:var(--ok);background:transparent;font-weight:700}
+.gap.late{color:#c98a00;border-bottom-color:#c98a00;background:transparent;font-weight:700}
+.gap.miss{color:var(--bad);border-bottom-color:var(--bad);background:transparent;font-weight:700}
+@keyframes pulse{50%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.gap.act{animation:none}}
+.w{cursor:help;border-bottom:1px dotted var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px;font-weight:700;font-size:1.05rem}
+.opt:hover{border-color:var(--accent2)}
+.opt.bad{border-color:var(--bad);color:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.type{display:flex;gap:8px;margin-top:12px}
+.type input{flex:1;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.type input:focus{outline:none;border-color:var(--accent2)}
+.dock{position:sticky;bottom:0;background:var(--card);padding:12px 0 2px;border-top:1px solid var(--line);margin-top:14px}
+.msg{min-height:1.5em;font-weight:600;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.tipw{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent2);color:var(--card);padding:10px 16px;border-radius:14px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);z-index:9}
+.score{font:800 3.2rem var(--f-d);color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.grid3 div{border:1px solid var(--line);border-radius:14px;padding:10px}
+.grid3 b{display:block;font:800 1.4rem var(--f-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--gap);border-radius:8px;padding:4px 8px;font-size:.9rem}
+.note{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+ <header><span class="logo">refrão<i>.</i></span><div class="stats" id="stats"></div></header>
+ <main id="main"></main>
+</div>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>

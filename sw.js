@@ -1,5 +1,5 @@
 /* Trama: funciona sem internet depois da primeira abertura */
-const V = "trama-v3";
+const V = "trama-v4";
 const FILES = [
   "./",
   "chapters/ch1.json",
@@ -23,7 +23,7 @@ const FILES = [
   "manifest.webmanifest",
 ];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("trama-") && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* Rede primeiro (pega atualizações); sem rede, usa a cópia guardada */
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
