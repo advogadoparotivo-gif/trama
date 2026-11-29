@@ -1,5 +1,5 @@
 /* Refrão: funciona sem internet depois da primeira abertura */
-const V = "refrao-v6";
+const V = "refrao-v7";
 const FILES = ["./","index.html","app.js","songs.json","expr.json","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-512-mask.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("refrao-") && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

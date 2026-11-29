@@ -218,7 +218,7 @@ V.home=()=>{ const t=today(), g=GOALS[P.goal], r=rank(), st=liveStreak(), e=expr
   ${hist.length?`<h3>Continuar</h3><div class="rail">${hist.map(card).join("")}</div>`:""}
   ${P.showEx?`<h3>Exemplos do app</h3><div class="rail">${S.base.map(card).join("")}</div>`:""}
   <h3>Artistas</h3><div class="artists">${[...new Set(S.songs.map(s=>s.artist).filter(Boolean))].map(a=>{ const s=S.songs.find(x=>x.artist===a); return `<button class="artist" data-artist="${esc(a)}"><span class="av c-${s.lang}">${esc(a[0])}</span>${esc(a)}</button>`; }).join("")}</div>
-  <p class="note">As letras que você adiciona ficam salvas só neste aparelho. O vídeo toca pelo player oficial do YouTube.</p>`; };
+  <p class="note">Refrão versão 7 · As letras que você adiciona ficam salvas só neste aparelho. O vídeo toca pelo player oficial do YouTube.</p>`; };
 V.explore=()=>{ let list=S.songs.filter(s=>(!S.fl||s.lang===S.fl)&&(!S.ft||s.type===S.ft)&&(!S.q||loose(s.title+" "+s.artist).includes(loose(S.q))));
   const plays=id=>P.hist.filter(h=>h.id===id).length, ord={"fácil":0,"médio":1,"difícil":2};
   if(S.sort==="pop") list.sort((a,b)=>plays(b.id)-plays(a.id)); if(S.sort==="lvl") list.sort((a,b)=>ord[a.level]-ord[b.level]); if(S.sort==="az") list.sort((a,b)=>a.title.localeCompare(b.title));
@@ -232,7 +232,7 @@ V.song=()=>{ const s=S.song, fav=P.fav.includes(s.id), top=P.hist.filter(h=>h.id
   return `<button class="back" data-go="home">← Voltar</button>
   <section class="songhead">${cover(s,true)}
    <div><p class="kicker">${s.type==="podcast"?"Diálogo":"Música"} · ${LANGS[s.lang].name}</p><h1>${esc(s.title)}</h1><p class="muted">${esc(s.artist||"")}${isMine(s)?` · ${s.lines.length} linhas`:` · nível ${s.level}`}</p>
-   <div class="row"><button class="ghost" id="favB">${fav?"♥ Nos favoritos":"♡ Favoritar"}</button>${isMine(s)?`<button class="ghost" id="editB">✏️ Editar</button>${s.yt?`<button class="ghost" id="syncB">⏱ Sincronizar</button>`:""}<button class="ghost" id="delB">🗑 Excluir</button>`:""}</div></div></section>
+   <div class="row"><button class="ghost" id="favB">${fav?"♥ Nos favoritos":"♡ Favoritar"}</button>${isMine(s)?`<button class="ghost" id="editB">✏️ Editar</button>${s.yt?`<button class="ghost" id="syncB">⏱ Sincronizar</button>`:""}<button class="ghost" id="ytFind">🔎 Procurar no YouTube</button><button class="ghost" id="delB">🗑 Excluir</button>`:""}</div></div></section>
   ${isMine(s)&&s.blocked?blockedHTML(s):""}
   ${isMine(s)?(s.yt?(ns<s.lines.length?`<div class="banner">⏱ ${ns}/${s.lines.length} linhas sincronizadas com o vídeo. <button class="link" id="syncB2">Sincronizar agora →</button><br><small>Sem sincronizar, as linhas que faltam são lidas por voz sintética.</small></div>`:`<p class="ok">✓ Sincronizada com o vídeo</p>`):`<p class="note">Sem link do YouTube: o app lê a letra com voz sintética. Use ✏️ Editar para colocar o link.</p>`):""}
   <h3>Escolha o nível</h3><div class="levels">${LVK.map(l=>{ const n=buildItems(s,l).length, st=P.stars[s.id+":"+l]||0;
@@ -409,7 +409,7 @@ document.addEventListener("keydown",ev=>{ if(S.view!=="play"||S.phase!=="ask") r
 V.add=()=>{ const e=S.edit?song(S.edit):null;
   return `<button class="back" data-go="${e?"song":"home"}">← Voltar</button><h1>${e?"Editar música":"Adicionar música"}</h1>
   <div class="form">
-   <label>Link do YouTube <input id="fYt" placeholder="https://www.youtube.com/watch?v=..." value="${e&&e.yt?"https://youtu.be/"+e.yt:""}"></label><div id="ytChk" class="note"></div>
+   <label>Link do YouTube <input id="fYt" placeholder="https://www.youtube.com/watch?v=..." value="${e&&e.yt?"https://youtu.be/"+e.yt:""}"></label><div class="row"><button class="ghost sm" id="ytFind" type="button">🔎 Procurar a música no YouTube</button><span id="ytChk" class="note"></span></div>
    <div class="row2"><label>Título <input id="fT" value="${esc(e?e.title:"")}"></label><label>Artista <input id="fA" value="${esc(e?e.artist||"":"")}"></label></div>
    <label>Idioma da música <select id="fL">${Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${(e?e.lang:"en")===k?"selected":""}>${l.flag} ${l.name}</option>`).join("")}</select></label>
    <div class="panel lrbox"><b>⚡ Letra já sincronizada (automático)</b><small class="muted">Busca a letra com os tempos de cada linha pelo título e artista. Depois é só conferir com o vídeo.</small><button class="ghost" id="lrFind">🔎 Buscar letra sincronizada</button>${lrHTML()}</div>
@@ -478,6 +478,9 @@ function lrPick(i){ const r=S.lr.res[i]; const lrc=parseLrc(r.syncedLyrics);
     toast(`⚡ ${n}/${S.song.lines.length} linhas com tempo. Confira com o vídeo.`); } }
 function bindMine(){ const on=(id,f)=>{ const e=$(id); if(e) e.onclick=f; };
   on("lrFind",lrFind); document.querySelectorAll("[data-lr]").forEach(b=>b.onclick=()=>lrPick(+b.dataset.lr));
+  on("ytFind",()=>{ const f=$("fT"); const o=f?{title:f.value||"",artist:$("fA").value||""}:S.song; if(!o.title){ toast("Preencha o título primeiro."); return; } window.open(ytSearch(o),"_blank","noopener"); });
+  if(S.view==="song"&&isMine(S.song)&&S.song.yt&&!S.song.blocked&&!S.song.okYt&&!S.testing){ const sg=S.song; S.testing=1;
+    ytTest(sg.yt,ok=>{ S.testing=0; if(ok) sg.okYt=1; save(); if(S.view==="song"&&S.song===sg) render(); }); }
   on("fSave",saveSong); on("editB2",()=>{ S.edit=S.song.id; go("add"); });
   const fy=$("fYt"); if(fy){ let tm; fy.oninput=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ const id=ytId(fy.value), c=$("ytChk"); if(!id||!c) return; c.className="note"; c.textContent="Testando se o vídeo toca aqui…";
     ytTest(id,(ok,code)=>{ const c2=$("ytChk"); if(!c2||ytId($("fYt").value)!==id) return;
