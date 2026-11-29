@@ -120,7 +120,7 @@ function buildItems(s, lvl){
 }
 
 /* ---------- YouTube ---------- */
-const Y={p:null, ready:false, vid:null, poll:null, waiters:[], load:null};
+const Y={bad:{}, p:null, ready:false, vid:null, poll:null, waiters:[], load:null};
 function ytId(u){ u=(u||"").trim(); if(/^[\w-]{11}$/.test(u)) return u; const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m?m[1]:""; }
 function ytLoad(){ if(window.YT&&YT.Player) return Promise.resolve(); if(Y.load) return Y.load;
   Y.load=new Promise((res,rej)=>{ window.onYouTubeIframeAPIReady=res; const sc=document.createElement("script"); sc.src="https://www.youtube.com/iframe_api"; sc.onerror=()=>{ Y.load=null; rej(); }; document.head.appendChild(sc); }); return Y.load; }
@@ -129,9 +129,16 @@ function ytEnsure(vid){ return ytLoad().then(()=>new Promise(res=>{
   Y.waiters.push(res); if(Y.p) return; Y.vid=vid;
   Y.p=new YT.Player("ytp",{videoId:vid, width:"100%", height:"100%", playerVars:{playsinline:1, rel:0, modestbranding:1},
     events:{onReady:()=>{ Y.ready=true; Y.waiters.splice(0).forEach(f=>f()); },
-      onError:e=>{ Y.err=e.data; if(S.view==="sync") render(); toast(e.data===101||e.data===150?"Este vídeo não pode tocar fora do YouTube. Tente outro link (ex.: lyric video).":"Não consegui tocar este vídeo."); }}});
+      onError:e=>{ Y.err=e.data; Y.bad[Y.vid]=e.data; P.mine.filter(x=>x.yt===Y.vid).forEach(x=>x.blocked=e.data); save(); if(Y.testing) return; if(["sync","song","play"].includes(S.view)) render(); toast(e.data===101||e.data===150?"Este vídeo não pode tocar fora do YouTube. Tente outro link (ex.: lyric video).":"Não consegui tocar este vídeo."); }}});
 })).catch(()=>toast("Sem conexão com o YouTube. Usando voz sintética.")); }
-const synced = (s,li) => isMine(s) && s.yt && typeof s.lines[li].s==="number";
+const synced = (s,li) => isMine(s) && s.yt && !s.blocked && typeof s.lines[li].s==="number";
+const ytUrl = s => "https://www.youtube.com/watch?v="+s.yt;
+const ytSearch = s => "https://www.youtube.com/results?search_query="+encodeURIComponent((s.title+" "+(s.artist||"")+" lyrics").trim());
+function ytTest(id,cb){ ytEnsure(id).then(()=>{ if(!Y.p||!Y.p.loadVideoById) return cb(null); Y.err=0; Y.testing=1; try{ Y.p.mute(); Y.p.loadVideoById(id); }catch(e){}
+  setTimeout(()=>{ const ok=!Y.err; try{ Y.p.stopVideo(); Y.p.unMute(); }catch(e){} Y.testing=0; cb(ok, Y.err); },3500); }); }
+function blockedHTML(s){ return `<div class="banner bad">⚠️ O dono deste vídeo não deixa ele tocar fora do YouTube (erro ${s.blocked}). Escolha:
+  <div class="row" style="margin-top:8px"><button class="ghost sm" id="editB2">✏️ Trocar o link</button><a class="ghost sm" target="_blank" rel="noopener" href="${ytSearch(s)}">🔎 Procurar outra versão (lyric video)</a></div>
+  <small>Enquanto isso, os exercícios usam voz sintética e o 🎤 Karaokê funciona no <b>modo relógio</b>: toque a música no YouTube e a letra acompanha aqui.</small></div>`; }
 function segEnd(s,li){ const st=s.lines[li].s; for(let j=li+1;j<s.lines.length;j++) if(typeof s.lines[j].s==="number"&&s.lines[j].s>st) return s.lines[j].s; return st+6; }
 function playSeg(from,to,done){ clearInterval(Y.poll); const p=Y.p; if(!p||!p.seekTo){ done&&done(); return; }
   p.seekTo(Math.max(0,from-0.15),true); try{ p.setPlaybackRate(P.speed); }catch(e){} p.playVideo(); const t0=Date.now(); let warned=false;
@@ -226,6 +233,7 @@ V.song=()=>{ const s=S.song, fav=P.fav.includes(s.id), top=P.hist.filter(h=>h.id
   <section class="songhead">${cover(s,true)}
    <div><p class="kicker">${s.type==="podcast"?"Diálogo":"Música"} · ${LANGS[s.lang].name}</p><h1>${esc(s.title)}</h1><p class="muted">${esc(s.artist||"")}${isMine(s)?` · ${s.lines.length} linhas`:` · nível ${s.level}`}</p>
    <div class="row"><button class="ghost" id="favB">${fav?"♥ Nos favoritos":"♡ Favoritar"}</button>${isMine(s)?`<button class="ghost" id="editB">✏️ Editar</button>${s.yt?`<button class="ghost" id="syncB">⏱ Sincronizar</button>`:""}<button class="ghost" id="delB">🗑 Excluir</button>`:""}</div></div></section>
+  ${isMine(s)&&s.blocked?blockedHTML(s):""}
   ${isMine(s)?(s.yt?(ns<s.lines.length?`<div class="banner">⏱ ${ns}/${s.lines.length} linhas sincronizadas com o vídeo. <button class="link" id="syncB2">Sincronizar agora →</button><br><small>Sem sincronizar, as linhas que faltam são lidas por voz sintética.</small></div>`:`<p class="ok">✓ Sincronizada com o vídeo</p>`):`<p class="note">Sem link do YouTube: o app lê a letra com voz sintética. Use ✏️ Editar para colocar o link.</p>`):""}
   <h3>Escolha o nível</h3><div class="levels">${LVK.map(l=>{ const n=buildItems(s,l).length, st=P.stars[s.id+":"+l]||0;
     return `<button class="level" data-lvl="${l}"><span class="dot">${LV[l].dot}</span><div><b>${LV[l].name}</b><small>${LV[l].desc} · ${n} exercícios</small></div><span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span></button>`; }).join("")}
@@ -236,18 +244,18 @@ function lyricLine(l,i,cur){ const it=S.items[S.i], past=S.res.filter(r=>r.li===
   else txt=l.t.split(/\s+/).map((w,wi)=>{ const p=split(w); const r=past.find(r=>r.gi===wi); if(r) return esc(p.lead)+`<span class="gap ${r.ok?(r.first?"ok":"late"):"miss"}">${esc(p.core)}</span>`+esc(p.trail);
     const itm=S.items.find(x=>x.li===i&&x.gi===wi&&x.kind!=="mean"); if(itm && !past.length) return esc(p.lead)+`<span class="gap ${it===itm?"act":""}">${esc(p.core)}</span>`+esc(p.trail); return `<span class="w">${esc(w)}</span>`; }).join(" ");
   const cls=i===cur?"cur":i<cur?"done":"fut";
-  return `<div class="ln ${cls}" data-li="${i}">${l.who?`<span class="who">${l.who}</span>`:""}<div class="t">${txt}</div>${(P.tr&&(i<cur||S.kar&&i<=cur))?`<div class="pt">${esc(l.pt)}</div>`:""}</div>`; }
+  return `<div class="ln ${cls}" data-li="${i}">${l.who?`<span class="who">${l.who}</span>`:""}<div class="t">${txt}</div>${(l.pt&&P.tr&&(i<cur||S.kar&&i<=cur))?`<div class="pt">${esc(l.pt)}</div>`:""}</div>`; }
 V.play=()=>{ const s=S.song, it=S.items[S.i], cur=S.kar?S.karIdx:(it?it.li:s.lines.length), n=S.items.length;
   const ok=S.res.filter(r=>r.ok).length, bad=S.res.filter(r=>!r.ok).length, noteL=(s.notes||[]).find(x=>x.line===cur);
   return `<div class="playtop"><button class="back" id="quit">←</button><span class="chip">${S.kar?"🎤 "+(s.type==="podcast"?"Ouvindo":"Karaokê"):LV[S.lvl].dot+" "+LV[S.lvl].name}</span>
    ${S.kar?"":`<span class="combo ${S.combo>=2?"hot":""}">🔥×${S.combo}</span><span class="score"><b class="ok">✓${ok}</b> <b class="bad">✗${bad}</b></span>`}</div>
-  <div class="stage"><div class="deck">${isMine(s)&&s.yt?`<div id="ytslot" class="ytslot"></div>`:`<div class="vinyl ${S.phase==="listen"||S.kar?"spin":""} c-${s.lang}"><span>${LANGS[s.lang].flag}</span></div>`}
+  <div class="stage"><div class="deck">${isMine(s)&&s.yt&&!s.blocked?`<div id="ytslot" class="ytslot"></div>`:`<div class="vinyl ${S.phase==="listen"||S.kar?"spin":""} c-${s.lang}"><span>${LANGS[s.lang].flag}</span></div>`}
     <b>${esc(s.title)}</b><small class="muted">${esc(s.artist||"")}</small>
     <div class="row ctl"><button class="ghost" id="spd">${P.speed<1?"🐢 0.75×":"1.00×"}</button>${s.bpm?`<button class="ghost" id="mus">${P.music?"🎶 fundo":"🔇 fundo"}</button>`:""}<button class="ghost" id="trT">${P.tr?"🇧🇷 tradução":"🇧🇷 oculta"}</button></div>
     <div class="prog"><span>${S.kar?Math.max(0,cur+1)+"/"+s.lines.length:Math.min(S.i+1,n)+"/"+n}</span><div class="bar"><i style="width:${S.kar?(cur+1)/s.lines.length*100:S.i/n*100}%"></i></div></div>
     ${noteL?`<details class="tnote" open><summary>📝 Nota da professora</summary>${esc(noteL.text)}</details>`:""}</div>
    <div class="lyrics" id="lyr">${s.lines.map((l,i)=>lyricLine(l,i,cur)).join("")}</div></div>
-  ${S.kar?`<div class="dock"><div class="row"><button class="big" id="karGo">${S.karIdx>=s.lines.length-1&&!S.karPlaying?"⟲ Do começo":S.karPlaying?"⏸ Pausar":"▶ Tocar"}</button></div><p class="note">Segure (ou clique com o botão direito) numa linha para ver a tradução e salvar no caderninho.</p></div>`:""}
+  ${S.kar?`<div class="dock">${clockMode(s)?`<p class="note">🕒 <b>Modo relógio:</b> abra a música no YouTube, dê play lá e toque em ▶ Tocar aqui no mesmo instante. Se a letra adiantar ou atrasar, use os botões ±.</p><div class="row" style="margin-bottom:8px"><a class="ghost sm" target="_blank" rel="noopener" href="${ytUrl(s)}">↗ Abrir no YouTube</a><button class="ghost sm" data-clk="-0.5">Letra −0,5s</button><button class="ghost sm" data-clk="0.5">Letra +0,5s</button></div>`:""}<div class="row"><button class="big" id="karGo">${S.karIdx>=s.lines.length-1&&!S.karPlaying?"⟲ Do começo":S.karPlaying?"⏸ Pausar":"▶ Tocar"}</button></div><p class="note">Segure (ou clique com o botão direito) numa linha para ver a tradução e salvar no caderninho.</p></div>`:""}
   ${!S.kar&&S.phase==="ask"&&it?askHTML(it):""}`; };
 function askHTML(it){ const s=S.song, l=s.lines[it.li]; const masked=it.kind==="mean"?l.t:l.t.split(/\s+/).map((w,i)=>i===it.gi?split(w).lead+"____"+split(w).trail:w).join(" ");
   let body; if(it.kind==="choose") body=`<div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-opt="${esc(o)}"><kbd>${i+1}</kbd>${esc(o)}</button>`).join("")}</div>`;
@@ -337,9 +345,15 @@ function bind(){
   on("send",()=>answer($("ans").value)); const ans=$("ans"); if(ans){ ans.focus(); ans.onkeydown=ev=>{ if(ev.key==="Enter") answer(ans.value); }; }
   on("hintB",()=>{ const it=S.items[S.i]; it.hint=true; S.pts=Math.max(0,S.pts-2); const v=$("ans").value; render(); $("ans").value=v; });
   on("dunno",()=>answer(null)); on("redo",()=>start(S.lvl)); on("nextL",()=>start(LVK[LVK.indexOf(S.lvl)+1]));
-  on("karGo",()=>{ const s=S.song, yt=isMine(s)&&s.yt&&Y.ready&&!Y.err&&typeof s.lines[0].s==="number";
+  document.querySelectorAll("[data-clk]").forEach(b=>b.onclick=()=>{ S.clk-= +b.dataset.clk*1000; toast(+b.dataset.clk>0?"Letra adiantada 0,5s":"Letra atrasada 0,5s"); });
+  on("karGo",()=>{ const s=S.song, yt=isMine(s)&&s.yt&&!s.blocked&&Y.ready&&!Y.err&&typeof s.lines[0].s==="number";
     if(S.karPlaying){ S.karPlaying=false; hush(); musicStop(); ytStop(); render(); return; }
     if(S.karIdx>=s.lines.length-1) S.karIdx=-1; S.karPlaying=true;
+    if(!yt&&clockMode(s)){ const from=S.karIdx>=0?s.lines[S.karIdx].s:0; S.clk=Date.now()-from*1000; const last=[...s.lines].reverse().find(l=>typeof l.s==="number").s; clearInterval(Y.poll);
+      Y.poll=setInterval(()=>{ const t=(Date.now()-S.clk)/1000; let k=-1; s.lines.forEach((l,i)=>{ if(typeof l.s==="number"&&l.s<=t) k=i; });
+        if(k!==S.karIdx){ S.karIdx=k; render(); }
+        if(t>last+8){ clearInterval(Y.poll); S.karPlaying=false; S.karIdx=s.lines.length-1; const secs=Math.round((Date.now()-S.t0)/1000); P.listen+=secs; today().secs+=secs; S.t0=Date.now(); touchStreak(); save(); checkAch(); render(); } },150);
+      render(); return; }
     if(yt){ const from=S.karIdx>=0?s.lines[S.karIdx].s:Math.max(0,s.lines[0].s-1); Y.p.seekTo(from,true); try{ Y.p.setPlaybackRate(P.speed); }catch(e){} Y.p.playVideo();
       const last=[...s.lines].reverse().find(l=>typeof l.s==="number").s; clearInterval(Y.poll);
       Y.poll=setInterval(()=>{ const t=Y.p.getCurrentTime(); let k=-1; s.lines.forEach((l,i)=>{ if(typeof l.s==="number"&&l.s<=t+0.1) k=i; });
@@ -363,7 +377,7 @@ function start(lvl){ hush(); clearInterval(S.timer); S.view="play"; S.kar=lvl===
   if(!S.kar){ S.lvl=lvl; S.items=buildItems(S.song,lvl); S.i=0; S.res=[]; S.combo=0; S.maxc=0; S.pts=0; }
   if(S.kar) startKar();
   render(); const go2=()=>{ if(S.view==="play"&&!S.kar){ musicStart(S.song.bpm); listen(); } };
-  if(isMine(S.song)&&S.song.yt) ytEnsure(S.song.yt).then(go2); else go2(); }
+  if(isMine(S.song)&&S.song.yt&&!S.song.blocked) ytEnsure(S.song.yt).then(go2); else go2(); }
 function listen(){ S.phase="listen"; render(); const it=S.items[S.i]; setTimeout(()=>lineSay(S.song, it.li, ()=>{ if(S.view==="play"&&S.phase==="listen"&&S.items[S.i]===it) ask(); }), 350); }
 function ask(){ S.phase="ask"; S.tries=0; S.left=TIMER[S.lvl]; render(); clearInterval(S.timer);
   S.timer=setInterval(()=>{ S.left--; const t=$("tm"); if(t){ t.textContent=S.left+"s"; t.classList.toggle("low",S.left<=5); } if(S.left<=0){ clearInterval(S.timer); answer(null); } },1000); }
@@ -384,7 +398,8 @@ function karNext(){ if(!S.karPlaying||S.view!=="play") return; S.karIdx++; const
   if(S.karIdx>=L.length){ S.karIdx=L.length-1; S.karPlaying=false; musicStop(); const secs=Math.round((Date.now()-S.t0)/1000); P.listen+=secs; const t=today(); t.secs+=secs; S.t0=Date.now();
     if(t.secs>=GOALS[P.goal].min*60 && !t.minDone){ t.minDone=1; toast("🎯 Meta de minutos batida!"); } touchStreak(); save(); checkAch(); render(); return; }
   render(); speak(L[S.karIdx].t, ()=>setTimeout(karNext, 500)); }
-function startKar(){ if(isMine(S.song)&&S.song.yt) ytEnsure(S.song.yt); }
+function clockMode(s){ return isMine(s) && (!s.yt||s.blocked) && s.lines.some(l=>typeof l.s==="number"); }
+function startKar(){ if(isMine(S.song)&&S.song.yt&&!S.song.blocked) ytEnsure(S.song.yt); }
 function stopPlay(){ hush(); musicStop(); ytStop(); clearInterval(S.timer); S.karPlaying=false;
   if(S.kar){ const secs=Math.round((Date.now()-S.t0)/1000); if(secs>3){ P.listen+=secs; today().secs+=secs; save(); checkAch(); } } }
 document.addEventListener("keydown",ev=>{ if(S.view!=="play"||S.phase!=="ask") return; const it=S.items[S.i]; if(!it||it.kind==="type") return;
@@ -394,7 +409,7 @@ document.addEventListener("keydown",ev=>{ if(S.view!=="play"||S.phase!=="ask") r
 V.add=()=>{ const e=S.edit?song(S.edit):null;
   return `<button class="back" data-go="${e?"song":"home"}">← Voltar</button><h1>${e?"Editar música":"Adicionar música"}</h1>
   <div class="form">
-   <label>Link do YouTube <input id="fYt" placeholder="https://www.youtube.com/watch?v=..." value="${e&&e.yt?"https://youtu.be/"+e.yt:""}"></label>
+   <label>Link do YouTube <input id="fYt" placeholder="https://www.youtube.com/watch?v=..." value="${e&&e.yt?"https://youtu.be/"+e.yt:""}"></label><div id="ytChk" class="note"></div>
    <div class="row2"><label>Título <input id="fT" value="${esc(e?e.title:"")}"></label><label>Artista <input id="fA" value="${esc(e?e.artist||"":"")}"></label></div>
    <label>Idioma da música <select id="fL">${Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${(e?e.lang:"en")===k?"selected":""}>${l.flag} ${l.name}</option>`).join("")}</select></label>
    <div class="panel lrbox"><b>⚡ Letra já sincronizada (automático)</b><small class="muted">Busca a letra com os tempos de cada linha pelo título e artista. Depois é só conferir com o vídeo.</small><button class="ghost" id="lrFind">🔎 Buscar letra sincronizada</button>${lrHTML()}</div>
@@ -411,6 +426,7 @@ function saveSong(){ const yt=ytId($("fYt").value), title=$("fT").value.trim(), 
   const lines=ly.map((t,i)=>{ const o=old&&old.lines[i]&&old.lines[i].t===t?old.lines[i]:null; const l={t}; if(pt[i]) l.pt=pt[i]; if(o&&typeof o.s==="number"&&old.yt===yt) l.s=o.s; return l; });
   if(S.lrc&&S.lrc.lines) applyLrc(lines, S.lrc.lines); const auto=S.lrc&&S.lrc.lines; S.lrc=null;
   const obj={id:old?old.id:"u"+Date.now().toString(36), type:"minha", lang, title, artist:$("fA").value.trim(), yt, lines, notes:[], gloss:{}, bpm:0, level:"—"};
+  if(Y.bad[yt]) obj.blocked=Y.bad[yt];
   if(old) P.mine[P.mine.indexOf(old)]=obj; else { P.mine.unshift(obj); if(P.mine.length===1) P.showEx=false; }
   save(); refreshSongs(); S.song=obj; S.edit=null;
   if(yt && auto){ S.sy={i:obj.lines.length, sel:0, auto:1}; go("sync"); ytEnsure(yt); }
@@ -420,7 +436,7 @@ V.sync=()=>{ const s=S.song, i=S.sy.i, sel=S.sy.sel;
   return `<button class="back" id="syBack">← ${esc(s.title)}</button><h1>Sincronizar com o vídeo</h1>
   ${S.sy.auto?`<div class="banner">⚡ Tempos preenchidos automaticamente. Dê play: se a letra vier <b>adiantada ou atrasada</b> (o clipe tem introdução diferente), toque na <b>linha 1</b> no instante em que ela começa a ser cantada e depois em <b>📍 Alinhar tudo aqui</b>.</div>`
    :`<p class="muted">Dê play e toque em <b>⏱ Marcar</b> no instante em que cada linha começa a ser cantada. Ou use a busca automática abaixo.</p>`}
-  ${Y.err?`<div class="banner bad">Este vídeo não toca fora do YouTube (erro ${Y.err}). Use ✏️ Editar e troque o link por outro da mesma música.</div>`:""}
+  ${s.blocked?blockedHTML(s):""}
   <div class="stage"><div class="deck"><div id="ytslot" class="ytslot"></div>
     <button class="big" id="mark" ${i>=s.lines.length?"disabled":""}>${i<s.lines.length?`⏱ Marcar linha ${i+1}`:"✓ Todas marcadas"}</button>
     <div class="row ctl"><button class="ghost" id="syPlay">▶ / ⏸</button><button class="ghost" id="syBackS">⏪ 5s</button><button class="ghost" id="undo" ${i?"":"disabled"}>↩ Desfazer</button></div>
@@ -462,7 +478,11 @@ function lrPick(i){ const r=S.lr.res[i]; const lrc=parseLrc(r.syncedLyrics);
     toast(`⚡ ${n}/${S.song.lines.length} linhas com tempo. Confira com o vídeo.`); } }
 function bindMine(){ const on=(id,f)=>{ const e=$(id); if(e) e.onclick=f; };
   on("lrFind",lrFind); document.querySelectorAll("[data-lr]").forEach(b=>b.onclick=()=>lrPick(+b.dataset.lr));
-  on("fSave",saveSong); on("editB",()=>{ S.edit=S.song.id; go("add"); });
+  on("fSave",saveSong); on("editB2",()=>{ S.edit=S.song.id; go("add"); });
+  const fy=$("fYt"); if(fy){ let tm; fy.oninput=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ const id=ytId(fy.value), c=$("ytChk"); if(!id||!c) return; c.className="note"; c.textContent="Testando se o vídeo toca aqui…";
+    ytTest(id,(ok,code)=>{ const c2=$("ytChk"); if(!c2||ytId($("fYt").value)!==id) return;
+      if(ok===null){ c2.textContent="Não consegui testar agora (sem conexão com o YouTube)."; return; }
+      c2.className=ok?"note ok":"note bad"; c2.innerHTML=ok?"✓ Este vídeo toca no app.":`⚠️ Este vídeo é bloqueado fora do YouTube (erro ${code}). Procure outra versão da mesma música, como um lyric video: <a target="_blank" rel="noopener" href="${ytSearch({title:$("fT").value||"",artist:$("fA").value||""})}">🔎 buscar no YouTube</a>`; }); },700); }; } on("editB",()=>{ S.edit=S.song.id; go("add"); });
   const sync=()=>{ const s=S.song; S.sy={i:Math.max(0,s.lines.findIndex(l=>typeof l.s!=="number")), sel:-1}; if(S.sy.i<0) S.sy.i=s.lines.length; go("sync"); ytEnsure(s.yt); };
   on("syncB",sync); on("syncB2",sync);
   on("delB",()=>{ const b=$("delB"); if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="Toque de novo para excluir"; b.classList.add("bad"); return; }
